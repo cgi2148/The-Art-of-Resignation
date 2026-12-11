@@ -35,15 +35,17 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.6px}
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 max(5vw,16px);max-width:none}
-.logo{font-size:17px;font-weight:600;letter-spacing:-.3px;color:var(--ink);text-decoration:none}
+.brands{display:flex;gap:2px;align-items:center}.brands a{display:inline-flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-.3px;color:var(--ink3);text-decoration:none;white-space:nowrap}.brands a:hover{color:var(--ink)}.brands a[aria-current]{color:var(--ink);background:var(--sunk)}
+@media(max-width:560px){.brands .lg{display:none}.brands a{font-size:15px;padding:0 9px}}
 .links{display:flex;gap:24px;align-items:center}.links a{color:var(--ink2);text-decoration:none;font-size:14px}.links a:hover{color:var(--ink)}
 .theme{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--field);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;flex:none}.theme:hover{background:var(--sunk)}
 .links .btn{min-height:36px;padding:0 14px;font-size:14px;color:var(--btnInk)}
 @media(max-width:720px){.links a:not(.btn){display:none}}
+@media(max-width:400px){.links .btn{padding:0 10px;font-size:13px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top">퇴사의 정석</a>
-  <nav class="links" aria-label="주요 메뉴"><a href="handover.html">인수인계서</a><a href="#check">점검 항목</a><a href="#schedule">일정</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
+  <nav class="brands" aria-label="서비스"><a href="index.html" aria-current="page">퇴사<span class="lg">의 정석</span></a><a href="handover.html">인수인계<span class="lg">의 정석</span></a></nav>
+  <nav class="links" aria-label="주요 메뉴"><a href="#check">점검 항목</a><a href="#schedule">일정</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
 </div></header>
 
 <style>
@@ -152,10 +154,10 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 @media(max-width:720px){.ho{grid-template-columns:1fr}}
 </style>
 <section class="band" id="handover"><div class="wrap ho">
-  <div><h2><span class="u">인수인계서도</span> <span class="u">가이드대로 적으면 완성돼요</span></h2>
+  <div><h2><span class="u">인수인계는</span> <span class="u">인수인계의 정석에서</span></h2>
   <p class="lead"><span class="u">단계마다 누가 하는지 적으면 업무 흐름도가 그려지고, 후임이 막힐 곳을 미리 짚어 드려요.</span> <span class="u">퇴사 말고도 자리를 비울 때 쓸 수 있어요.</span></p>
   <ul><li>퇴사</li><li>육아휴직</li><li>부서 이동</li><li>장기 휴가</li></ul></div>
-  <a class="btn" href="handover.html">인수인계서 쓰기</a>
+  <a class="btn" href="handover.html">인수인계의 정석 열기</a>
 </div></section>
 
 <style>
