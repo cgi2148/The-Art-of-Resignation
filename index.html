@@ -128,6 +128,9 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(-
 .dc{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .dc input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink)}.dc b{font-size:17px;font-weight:600}.dc p{margin:4px 0 0;font-size:15px;color:var(--ink2)}.dc small{display:inline-block;margin-top:6px;font-size:14px;color:var(--ink3)}
 .dc.done b{color:var(--ink3);text-decoration:line-through}.dc .must{margin-left:8px;font-size:14px;font-weight:600;color:var(--acc)}.dc.done .must{color:var(--ink3)}
+.dc.rt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;cursor:default}.dc.rt label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;cursor:pointer}
+.rx{align-self:start;margin-top:2px;border:0;background:none;color:var(--ink3);font-size:14px;cursor:pointer;padding:4px 2px;white-space:nowrap}.rx:hover{color:var(--ink)}
+.radd{display:flex;gap:8px;margin-top:14px}.radd input{flex:1;height:46px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:16px}
 @media(max-width:600px){.tabs{gap:0}.tabs button{font-size:15px;letter-spacing:-.3px}.tabs small{margin-left:3px}}
 @media(max-width:400px){.tabs button{font-size:14px}.tabs .lgt{display:none}}
 @media(max-width:900px){.tool{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
@@ -176,7 +179,7 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(-
       <div class="tabs" role="tablist" aria-label="결과">
         <button role="tab" id="t-money" aria-controls="p-money" aria-selected="true">받을 돈</button>
         <button role="tab" id="t-sched" aria-controls="p-sched" aria-selected="false">일정</button>
-        <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false">서류<small id="docsN"></small></button>
+        <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false">서류<span class="lgt">·반납</span><small id="docsN"></small></button>
         <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false"><span class="lgt">더 </span>챙길 것<small id="moreN"></small></button>
       </div>
       <div class="pane" role="tabpanel" id="p-money" aria-labelledby="t-money"></div>
@@ -373,6 +376,29 @@ function renderPrev() {
 $('addPrev').addEventListener('click', () => { prev.push({ s: '', e: '', got: false }); renderPrev(); render(); const ins = $('prev').querySelectorAll('input.dt'); ins[ins.length - 2]?.focus(); });
 $('prev').addEventListener('input', e => { const el = e.target, i = el.dataset.p; if (i == null) return; prev[i][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; render(); });
 $('prev').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; prev.splice(+b.dataset.del, 1); renderPrev(); render(); });
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const RKEY = 'toesa-return';
+let RET = { done: {}, hidden: [], custom: [] };
+try { RET = Object.assign(RET, JSON.parse(localStorage.getItem(RKEY) || '{}') || {}); } catch (e) {}
+const saveRet = () => { try { localStorage.setItem(RKEY, JSON.stringify(RET)); } catch (e) {} };
+const RDEF = [
+  ['card', '사원증 · 출입카드', '마지막 날 퇴근하면서 내는 경우가 많아요. 주차 등록도 같이 해지해요.'],
+  ['laptop', '노트북 · 모니터 등 회사 장비', '충전기, 마우스, 어댑터까지 지급받은 그대로요. 개인 파일은 미리 옮기고 회사 자료는 지우지 말고 넘겨요.'],
+  ['corp', '법인카드', '아직 정산하지 않은 영수증부터 처리하고 반납해요.'],
+  ['phone', '회사 휴대폰 · 유심', '개인 계정 로그아웃과 공용 계정 인계를 먼저 해요.'],
+  ['key', '열쇠 · 사물함 · 보안카드', '사물함을 비우고 열쇠를 돌려줘요.'],
+  ['sec', '보안 USB · OTP · 공동인증서', '회사 명의 인증서나 OTP는 담당 부서에 돌려줘요.'],
+  ['book', '회사 도서 · 자료 · 명함', '빌린 책과 출력 자료, 남은 명함을 정리해요.'],
+  ['uni', '유니폼 · 작업 도구', '지급받은 유니폼, 안전화, 공구가 있다면 돌려줘요.']
+];
+function retHTML() {
+  const items = [...RDEF.filter(x => !RET.hidden.includes(x[0])), ...RET.custom.map((t, i) => ['c' + i, t, '', true])];
+  const done = items.filter(x => RET.done[x[0]]).length;
+  const row = ([id, t, p, cus]) => `<div class="dc rt${RET.done[id] ? ' done' : ''}"><label><input type="checkbox" data-ret="${id}" ${RET.done[id] ? 'checked' : ''}><span><b>${esc(t)}</b>${p ? `<p>${p}</p>` : ''}</span></label><button type="button" class="rx" data-rhide="${id}">${cus ? '지우기' : '해당 없음'}</button></div>`;
+  return `<div class="dg"><span>회사에 돌려줄 물건</span><span>${done} / ${items.length}</span></div>${items.map(row).join('')}
+  <div class="radd"><input id="retIn" placeholder="빠진 물건 적기 · 예: 차량 키" aria-label="반납할 물건 추가"><button type="button" class="btn s" id="retAdd">추가</button></div>${RET.hidden.length ? `<button type="button" class="lnk" id="retReset">해당 없음으로 뺀 ${RET.hidden.length}개 다시 보기</button>` : ''}`;
+}
+const retLeft = () => [...RDEF.filter(x => !RET.hidden.includes(x[0])).map(x => x[0]), ...RET.custom.map((t, i) => 'c' + i)].filter(id => !RET.done[id]).length;
 let docDone = {};
 try { docDone = JSON.parse(localStorage.getItem('toesa-docs') || '{}') || {}; } catch (e) { docDone = {}; }
 function docs(r) {
@@ -391,11 +417,19 @@ function docs(r) {
   if (r.ok) A.push(['bank', '신분증 · 본인 명의 통장', '실업급여를 받을 계좌가 필요해요. 고용센터 방문이나 고용24 신청 때 준비해요.', '본인', false]);
   const row = ([id, t, p, where, key]) => `<label class="dc${docDone[id] ? ' done' : ''}"><input type="checkbox" data-doc="${id}" ${docDone[id] ? 'checked' : ''}><span><b>${t}${key ? '<span class="must">꼭</span>' : ''}</b><p>${p}</p><small>받는 곳 · ${where}</small></span></label>`;
   const left = [...B, ...A].filter(x => !docDone[x[0]]).length;
-  $('docsN').textContent = left || '';
+  $('docsN').textContent = (left + retLeft()) || '';
   return `<div class="dg"><span>퇴사 전 회사에서 받기</span><span>${B.filter(x => docDone[x[0]]).length} / ${B.length}</span></div>${B.map(row).join('')}
   <div class="dg"><span>퇴사 후 직접 떼기</span><span>${A.filter(x => docDone[x[0]]).length} / ${A.length}</span></div>${A.map(row).join('')}
+  ${retHTML()}
   <p class="note">"꼭"은 빠지면 받을 돈이 달라질 수 있는 서류예요. 체크한 내용은 이 기기에만 저장돼요.</p>`;
 }
+$('p-docs').addEventListener('change', e => { const r = e.target.dataset.ret; if (r) { RET.done[r] = e.target.checked; saveRet(); render(); return; } });
+$('p-docs').addEventListener('click', e => {
+  const h = e.target.closest('[data-rhide]'); if (h) { const id = h.dataset.rhide; if (id[0] === 'c' && /^c\d+$/.test(id)) { const i = +id.slice(1); RET.custom.splice(i, 1); const nd = {}; Object.entries(RET.done).forEach(([k, v]) => { if (!/^c\d+$/.test(k)) nd[k] = v; else { const j = +k.slice(1); if (j < i) nd[k] = v; else if (j > i) nd['c' + (j - 1)] = v; } }); RET.done = nd; } else RET.hidden.push(id); saveRet(); render(); return; }
+  if (e.target.id === 'retAdd') { const v = $('retIn').value.trim(); if (!v) { $('retIn').focus(); return; } RET.custom.push(v); saveRet(); render(); setTimeout(() => $('retIn') && $('retIn').focus(), 0); return; }
+  if (e.target.id === 'retReset') { RET.hidden = []; saveRet(); render(); }
+});
+$('p-docs').addEventListener('keydown', e => { if (e.target.id === 'retIn' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('retAdd').click(); } });
 $('p-docs').addEventListener('change', e => { const id = e.target.dataset.doc; if (!id) return; docDone[id] = e.target.checked; try { localStorage.setItem('toesa-docs', JSON.stringify(docDone)); } catch (er) {} render(); });
 const KEY = 'toesa-calc-v1', IDS = ['join', 'leave', 'age', 'm1', 'm2', 'm3', 'bonus', 'annual'];
 const saveForm = () => { try { const o = { reason, prev, neg: $('lvNeg').checked }; IDS.forEach(k => o[k] = $(k).value); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
