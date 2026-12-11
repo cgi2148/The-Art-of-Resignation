@@ -50,6 +50,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .editor{padding:28px max(2.5vw,16px) 64px;border-right:1px solid var(--line)}
 .preview{padding:28px max(2.5vw,16px) 64px;position:sticky;top:60px;max-height:calc(100vh - 60px);overflow:auto}
 @media(max-width:1000px){.page{grid-template-columns:1fr}.editor{border-right:0;border-bottom:1px solid var(--line)}.preview{position:static;max-height:none}}
+.howv{margin-top:10px}.howv summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.howv .vid{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.vid video.ph{aspect-ratio:9/16;max-height:78vh;object-fit:contain}
 .intro h1{font-size:clamp(26px,3vw,32px);line-height:1.2;letter-spacing:-.6px}.intro p{margin:8px 0 0;color:var(--ink2);font-size:15px}
 .sec{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:rgba(0,0,0,.03) 0 1px 2px}
 .sec>h2{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--line)}.sec>h2>span{display:flex;align-items:center;gap:10px}.sec>h2 small{font-size:13px;font-weight:400;color:var(--ink3)}
@@ -175,6 +176,8 @@ const paintTheme = () => { const d = curTheme() === 'dark'; $('theme').innerHTML
 $('theme').addEventListener('click', () => { const n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('toesa-theme', n); } catch (e) {} paintTheme(); });
 paintTheme();
 
+function pickVid() { const ph = matchMedia('(max-width: 760px)').matches; document.querySelectorAll('video[data-web]').forEach(v => { const src = ph ? v.dataset.phone : v.dataset.web, pos = ph ? v.dataset.phonePoster : v.dataset.webPoster; if (v.getAttribute('src') !== src) { const was = !v.paused; v.setAttribute('src', src); v.setAttribute('poster', pos); v.classList.toggle('ph', ph); if (was) v.play().catch(() => {}); } }); }
+try { matchMedia('(max-width: 760px)').addEventListener('change', pickVid); } catch (e) {}
 const KEY = 'toesa-handover-v1';
 const KINDS = {
   '퇴사': { d1: '마지막 근무일', d2: null, to: '인수자', lead: '내가 나간 뒤에도 일이 멈추지 않게 적어요.' },
@@ -256,7 +259,7 @@ function renderEditor() {
   const K = KINDS[S.kind];
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
-  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요. <a href="index.html#howto" style="color:var(--ink2)">사용법 영상 보기</a></p></div>
+  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p><details class="howv"><summary>사용법 영상 보기 · 28초</summary><div class="vid"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="none" aria-label="인수인계의 정석 사용법 영상"></video></div></details></div>
   <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="btn s" type="button" data-act="clear" style="min-height:36px;background:var(--card)">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>
   <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
   <div class="sec"><h2><span><span class="num">1</span>기본 정보</span></h2>
@@ -378,7 +381,7 @@ function parseSteps(txt) {
   });
 }
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-const all = () => { renderEditor(); renderPreview(); brk($('editor').querySelector('.intro')); brk($('editor').querySelector('.guide')); };
+const all = () => { const hv = document.querySelector('.howv'), wasOpen = hv && hv.open; renderEditor(); if (wasOpen) document.querySelector('.howv').open = true; pickVid(); renderPreview(); brk($('editor').querySelector('.intro')); brk($('editor').querySelector('.guide')); };
 
 $('editor').addEventListener('input', e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
@@ -389,7 +392,7 @@ $('editor').addEventListener('input', e => {
   if (m) { const d = el.closest('details.task'), t = S.tasks[+m[1]]; d.querySelector('.tn').textContent = t.name || '이름 없는 업무'; d.querySelector('.ts').textContent = sumText(t); }
   if (/^people\.\d+\.name$/.test(k)) $('owners').innerHTML = ['나', ...S.people.map(p => p.name).filter(Boolean)].map(o => `<option value="${esc(o)}">`).join('');
 });
-$('editor').addEventListener('toggle', e => { if (e.target.matches('details.task') && e.target.open) openTask = +e.target.dataset.i; }, true);
+$('editor').addEventListener('toggle', e => { if (e.target.matches('.howv')) { const v = e.target.querySelector('video'); if (e.target.open) v.play().catch(() => {}); else v.pause(); return; } if (e.target.matches('details.task') && e.target.open) openTask = +e.target.dataset.i; }, true);
 $('editor').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, i = +b.dataset.i;
