@@ -138,6 +138,13 @@ label.f{font-size:15px;gap:6px}label.f small{font-weight:400;color:var(--ink3)}
 .steps{gap:14px}.row{grid-template-columns:16px minmax(0,1fr) auto 32px;gap:6px}
 .row>span{grid-column:1;grid-row:1;line-height:44px}.row>input[data-k$=".what"]{grid-column:2/4;grid-row:1}.row>.x{grid-column:4;grid-row:1}
 .row>input[data-k$=".who"]{grid-column:2;grid-row:2;max-width:12em}.row>.cn{grid-column:3/5;grid-row:2;justify-self:end}.row>.nt{grid-column:2/5;grid-row:3}}
+.stp .cnt{font-size:15px;color:var(--ink2)}.stp .cnt b{color:var(--ink);font-weight:600}
+.stepnav i{font-style:normal;margin-right:6px;color:inherit;opacity:.7}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px}.lh b{font-size:16px;font-weight:600}.lh span{font-size:14px;color:var(--ink3)}
+.task>summary>span:first-child{display:flex;align-items:baseline;gap:10px;min-width:0}.tno{font-size:14px;font-weight:400;color:var(--ink3);flex:none}
+.tr{display:flex;align-items:center;gap:12px;flex:none}.tog::after{content:'펼치기';font-size:14px;font-weight:400;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.task[open] .tog::after{content:'접기'}
+.task[open]>summary{border-bottom:1px solid var(--line)}.task[open]{border-color:var(--ink3);box-shadow:inset 3px 0 0 var(--ink)}
+@media(max-width:560px){.task>summary{flex-wrap:wrap;padding:12px 16px;row-gap:2px}.tr{width:100%;justify-content:space-between}}
 </style>
 <main class="page">
 <section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>28초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
@@ -244,7 +251,7 @@ const KINDS = {
   '장기 휴가': { d1: '휴가 시작일', d2: '복귀일', to: '대신 맡을 사람', lead: '자리를 비운 동안 꼭 필요한 일만 처리되게 적어요.' }
 };
 const TYPES = {
-  routine: { label: '정기 업무', group: '정기 업무', f: [['cycle', '주기', '매월 첫 영업일'], ['time', '걸리는 시간', '2시간'], ['trigger', '시작 신호', '무엇이 오면 시작하나요']], stepsLabel: '단계' },
+  routine: { label: '정기 업무', group: '정기 업무', f: [['cycle', '주기', '매월 첫 영업일'], ['time', '걸리는 시간', '2시간'], ['trigger', '시작 신호', '무엇이 오면 시작하나요']], stepsLabel: '처리 순서' },
   request: { label: '요청 오면', group: '요청이 오면 하는 일', f: [['trigger', '요청이 오는 곳', '예: 고객센터 채널톡'], ['time', '처리 기한', '예: 당일 안에'], ['cycle', '얼마나 자주', '예: 하루 5건쯤']], stepsLabel: '처리 순서' },
   project: { label: '진행 중', group: '진행 중인 일', f: [['status', '지금 상태', '예: 시안 2차 수정 중'], ['due', '마감', '', 'date'], ['next', '바로 다음 할 일', '이어받은 사람이 제일 먼저 할 일']], stepsLabel: '남은 단계' }
 };
@@ -291,20 +298,20 @@ const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="
 const bang = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
 const inp = (k, lab, ph = '', type = 'text') => `<label class="f">${lab}<input type="${type}" data-k="${k}" value="${esc(get(k))}" placeholder="${esc(ph)}"></label>`;
 const nSteps = t => t.steps.filter(s => s.what).length;
-const sumText = t => `${TYPES[t.type].label} · ${nSteps(t)}단계`;
+const sumText = t => `${TYPES[t.type].label} · 순서 ${nSteps(t)}개`;
 
 function taskHTML(t, i) {
   const ty = TYPES[t.type];
-  return `<details class="task" data-i="${i}" ${i === openTask ? 'open' : ''}><summary><span><span class="tn">${esc(t.name) || '이름 없는 업무'}</span>${t.urgent ? '<span class="kk">꼭</span>' : ''}</span><small class="ts">${sumText(t)}</small></summary><div class="body">
+  return `<details class="task" data-i="${i}" ${i === openTask ? 'open' : ''}><summary><span><span class="tno">업무 ${i + 1}</span><span class="tn">${esc(t.name) || '이름 없는 업무'}</span>${t.urgent ? '<span class="kk">꼭</span>' : ''}</span><span class="tr"><small class="ts">${sumText(t)}</small><span class="tog"></span></span></summary><div class="body">
     <div class="part"><div class="ph">종류와 기본</div>
     <div class="seg seg3" role="group" aria-label="업무 종류">${Object.entries(TYPES).map(([k, v]) => `<button type="button" data-act="type" data-i="${i}" data-v="${k}" aria-pressed="${t.type === k}">${v.label}</button>`).join('')}</div>
     <div style="margin-top:10px">${inp(`tasks.${i}.name`, '업무 이름', t.type === 'project' ? '예: 1월 신년 프로모션' : '예: 월간 정산 리포트 발송')}</div>
     <div class="grid3" style="margin-top:10px">${ty.f.map(([k, l, ph, tp]) => inp(`tasks.${i}.${k}`, l, ph, tp)).join('')}</div></div>
     <div class="part"><div class="ph">${ty.stepsLabel} <small>누가 · 무엇을</small></div><div class="steps">
-      ${t.steps.map((s, j) => { const op = s.note || noteOpen.has(i + '.' + j); return `<div class="row"><span>${j + 1}</span><input list="owners" placeholder="담당" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}단계 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}단계 내용"><button class="cn" type="button" data-act="note" data-i="${i}" data-j="${j}" aria-pressed="${!!op}" aria-label="${j + 1}단계 조건·주의 ${op ? '빼기' : '적기'}">${op ? '조건 빼기' : '조건 추가'}</button><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}단계 삭제">${xi}</button>${op ? `<input class="nt" data-k="tasks.${i}.steps.${j}.note" value="${esc(s.note)}" placeholder="이럴 땐 이렇게 · 예: 금액이 다르면 다시 요청" aria-label="${j + 1}단계 조건">` : ''}</div>`; }).join('')}
+      ${t.steps.map((s, j) => { const op = s.note || noteOpen.has(i + '.' + j); return `<div class="row"><span>${j + 1}</span><input list="owners" placeholder="담당" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}번째 순서 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}번째 순서 내용"><button class="cn" type="button" data-act="note" data-i="${i}" data-j="${j}" aria-pressed="${!!op}" aria-label="${j + 1}번째 순서 조건·주의 ${op ? '빼기' : '적기'}">${op ? '조건 빼기' : '조건 추가'}</button><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}번째 순서 삭제">${xi}</button>${op ? `<input class="nt" data-k="tasks.${i}.steps.${j}.note" value="${esc(s.note)}" placeholder="이럴 땐 이렇게 · 예: 금액이 다르면 다시 요청" aria-label="${j + 1}번째 순서 조건">` : ''}</div>`; }).join('')}
     </div>
-    <div class="foot"><button class="ghost add" type="button" data-act="addStep" data-i="${i}">${plus}단계 추가</button></div>
-    <details class="paste"><summary>메모를 붙여 넣어 한 번에 만들기</summary><textarea rows="4" id="paste-${i}" placeholder="한 줄에 한 단계씩 적어요&#10;재무팀: 금액 검토처럼 쓰면 담당도 같이 들어가요"></textarea><button class="btn s" type="button" data-act="parse" data-i="${i}" style="margin-top:6px">단계로 나누기</button></details></div>
+    <div class="foot"><button class="ghost add" type="button" data-act="addStep" data-i="${i}">${plus}순서 추가</button></div>
+    <details class="paste"><summary>메모를 붙여 넣어 한 번에 만들기</summary><textarea rows="4" id="paste-${i}" placeholder="한 줄에 한 순계씩 적어요&#10;재무팀: 금액 검토처럼 쓰면 담당도 같이 들어가요"></textarea><button class="btn s" type="button" data-act="parse" data-i="${i}" style="margin-top:6px">단계로 나누기</button></details></div>
     <div class="part"><div class="ph">주의할 것과 자료</div>
     <label class="f">막히기 쉬운 점<textarea rows="2" data-k="tasks.${i}.tip" placeholder="처음 할 때 실수하기 쉬운 곳">${esc(t.tip)}</textarea></label>
     <div class="grid2">${inp(`tasks.${i}.exc`, '예외 상황', '이럴 땐 이렇게')}${inp(`tasks.${i}.loc`, '자료 위치', '공유 드라이브 › …')}</div>
@@ -316,6 +323,7 @@ function taskHTML(t, i) {
 const STEPS = ['기본 정보', '업무', '관계자', '계정·권한', '확인·내보내기'], STEPS_S = ['기본', '업무', '관계자', '계정', '확인'];
 const SKEY = 'toesa-handover-step';
 let step = 0;
+if (!isSample) openTask = -1;
 try { step = isSample ? 0 : Math.min(5, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
 const hasWork = () => S.tasks.some(t => t.name || t.steps.some(x => x.what)) || S.people.some(x => x.name) || !!S.from;
 const go = n => { step = n; try { localStorage.setItem(SKEY, n); } catch (e) {} };
@@ -344,7 +352,8 @@ function stepBody(K) {
     <div class="grid2">${inp('dept', '부서 · 맡은 일', '예: 마케팅팀 · 운영 담당')}${inp('from', '인계자', '내 이름')}</div>
     <div class="grid3">${inp('to', K.to, '아직 없으면 비워 두기')}${inp('d1', K.d1, '', 'date')}${K.d2 ? inp('d2', K.d2, '', 'date') : '<span></span>'}</div>`;
   if (step === 2) return `
-    <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요. 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p>
+    <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요. 처리 순서마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p>
+    <div class="lh"><b>적은 업무 ${S.tasks.length}개</b><span>눌러서 펼치면 내용을 고칠 수 있어요</span></div>
     ${S.tasks.map(taskHTML).join('')}
     <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>`;
   if (step === 3) return `
@@ -371,8 +380,8 @@ function renderEditor() {
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
   <div class="top"><button class="lnk" type="button" data-act="home">처음 화면</button><span>${isSample ? '예시를 보는 중이에요 · 고쳐 쓰면 내 문서가 돼요' : S.kind + ' 인수인계'}</span></div>
-  <ol class="stepnav">${STEPS.map((l, n) => `<li><button type="button" data-act="go" data-v="${n + 1}" ${step === n + 1 ? 'aria-current="step"' : ''} class="${n + 1 < step ? 'done' : ''}"><span class="lg">${l}</span><span class="sm">${STEPS_S[n]}</span></button></li>`).join('')}</ol>
-  <div class="stp"><div class="cnt">${step} / 5</div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
+  <ol class="stepnav">${STEPS.map((l, n) => `<li><button type="button" data-act="go" data-v="${n + 1}" ${step === n + 1 ? 'aria-current="step"' : ''} class="${n + 1 < step ? 'done' : ''}"><i>${n + 1}</i><span class="lg">${l}</span><span class="sm">${STEPS_S[n]}</span></button></li>`).join('')}</ol>
+  <div class="stp"><div class="cnt">총 5단계 중 <b>${step}단계</b></div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
   <div class="pager">${step > 1 ? `<button class="btn s" type="button" data-act="go" data-v="${step - 1}">이전</button>` : '<span></span>'}${step < 5 ? `<button class="btn" type="button" data-act="go" data-v="${step + 1}">다음 · ${STEPS[step]}</button>` : ''}</div>
   <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>`;
 }
@@ -413,7 +422,7 @@ function issues() {
   const out = [], names = new Set(S.people.map(p => p.name.trim()).filter(Boolean));
   S.tasks.forEach(t => {
     const n = t.name || '이름 없는 업무', st = t.steps.filter(s => s.what);
-    if (t.type === 'routine') { if (st.length < 2) out.push(['w', n, '절차가 비어 있어요. 단계를 두 개 이상 적어 주세요.']); else if (!t.tip) out.push(['w', n, '막히기 쉬운 점이 비어 있어요.']); if (!t.cycle) out.push(['w', n, '주기가 없어요. 언제 하는 일인지 적어 주세요.']); }
+    if (t.type === 'routine') { if (st.length < 2) out.push(['w', n, '절차가 비어 있어요. 처리 순서를 두 개 이상 적어 주세요.']); else if (!t.tip) out.push(['w', n, '막히기 쉬운 점이 비어 있어요.']); if (!t.cycle) out.push(['w', n, '주기가 없어요. 언제 하는 일인지 적어 주세요.']); }
     if (t.type === 'request') { if (!t.trigger) out.push(['w', n, '요청이 어디로 오는지 적어 주세요.']); if (!st.length) out.push(['w', n, '처리 순서가 비어 있어요.']); }
     if (t.type === 'project') { if (!t.next) out.push(['w', n, '바로 다음 할 일이 비어 있어요. 이어받은 사람이 가장 먼저 찾는 칸이에요.']); if (!t.due) out.push(['i', n, '마감이 없어요. 없다면 그대로 두셔도 돼요.']); }
     if (/개인|내 ?pc|바탕화면|로컬/i.test(t.loc)) out.push(['w', n, '자료가 개인 공간에 있어요. 나가기 전에 공유 위치로 옮겨 두세요.']);
@@ -495,7 +504,7 @@ $('editor').addEventListener('click', e => {
   if (a === 'import') { ioTab = 'import'; openIO(); return; }
   if (a === 'export') { ioTab = 'export'; openIO(); return; }
   if (a === 'print') { $('print').click(); return; }
-  if (a === 'example') { const k = S.kind; S = sample(); S.kind = k; isSample = true; openTask = 0; noteOpen.clear(); go(1); try { localStorage.removeItem(KEY); } catch (e) {} all(); scrollTo({ top: 0 }); return; }
+  if (a === 'example') { const k = S.kind; S = sample(); S.kind = k; isSample = true; openTask = -1; noteOpen.clear(); go(1); try { localStorage.removeItem(KEY); } catch (e) {} all(); scrollTo({ top: 0 }); return; }
   if (a === 'fresh') { if (hasWork() && !isSample && !clearArm) { clearArm = true; all(); return; } const k = S.kind; S = blank(); S.kind = k; clearArm = false; isSample = false; openTask = 0; noteOpen.clear(); go(1); save(); all(); scrollTo({ top: 0 }); return; }
   if (a === 'kind') { S.kind = b.dataset.v; if (step === 0 && isSample) { all(); return; } }
   if (a === 'type') { S.tasks[i].type = b.dataset.v; openTask = i; }
