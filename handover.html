@@ -298,7 +298,8 @@ figure{margin:0}
 .vfig .lnk{margin-top:10px;font-size:14px}
 table.hand td.noprint{width:32px;padding-right:0}
 .fpop{position:fixed;z-index:20;width:min(340px,calc(100vw - 16px));padding:16px;border:1px solid var(--field);border-radius:12px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.16);display:grid;gap:10px}
-.fpop .fp-h{font-size:14px;font-weight:600;color:var(--ink2)}.fpop label{display:grid;gap:4px;font-size:14px;color:var(--ink2)}.fpop label small{color:var(--ink3)}
+.fpop[hidden]{display:none!important}.fpop .fp-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:6px;background:none;color:var(--ink3);font-size:20px;line-height:1;cursor:pointer}.fpop .fp-x:hover{background:var(--sunk);color:var(--ink)}
+.fpop .fp-h{padding-right:32px;font-size:14px;font-weight:600;color:var(--ink2)}.fpop label{display:grid;gap:4px;font-size:14px;color:var(--ink2)}.fpop label small{color:var(--ink3)}
 .fpop input{height:42px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:var(--bg);font-size:16px}
 .fpop .fp-b{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.fpop .fp-b span{display:flex;gap:6px}.fpop .btn{min-height:40px;font-size:14px;padding:0 14px}
 @media print{.noprint,.newlane,.fadd{display:none!important}.ed{box-shadow:none!important;background:none!important}}
@@ -1032,10 +1033,10 @@ const pop = document.createElement('div'); pop.className = 'fpop'; pop.hidden = 
 function openStep(ti, j, r, isNew, focusWho) {
   const t = S.tasks[ti], st = t.steps[j]; if (!st) return;
   const names = [...new Set(['나', ...S.people.map(p => p.name.trim()).filter(Boolean), ...t.steps.map(x => (x.who || '').trim()).filter(Boolean)])];
-  pop.innerHTML = `<div class="fp-h">${esc(t.name || '업무')} · ${t.steps.filter(x => x.what).indexOf(st) + 1}번 순서</div>
+  pop.innerHTML = `<button type="button" class="fp-x" data-fp="close" aria-label="닫기">×</button><div class="fp-h">${esc(t.name || '업무')} · ${t.steps.filter(x => x.what).indexOf(st) + 1}번 순서</div>
     <label>할 일<input id="fpWhat" value="${esc(isNew ? '' : st.what)}" placeholder="무엇을 하나요"></label>
     <label>담당<input id="fpWho" list="fpNames" value="${esc(focusWho ? '' : st.who || '나')}" placeholder="이름"><datalist id="fpNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
-    <label>조건·주의 <small>선택</small><input id="fpNote" value="${esc(st.note || '')}" placeholder="이럴 땐 이렇게"></label>
+    <label><span>조건·주의 <small>선택</small></span><input id="fpNote" value="${esc(st.note || '')}" placeholder="이럴 땐 이렇게"></label>
     <div class="fp-b"><button type="button" class="ghost" data-fp="del">이 순서 지우기</button><span><button type="button" class="btn s" data-fp="close">취소</button><button type="button" class="btn" data-fp="save">저장</button></span></div>`;
   pop.hidden = false; pop.dataset.ti = ti; pop.dataset.j = j; pop.dataset.isnew = isNew ? '1' : '';
   const w = pop.offsetWidth, h = pop.offsetHeight;
