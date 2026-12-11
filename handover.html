@@ -49,10 +49,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div></header>
 
 <style>
-.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
-.editor{padding:28px max(2.5vw,16px) 64px;border-right:1px solid var(--line)}
+.page{display:grid;grid-template-columns:minmax(0,var(--lp,45%)) 12px minmax(0,1fr);align-items:start}
+.editor{padding:28px max(2.5vw,16px) 64px}
 .preview{padding:28px max(2.5vw,16px) 64px;position:sticky;top:60px;max-height:calc(100vh - 60px);overflow:auto}
-@media(max-width:1000px){.page{grid-template-columns:1fr}.editor{border-right:0;border-bottom:1px solid var(--line)}.preview{position:static;max-height:none}}
+@media(max-width:1000px){.split,.pvmode{display:none!important}.page{grid-template-columns:1fr!important}.editor{border-right:0;border-bottom:1px solid var(--line)}.preview{position:static;max-height:none}}
 .hv-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f7f4ed}.hv-frame video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.hv-frame video.ph{aspect-ratio:9/16;max-height:72vh;object-fit:contain}
 .hv-b{display:none;width:100%;align-items:center;gap:12px;padding:10px 14px 10px 10px;border:1px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
 .hv-b img{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line)}
@@ -145,6 +145,21 @@ label.f{font-size:15px;gap:6px}label.f small{font-weight:400;color:var(--ink3)}
 .tr{display:flex;align-items:center;gap:12px;flex:none}.tog::after{content:'펼치기';font-size:14px;font-weight:400;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.task[open] .tog::after{content:'접기'}
 .task[open]>summary{border-bottom:1px solid var(--line)}.task[open]{border-color:var(--ink3);box-shadow:inset 3px 0 0 var(--ink)}
 @media(max-width:560px){.task>summary{flex-wrap:wrap;padding:12px 16px;row-gap:2px}.tr{width:100%;justify-content:space-between}}
+
+.split{position:sticky;top:60px;height:calc(100vh - 60px);cursor:col-resize;display:flex;justify-content:center;touch-action:none;outline:0}
+.split::before{content:'';width:1px;height:100%;background:var(--line);transition:background .15s,width .15s}
+.split::after{content:'';position:absolute;top:50%;left:50%;width:6px;height:40px;margin:-20px 0 0 -3px;border-radius:3px;background:var(--field);transition:background .15s}
+.split:hover::before,.split:focus-visible::before,.split.drag::before{width:2px;background:var(--ink3)}.split:hover::after,.split:focus-visible::after,.split.drag::after{background:var(--ink3)}
+body.dragging{cursor:col-resize;user-select:none}
+.pvmode{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.pvmode>span{font-size:14px;color:var(--ink3)}
+.pvmode .seg{margin:0;grid-template-columns:repeat(4,auto);width:auto}.pvmode .seg button{min-height:34px;padding:0 12px;font-size:14px}
+body.doconly .editor,body.doconly .split{display:none}body.doconly .page{grid-template-columns:1fr}
+body.doconly .preview{position:static;max-height:none;overflow:visible;width:100%;max-width:1000px;margin:0 auto}
+.acc{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:8px;align-items:center}
+.acc input{height:46px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:16px;width:100%}
+.acc .w2{grid-column:1/3}.acc:last-of-type{border-bottom:1px solid var(--line);margin-bottom:8px}
+@media(max-width:560px){.acc{grid-template-columns:minmax(0,1fr) 32px}.acc input{grid-column:1}.acc .w2{grid-column:1}.acc .x{grid-row:1;grid-column:2}}
+.pwnote{margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--sunk);font-size:15px;color:var(--ink2)}.pwnote b{color:var(--ink);font-weight:600}
 </style>
 <main class="page">
 <section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>28초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
@@ -202,7 +217,9 @@ table{font-size:15px}th{font-size:13px}
 .pvbar b{font-size:17px}.pvbar small{font-size:14px}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
+<div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
 <section class="preview" id="preview" aria-label="인수인계서 미리보기">
+  <div class="pvmode"><span>미리보기</span><div class="seg" role="group" aria-label="미리보기 크기"><button type="button" data-w="60">작게</button><button type="button" data-w="45">반반</button><button type="button" data-w="32">크게</button><button type="button" data-w="0">문서만</button></div></div>
   <button class="pvbar" type="button" id="pvToggle" aria-expanded="false" aria-controls="pvBody"><span><b>완성된 인수인계서 미리보기</b><small id="pvSum"></small></span><span class="pvgo"><span id="pvLab">전체 보기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
   <div class="pvbody" id="pvBody">
   <article class="doc" id="doc"></article>
@@ -272,7 +289,7 @@ const sample = () => ({
     T({ type: 'routine', name: '프로모션 쿠폰 등록', cycle: '매월 25일', time: '1시간', steps: [] })
   ],
   people: [{ name: '박준호', role: '마케팅팀장', when: '우선순위가 겹칠 때, 최종 승인' }, { name: '이수민', role: '재무팀', when: '정산 금액 검토' }, { name: '최다은', role: '광고대행사', when: '집행 내역, 세금계산서' }, { name: '김현우', role: '물류센터', when: '협찬 출고, 배송 확인' }],
-  accounts: [{ sys: '쇼핑몰 어드민', how: '팀 공용 계정 · 박준호 팀장에게 요청' }, { sys: '메타 광고 관리자', how: '비즈니스 관리자에서 팀장이 권한 추가' }],
+  accounts: [{ sys: '쇼핑몰 어드민', id: 'marketing@회사메일', how: '팀 공용 계정 · 박준호 팀장에게 요청', pw: '팀 비밀번호 관리자에 공유돼 있음' }, { sys: '메타 광고 관리자', id: '개인 계정으로 접속', how: '비즈니스 관리자에서 팀장이 권한 추가', pw: '필요 없음' }],
   memo: ''
 });
 const blank = () => ({ v: 2, kind: '퇴사', dept: '', from: '', to: '', d1: '', d2: '', tasks: [newTask()], people: [{ name: '', role: '', when: '' }], accounts: [], memo: '' });
@@ -362,8 +379,10 @@ function stepBody(K) {
     ${S.people.map((p, i) => `<div class="prow"><input data-k="people.${i}.name" value="${esc(p.name)}" placeholder="이름" aria-label="이름"><input data-k="people.${i}.role" value="${esc(p.role)}" placeholder="재무팀 과장" aria-label="소속"><input data-k="people.${i}.when" value="${esc(p.when)}" placeholder="정산 금액이 다를 때" aria-label="물어볼 때"><button class="x" type="button" data-act="del" data-k="people" data-j="${i}" aria-label="관계자 삭제">${xi}</button></div>`).join('')}
     <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>`;
   if (step === 4) return `
-    <p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요. 비밀번호는 적지 않아요.</p>
-    ${S.accounts.map((a, i) => `<div class="prow two"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템·계정" aria-label="시스템"><input data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button></div>`).join('')}
+    <p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요.</p>
+    <div class="pwnote"><b>비밀번호는 직접 적지 말고 넘기는 방법만 적어요.</b> 이 문서는 PDF·노션으로 여러 사람에게 돌고 퇴사 뒤에도 남아요. 공용 계정이면 넘기기 전에 바꾸고, 새 비밀번호는 비밀번호 관리자나 직접 전달로 넘겨요.</div>
+    ${S.accounts.map((a, i) => `<div class="acc"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템 · 예: 쇼핑몰 어드민" aria-label="시스템"><input data-k="accounts.${i}.id" value="${esc(a.id || '')}" placeholder="아이디 · 접속 주소" aria-label="아이디"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button><input class="w2" data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><input class="w2" list="pwways" data-k="accounts.${i}.pw" value="${esc(a.pw || '')}" placeholder="비밀번호 넘기는 방법" aria-label="비밀번호 넘기는 방법"></div>`).join('')}
+    <datalist id="pwways"><option value="팀 비밀번호 관리자에 공유돼 있음"><option value="퇴사 전에 바꾸고 직접 전달"><option value="IT팀에 재발급 요청"><option value="본인 인증으로 재설정"><option value="필요 없음"></datalist>
     <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>`;
   return `
     <label class="f"><span>그 밖에 알아둘 것 <small>선택</small></span><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
@@ -468,7 +487,7 @@ function renderPreview() {
     ${dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>')}
     ${Object.entries(TYPES).map(([k, v]) => { const g = tasks.filter(t => t.type === k); return dsec('t-' + k, g.length && v.group, `${g.length}개`, g.map(tk).join('')); }).join('')}
     ${dsec('people', people.length && '누구에게 물어보면 되나요', `${people.length}명`, `<div class="ppl">${people.map(p => `<div><b style="font-weight:600">${esc(p.name)}</b>${p.role ? ' · ' + esc(p.role) : ''}<small>${esc(p.when)}</small></div>`).join('')}</div>`)}
-    ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템·계정</th><th>권한 받는 방법</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td></tr>`).join('')}</tbody></table>`)}
+    ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템</th><th>아이디</th><th>권한 받는 방법</th><th>비밀번호</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.id || '-')}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td><td style="white-space:normal;text-align:left">${esc(a.pw || '-')}</td></tr>`).join('')}</tbody></table>`)}
     ${dsec('memo', S.memo.trim() && '그 밖에 알아둘 것', '', `<p class="memo">${esc(S.memo)}</p>`)}
     <div class="sign"><div><i></i>인계자 ${esc(S.from)}</div><div><i></i>${K.to} ${esc(S.to)}</div><div><i></i>확인</div></div>`;
   if (CK) brk(CK); brk($('doc'));
@@ -515,7 +534,7 @@ $('editor').addEventListener('click', e => {
   if (a === 'down' && i < S.tasks.length - 1) { [S.tasks[i + 1], S.tasks[i]] = [S.tasks[i], S.tasks[i + 1]]; openTask = i + 1; noteOpen.clear(); }
   if (a === 'addTask') { S.tasks.push(newTask(b.dataset.v)); openTask = S.tasks.length - 1; }
   if (a === 'addPerson') S.people.push({ name: '', role: '', when: '' });
-  if (a === 'addAccount') S.accounts.push({ sys: '', how: '' });
+  if (a === 'addAccount') S.accounts.push({ sys: '', id: '', how: '', pw: '' });
   if (a === 'del') { get(b.dataset.k).splice(+b.dataset.j, 1); noteOpen.clear(); }
   if (a !== 'kind') isSample = false;
   save(); all();
@@ -535,7 +554,7 @@ function toMd() {
     });
   });
   const pp = S.people.filter(p => p.name); if (pp.length) { L.push('', '## 관계자'); pp.forEach(p => L.push(`- ${[p.name, p.role, p.when].filter(Boolean).join(' · ')}`)); }
-  const ac = S.accounts.filter(a => a.sys); if (ac.length) { L.push('', '## 계정·권한'); ac.forEach(a => L.push(`- ${a.sys}: ${a.how}`)); }
+  const ac = S.accounts.filter(a => a.sys); if (ac.length) { L.push('', '## 계정·권한'); ac.forEach(a => L.push(`- ${a.sys}: ${[a.id, a.how, a.pw && '비밀번호 ' + a.pw].filter(Boolean).join(' · ')}`)); }
   if (S.memo.trim()) L.push('', '## 그 밖에 알아둘 것', S.memo.trim());
   return L.join('\n') + '\n';
 }
@@ -640,6 +659,27 @@ let printClosed = null;
 addEventListener('beforeprint', () => { printClosed = new Set(closedSec); document.querySelectorAll('#doc .dsec').forEach(d => d.open = true); });
 addEventListener('afterprint', () => { if (printClosed) { closedSec.clear(); printClosed.forEach(x => closedSec.add(x)); printClosed = null; renderPreview(); } });
 $('pvToggle').addEventListener('click', () => { const o = $('preview').classList.toggle('open'); $('pvToggle').setAttribute('aria-expanded', o); $('pvLab').textContent = o ? '접기' : '전체 보기'; if (o) $('preview').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+
+(() => {
+  const K2 = 'toesa-handover-split', pg = document.querySelector('.page'), sp = $('split');
+  let lp = 45;
+  const apply = (v, keep) => {
+    document.body.classList.toggle('doconly', v === 0);
+    if (v) { lp = Math.min(70, Math.max(26, v)); pg.style.setProperty('--lp', lp + '%'); }
+    sp.setAttribute('aria-valuenow', Math.round(lp));
+    document.querySelectorAll('.pvmode button').forEach(b => b.setAttribute('aria-pressed', v === 0 ? b.dataset.w === '0' : Math.abs(+b.dataset.w - lp) < 3));
+    document.querySelector('.pvmode button[data-w="0"]').textContent = v === 0 ? '편집으로 돌아가기' : '문서만';
+    if (!keep) try { localStorage.setItem(K2, v); } catch (e) {}
+  };
+  try { const v = localStorage.getItem(K2); apply(v === null ? 45 : +v, true); } catch (e) { apply(45, true); }
+  document.querySelector('.pvmode').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const v = +b.dataset.w; apply(v === 0 && document.body.classList.contains('doconly') ? lp : v); if (v === 0) scrollTo({ top: 0 }); });
+  sp.addEventListener('pointerdown', e => { sp.setPointerCapture(e.pointerId); sp.classList.add('drag'); document.body.classList.add('dragging'); });
+  sp.addEventListener('pointermove', e => { if (!sp.hasPointerCapture(e.pointerId)) return; const r = pg.getBoundingClientRect(); apply((e.clientX - r.left) / r.width * 100, true); });
+  const end = e => { if (!sp.classList.contains('drag')) return; sp.classList.remove('drag'); document.body.classList.remove('dragging'); apply(lp); };
+  sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
+  sp.addEventListener('dblclick', () => apply(45));
+  sp.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { apply(lp - 4); e.preventDefault(); } if (e.key === 'ArrowRight') { apply(lp + 4); e.preventDefault(); } });
+})();
 pickVid();
 $('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.toggle('open'), v = h.querySelector('video'); $('hvBtn').setAttribute('aria-expanded', o); $('hvLab').textContent = o ? '영상 닫기' : '사용법 영상 보기'; if (o) v.play().catch(() => {}); else v.pause(); });
 try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
