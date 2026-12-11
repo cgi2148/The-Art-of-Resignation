@@ -249,6 +249,10 @@ figure{margin:0}
 .vfig .board .bd:first-child{padding-top:0}
 @media print{.dsec>summary{background:none}.fig,.vfig{background:none}}
 .crash{padding:20px;border:1px solid var(--warn);border-radius:10px;background:var(--card)}.crash b{font-size:17px}.crash p{margin:6px 0 0;color:var(--ink2);font-size:15px}.crash small{display:block;margin-top:14px;font-size:12px;color:var(--ink3);font-family:ui-monospace,monospace;word-break:break-all}
+.pw{display:grid;gap:0}.pw-p{padding:14px 0;border-top:1px solid var(--line)}.pw-p:first-child{border-top:0;padding-top:0}
+.pw-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}.pw-h b{font-size:16px;font-weight:600}.pw-h span{font-size:14px;color:var(--ink3)}
+.pw-r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:6px 0;font-size:15px}.pw-r span:first-child{color:var(--ink2)}
+@media(max-width:560px){.pw-r{grid-template-columns:1fr;gap:2px}}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -577,9 +581,9 @@ function matrix() {
   return { tasks, who, K };
 }
 function matrixHTML(mx) {
-  if (!mx.tasks.length) return '';
-  const lab = w => w === '나' ? `${mx.K.to}<small>지금은 나</small>` : esc(w);
-  return `<div class="mx"><table><thead><tr><th>업무</th>${mx.who.map(w => `<th>${lab(w)}</th>`).join('')}</tr></thead><tbody>${mx.tasks.map(t => `<tr><td>${esc(t.name)}</td>${mx.who.map(w => { const n = t.steps.filter(x => x.what).map((x, j) => (x.who || '나').trim() === w ? j + 1 : 0).filter(Boolean); return `<td class="${n.length ? 'on' : ''}">${n.length ? n.join(' · ') + '번' : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="vnote">칸의 숫자는 그 사람이 맡는 처리 순서예요.</p>`;
+  const others = mx.who.filter(w => w !== '나'); if (!others.length) return '';
+  const role = w => { const p = S.people.find(x => x.name.trim() === w); return p ? [p.role, p.when].filter(Boolean).join(' · ') : ''; };
+  return `<div class="pw">${others.map(w => { const rows = []; mx.tasks.forEach(t => { const acts = t.steps.filter(x => x.what && (x.who || '나').trim() === w).map(x => x.what); if (acts.length) rows.push([t.name, acts]); }); return `<div class="pw-p"><div class="pw-h"><b>${esc(w)}</b>${role(w) ? `<span>${esc(role(w))}</span>` : ''}</div>${rows.map(([n, a]) => `<div class="pw-r"><span>${esc(n)}</span><span>${a.map(esc).join('<br>')}</span></div>`).join('')}</div>`; }).join('')}</div>`;
 }
 const handRows = () => [...S.tasks.filter(t => t.name).map(t => ['t:' + t.name, t.name, TYPES[t.type].label]), ...S.accounts.filter(a => a.sys).map(a => ['a:' + a.sys, a.sys, '계정'])];
 const HCOL = ['같이 해봄', '혼자 해봄', '넘겨받음'];
@@ -597,8 +601,7 @@ function boardHTML() {
 const vf = (lab, body) => `<figure class="vfig"><figcaption>시각화 · ${lab}</figcaption>${body}</figure>`;
 const VIZ = {
   cal: { name: '자리 비운 기간 일정표', desc: '정기 업무와 마감을 날짜에 찍어서, 언제 뭘 해야 하는지 보여줘요' },
-  board: { name: '진행 중인 일 상태판', desc: '진행 중인 일의 상태, 마감, 다음 할 일, 막힌 점을 한곳에 모아요' },
-  people: { name: '업무 × 관계자 표', desc: '처리 순서에 적은 담당을 모아, 어떤 업무에 누가 엮여 있는지 보여줘요' },
+  people: { name: '사람별로 맡는 일', desc: '처리 순서에 적은 담당을 사람별로 모아, 누가 어느 업무에서 무엇을 해 주는지 보여줘요' },
   hand: { name: '인수 확인표', desc: '업무와 계정마다 같이 해봄 → 혼자 해봄 → 넘겨받음을 인수자가 체크해요' }
 };
 function vizOn(k) {
@@ -612,7 +615,7 @@ function vizStat(k) {
   const K = KINDS[S.kind];
   if (k === 'cal') { const c = calData(); if (!c.start) return [`기본 정보에 ${K.d1}을 적어야 만들어져요`, 1]; return c.miss.length ? [`일정 ${c.ev.length}개 · 주기를 못 읽은 업무 ${c.miss.length}개: ${c.miss.map(x => x.t.name || '이름 없는 업무').join(', ')}`, 2] : [`${c.span}일 동안 일정 ${c.ev.length}개${c.daily.length ? ` · 평일마다 하는 일 ${c.daily.length}개` : ''}`, 0]; }
   if (k === 'board') { const n = S.tasks.filter(t => t.type === 'project' && t.name).length; return n ? [`진행 중인 일 ${n}개${S.tasks.some(t => t.type === 'project' && t.name && !t.block) ? ' · 막힌 점은 업무 단계에서 적어요' : ''}`, 0] : ['진행 중인 일이 없어요', 1]; }
-  if (k === 'people') { const mx = matrix(); return mx.tasks.length ? [`업무 ${mx.tasks.length}개 · 사람 ${mx.who.length}명`, 0] : ['처리 순서에 담당을 적으면 만들어져요', 1]; }
+  if (k === 'people') { const n = matrix().who.filter(w => w !== '나').length; return n ? [`나 말고 ${n}명이 처리 순서에 나와요`, 0] : ['처리 순서에 다른 사람을 담당으로 적으면 만들어져요', 1]; }
   const r = handRows(), H = S.hand || {}, done = r.filter(([key]) => (H[key] || []).filter(Boolean).length === 3).length; return r.length ? [`업무·계정 ${r.length}개 중 ${done}개 넘겨받음`, 0] : ['업무나 계정을 적으면 만들어져요', 1];
 }
 function vizStep() {
@@ -645,10 +648,9 @@ function renderPreview() {
     ${dsec('must', must.length && (S.kind === '퇴사' || S.kind === '부서 이동' ? '먼저 챙길 일' : '자리를 비운 동안 꼭 처리할 일'), `${must.length}개`, `<div class="must">${must.map(t => `<div><span>${esc(t.name)}</span><span>${esc(whenOf(t))}</span></div>`).join('')}</div>`)}
     ${dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>')}
     ${vizOn('cal') ? dsec('cal', S.kind === '퇴사' || S.kind === '부서 이동' ? '넘긴 뒤 4주 일정' : '자리 비운 동안 일정', S.d1 ? '' : K.d1 + ' 필요', vf('일정표', calHTML(calData()))) : ''}
-    ${vizOn('board') ? dsec('board', boardHTML() && '진행 중인 일 상태판', '', vf('상태판', boardHTML())) : ''}
     ${Object.entries(TYPES).map(([k, v]) => { const g = tasks.filter(t => t.type === k); return dsec('t-' + k, g.length && v.group, `${g.length}개`, g.map(tk).join('')); }).join('')}
     ${dsec('people', people.length && '누구에게 물어보면 되나요', `${people.length}명`, `<div class="ppl">${people.map(p => `<div><b style="font-weight:600">${esc(p.name)}</b>${p.role ? ' · ' + esc(p.role) : ''}<small>${esc(p.when)}</small></div>`).join('')}</div>`)}
-    ${vizOn('people') ? (() => { const h = matrixHTML(matrix()); return dsec('mx', h && '업무별로 엮인 사람', '', vf('업무 × 관계자 표', h)); })() : ''}
+    ${vizOn('people') ? (() => { const h = matrixHTML(matrix()); return dsec('mx', h && '사람별로 맡는 일', '', vf('사람별로 맡는 일', h)); })() : ''}
     ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템</th><th>아이디</th><th>권한 받는 방법</th><th>비밀번호</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.id || '-')}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td><td style="white-space:normal;text-align:left">${esc(a.pw || '-')}</td></tr>`).join('')}</tbody></table>`)}
     ${dsec('memo', S.memo.trim() && '그 밖에 알아둘 것', '', `<p class="memo">${esc(S.memo)}</p>`)}
     ${vizOn('hand') ? (() => { const h = handHTML(); return dsec('hand', h && '인수 확인표', (() => { const r = handRows(), H = S.hand || {}; return r.filter(([k]) => (H[k] || []).filter(Boolean).length === 3).length + ' / ' + r.length; })(), vf('인수 확인표', h)); })() : ''}
