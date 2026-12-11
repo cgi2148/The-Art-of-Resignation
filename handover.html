@@ -109,7 +109,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 @media(max-width:560px){.opts{grid-template-columns:1fr}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--ink3)}
 .lnk{border:0;background:none;padding:0;color:var(--ink2);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.lnk:hover{color:var(--ink)}
-.stepnav{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stepnav{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .stepnav button{width:100%;border:0;background:none;padding:10px 0 0;border-top:3px solid var(--line);color:var(--ink3);font-size:14px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stepnav button.done{border-top-color:var(--ink3);color:var(--ink2)}.stepnav button[aria-current]{border-top-color:var(--ink);color:var(--ink);font-weight:600}
 .stepnav .sm{display:none}@media(max-width:560px){.stepnav .lg{display:none}.stepnav .sm{display:inline}}
@@ -259,6 +259,18 @@ figure{margin:0}
 .dno{display:inline-block;min-width:2.6em;color:var(--ink3);font-weight:600}
 .vz-p b{display:inline;font-size:14px;color:var(--ink);font-weight:600;margin-right:2px}
 .mlab{margin-top:18px;font-size:14px;font-weight:600;color:var(--ink2)}.mlab+.meta{margin-top:6px}
+.vadd{margin-top:32px;padding-top:20px;border-top:1px dashed var(--field)}.vadd-h{font-size:16px;font-weight:600;margin-bottom:10px}.vadd-h span{display:block;font-size:14px;font-weight:400;color:var(--ink3);margin-top:2px}
+.vz-top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px;align-items:start}.vz-top .vz-l{padding-right:0}
+.vex{margin:14px 16px 12px 0;padding:8px 10px 10px;border:1px solid var(--field);border-radius:8px;background:var(--bg);font-size:11px;line-height:1.4;color:var(--ink2);pointer-events:none}
+.vex-t{font-size:10px;color:var(--ink3);margin-bottom:4px}
+.vex-h{font-weight:600;color:var(--ink);padding-bottom:3px;border-bottom:1px solid var(--field)}.vex-h span{font-weight:400;color:var(--ink3);margin-left:4px}
+.vex-r{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px;padding:3px 0;border-bottom:1px solid var(--line)}.vex-r span:nth-child(2){color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vex-r em{font-style:normal;color:var(--ink3)}.vex-r em.due{color:var(--warn);font-weight:600}
+.vex-r.two{grid-template-columns:4.8em minmax(0,1fr)}.vex-p{margin-top:4px;color:var(--ink3)}.vex-p:first-of-type{margin-top:0}.vex-p b{color:var(--ink);font-weight:600;margin-right:4px}
+.vex-r.hand{grid-template-columns:minmax(0,1fr) 2.4em 2.4em 3.6em;align-items:center;justify-items:center}.vex-r.hand span{justify-self:start;color:var(--ink)}.vex-r.hand.head em{font-size:10px}
+.vex-r.hand i{width:10px;height:10px;border:1px solid var(--ink3);border-radius:2px}.vex-r.hand i.on{background:var(--ink);border-color:var(--ink)}
+@media(max-width:560px){.vz-top{grid-template-columns:1fr}.vex{margin:0 16px 12px 52px}.vz-p{flex-wrap:wrap;padding-left:52px;row-gap:6px}.vz-p select{width:100%}}
+.vz-p b{white-space:nowrap}.vz .vex b{display:inline;font-size:11px}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -389,11 +401,11 @@ function taskHTML(t, i) {
   </div></details>`;
 }
 
-const STEPS = ['기본 정보', '업무', '관계자', '계정·권한', '그림·표 추가', '확인·내보내기'], STEPS_S = ['기본', '업무', '관계자', '계정', '그림·표', '확인'], NST = STEPS.length;
+const STEPS = ['기본 정보', '업무', '관계자', '계정·권한', '확인·내보내기'], STEPS_S = ['기본', '업무', '관계자', '계정', '확인'], NST = STEPS.length;
 const SKEY = 'toesa-handover-step';
 let step = 0;
 if (!isSample) openTask = -1;
-try { step = isSample ? 0 : Math.min(6, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
+try { step = isSample ? 0 : Math.min(5, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
 const hasWork = () => S.tasks.some(t => t.name || t.steps.some(x => x.what)) || S.people.some(x => x.name) || !!S.from;
 const go = n => { step = n; try { localStorage.setItem(SKEY, n); } catch (e) {} };
 const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -424,21 +436,23 @@ function stepBody(K) {
     <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요. 처리 순서마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p>
     <div class="lh"><b>적은 업무 ${S.tasks.length}개</b><span>눌러서 펼치면 내용을 고칠 수 있어요</span></div>
     ${S.tasks.map(taskHTML).join('')}
-    <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>`;
+    <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>
+    ${vizBox('cal', '정기 업무의 주기와 진행 중인 일의 마감으로 만들어요')}`;
   if (step === 3) return `
     <p class="guide">후임이 막혔을 때 누구에게 물어보면 되는지 적어요.</p>
     <div class="phead"><span>이름</span><span>소속·역할</span><span>이럴 때 물어봐요</span></div>
     ${S.people.map((p, i) => `<div class="prow"><input data-k="people.${i}.name" value="${esc(p.name)}" placeholder="이름" aria-label="이름"><input data-k="people.${i}.role" value="${esc(p.role)}" placeholder="재무팀 과장" aria-label="소속"><input data-k="people.${i}.when" value="${esc(p.when)}" placeholder="정산 금액이 다를 때" aria-label="물어볼 때"><button class="x" type="button" data-act="del" data-k="people" data-j="${i}" aria-label="관계자 삭제">${xi}</button></div>`).join('')}
-    <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>`;
+    <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>
+    ${vizBox('people', '업무의 처리 순서에 적은 담당으로 만들어요')}`;
   if (step === 4) return `
     <p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요.</p>
     <div class="pwnote"><b>비밀번호는 직접 적지 말고 넘기는 방법만 적어요.</b> 이 문서는 PDF·노션으로 여러 사람에게 돌고 퇴사 뒤에도 남아요. 공용 계정이면 넘기기 전에 바꾸고, 새 비밀번호는 비밀번호 관리자나 직접 전달로 넘겨요.</div>
     ${S.accounts.map((a, i) => `<div class="acc"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템 · 예: 쇼핑몰 어드민" aria-label="시스템"><input data-k="accounts.${i}.id" value="${esc(a.id || '')}" placeholder="아이디 · 접속 주소" aria-label="아이디"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button><input class="w2" data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><input class="w2" list="pwways" data-k="accounts.${i}.pw" value="${esc(a.pw || '')}" placeholder="비밀번호 넘기는 방법" aria-label="비밀번호 넘기는 방법"></div>`).join('')}
     <datalist id="pwways"><option value="팀 비밀번호 관리자에 공유돼 있음"><option value="퇴사 전에 바꾸고 직접 전달"><option value="IT팀에 재발급 요청"><option value="본인 인증으로 재설정"><option value="필요 없음"></datalist>
     <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>`;
-  if (step === 5) return vizStep(K);
   return `
     <label class="f"><span>그 밖에 알아둘 것 <small>선택</small></span><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
+    ${vizBox('hand', '적은 업무와 계정으로 만들어요')}
     <div class="checks" id="checks"></div>
     <div class="exp"><button class="btn" type="button" data-act="export">노션·파일로 내보내기</button><button class="btn s" type="button" data-act="print">PDF로 저장</button></div>`;
 }
@@ -446,7 +460,7 @@ function stepBody(K) {
 function renderEditor() {
   const K = KINDS[S.kind];
   $('intro').hidden = step > 0;
-  $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 여섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
+  $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 다섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
   document.body.classList.toggle('home', step === 0);
   if (step === 0) { $('editor').innerHTML = startHTML(); return; }
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
@@ -511,7 +525,7 @@ const whenOf = t => t.type === 'project' ? (t.due ? fmtD(t.due) + ' 마감' : (t
 
 const closedSec = new Set();
 let secNo = 0, SECS = [], GCNT = {};
-const GRP = { must: 2, sum: 2, 't-routine': 2, 't-request': 2, 't-project': 2, people: 3, acc: 4, cal: 5, mx: 5, hand: 5, memo: 6 };
+const GRP = { must: 2, sum: 2, 't-routine': 2, 't-request': 2, 't-project': 2, people: 3, acc: 4, cal: 2, mx: 3, hand: 5, memo: 5 };
 const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function dsec(id, title, meta, body) {
   if (!title) return '';
@@ -625,6 +639,14 @@ function vizStat(k) {
   if (k === 'people') { const n = matrix().who.filter(w => w !== '나').length; return n ? [`나 말고 ${n}명이 처리 순서에 나와요`, 0] : ['처리 순서에 다른 사람을 담당으로 적으면 만들어져요', 1]; }
   const r = handRows(), H = S.hand || {}, done = r.filter(([key]) => (H[key] || []).filter(Boolean).length === 3).length; return r.length ? [`업무·계정 ${r.length}개 중 ${done}개 넘겨받음`, 0] : ['업무나 계정을 적으면 만들어져요', 1];
 }
+const VEX = {
+  cal: `<div class="vex-h">1주차 <span>1.4 – 1.10</span></div><div class="vex-r"><span>1.4 월</span><span>월간 정산 리포트</span><em>정기</em></div><div class="vex-r"><span>1.6 수</span><span>협찬 발송</span><em>정기</em></div><div class="vex-r"><span>1.8 금</span><span>프로모션 마감</span><em class="due">마감</em></div>`,
+  people: `<div class="vex-p"><b>이수민</b> 재무팀</div><div class="vex-r two"><span>월간 정산</span><span>금액을 검토해 줘요</span></div><div class="vex-p"><b>김현우</b> 물류센터</div><div class="vex-r two"><span>협찬 발송</span><span>상품을 출고해요</span></div>`,
+  hand: `<div class="vex-r hand head"><span></span><em>같이</em><em>혼자</em><em>넘겨받음</em></div><div class="vex-r hand"><span>월간 정산</span><i class="on"></i><i class="on"></i><i></i></div><div class="vex-r hand"><span>쇼핑몰 어드민</span><i class="on"></i><i></i><i></i></div>`
+};
+function vizCard(k) {
+  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div><label class="vz-p">${(() => { const x = SECS.find(z => z.id === (k === 'people' ? 'mx' : k)); return x && vizOn(k) ? `문서에서 <b>${x.no}</b> · ` : ''; })()}넣을 위치<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${Object.keys(VPOS).map(pk => `<option value="${pk}" ${vpos(k) === pk ? 'selected' : ''}>${esc(slotLabel(pk))}</option>`).join('')}</select></label></div>`; }
+const vizBox = (k, note) => `<div class="vadd"><div class="vadd-h">그림·표 넣기 <span>${note}</span></div>${vizCard(k)}</div>`;
 function vizStep() {
   return `
     <p class="guide">업무 흐름도 말고도 문서에 넣을 그림·표를 골라요. 이미 적은 내용으로 만들어지고, 넣을 위치도 정할 수 있어요.</p>
@@ -707,7 +729,7 @@ let confirmReset = false;
 const all = () => {
   try { renderEditor(); $('editor').querySelectorAll('.guide').forEach(brk); } catch (er) { crash('editor', er); }
   try { renderPreview(); } catch (er) { crash('doc', er); }
-  if (step === 5) try { renderEditor(); $('editor').querySelectorAll('.guide').forEach(brk); } catch (er) { crash('editor', er); }
+  if ($('editor').querySelector('[data-vpos]')) try { renderEditor(); $('editor').querySelectorAll('.guide').forEach(brk); } catch (er) { crash('editor', er); }
 };
 
 $('editor').addEventListener('input', e => {
