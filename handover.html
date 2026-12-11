@@ -50,7 +50,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .editor{padding:28px max(2.5vw,16px) 64px;border-right:1px solid var(--line)}
 .preview{padding:28px max(2.5vw,16px) 64px;position:sticky;top:60px;max-height:calc(100vh - 60px);overflow:auto}
 @media(max-width:1000px){.page{grid-template-columns:1fr}.editor{border-right:0;border-bottom:1px solid var(--line)}.preview{position:static;max-height:none}}
-.howv{margin-top:10px}.howv summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.howv .vid{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.vid video.ph{aspect-ratio:9/16;max-height:78vh;object-fit:contain}
+.hv-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f7f4ed}.hv-frame video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.hv-frame video.ph{aspect-ratio:9/16;max-height:72vh;object-fit:contain}
+.hv-b{display:none;width:100%;align-items:center;gap:12px;padding:10px 14px 10px 10px;border:1px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.hv-b img{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line)}
+.hv-b span{flex:1}.hv-b b{display:block;font-size:15px;font-weight:600}.hv-b small{display:block;font-size:12px;color:var(--ink3)}
+.hv-b i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.hv-b{display:flex}.hv .hv-frame{display:none;margin-top:10px}.hv.open .hv-frame{display:block}}
+.intro .hv{margin-top:14px}
 .intro h1{font-size:clamp(26px,3vw,32px);line-height:1.2;letter-spacing:-.6px}.intro p{margin:8px 0 0;color:var(--ink2);font-size:15px}
 .sec{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:rgba(0,0,0,.03) 0 1px 2px}
 .sec>h2{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--line)}.sec>h2>span{display:flex;align-items:center;gap:10px}.sec>h2 small{font-size:13px;font-weight:400;color:var(--ink3)}
@@ -84,10 +90,10 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 .prow input{height:40px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:15px;width:100%}
 @media(max-width:560px){.row{grid-template-columns:16px 5.5em minmax(0,1fr) 32px 32px}.prow{grid-template-columns:1fr 1fr 32px}.prow input:nth-child(3){grid-column:1/3;grid-row:2}.prow .x{grid-column:3;grid-row:1}}
 .add{margin-top:8px;display:inline-flex;align-items:center;gap:6px}
-.sample{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--sunk);font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.sample{margin-top:20px;padding:10px 14px;border-radius:10px;background:var(--sunk);font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 </style>
 <main class="page">
-<section class="editor" id="editor" aria-label="인수인계서 작성"></section>
+<section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>28초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
 
 <style>
 .pvbar{display:none}
@@ -257,9 +263,9 @@ function taskHTML(t, i) {
 
 function renderEditor() {
   const K = KINDS[S.kind];
+  $('lead').textContent = K.lead + ' 단계마다 담당을 적으면 흐름도가 그려져요.'; brk($('lead'));
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
-  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p><details class="howv"><summary>사용법 영상 보기 · 28초</summary><div class="vid"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="none" aria-label="인수인계의 정석 사용법 영상"></video></div></details></div>
   <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="btn s" type="button" data-act="clear" style="min-height:36px;background:var(--card)">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>
   <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
   <div class="sec"><h2><span><span class="num">1</span>기본 정보</span></h2>
@@ -381,7 +387,7 @@ function parseSteps(txt) {
   });
 }
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-const all = () => { const hv = document.querySelector('.howv'), wasOpen = hv && hv.open; renderEditor(); if (wasOpen) document.querySelector('.howv').open = true; pickVid(); renderPreview(); brk($('editor').querySelector('.intro')); brk($('editor').querySelector('.guide')); };
+const all = () => { renderEditor(); renderPreview(); brk($('editor').querySelector('.guide')); };
 
 $('editor').addEventListener('input', e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
@@ -392,7 +398,7 @@ $('editor').addEventListener('input', e => {
   if (m) { const d = el.closest('details.task'), t = S.tasks[+m[1]]; d.querySelector('.tn').textContent = t.name || '이름 없는 업무'; d.querySelector('.ts').textContent = sumText(t); }
   if (/^people\.\d+\.name$/.test(k)) $('owners').innerHTML = ['나', ...S.people.map(p => p.name).filter(Boolean)].map(o => `<option value="${esc(o)}">`).join('');
 });
-$('editor').addEventListener('toggle', e => { if (e.target.matches('.howv')) { const v = e.target.querySelector('video'); if (e.target.open) v.play().catch(() => {}); else v.pause(); return; } if (e.target.matches('details.task') && e.target.open) openTask = +e.target.dataset.i; }, true);
+$('editor').addEventListener('toggle', e => { if (e.target.matches('details.task') && e.target.open) openTask = +e.target.dataset.i; }, true);
 $('editor').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, i = +b.dataset.i;
@@ -532,6 +538,9 @@ let printClosed = null;
 addEventListener('beforeprint', () => { printClosed = new Set(closedSec); document.querySelectorAll('#doc .dsec').forEach(d => d.open = true); });
 addEventListener('afterprint', () => { if (printClosed) { closedSec.clear(); printClosed.forEach(x => closedSec.add(x)); printClosed = null; renderPreview(); } });
 $('pvToggle').addEventListener('click', () => { const o = $('preview').classList.toggle('open'); $('pvToggle').setAttribute('aria-expanded', o); $('pvLab').textContent = o ? '접기' : '전체 보기'; if (o) $('preview').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+pickVid();
+$('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.toggle('open'), v = h.querySelector('video'); $('hvBtn').setAttribute('aria-expanded', o); $('hvLab').textContent = o ? '영상 닫기' : '사용법 영상 보기'; if (o) v.play().catch(() => {}); else v.pause(); });
+try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
 all();
 }
 </script>

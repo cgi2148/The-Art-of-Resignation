@@ -46,11 +46,18 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.6px}
 </style>
 <header class="nav"><div class="wrap">
   <nav class="brands" aria-label="서비스"><a href="index.html" aria-current="page">퇴사<span class="lg">의 정석</span></a><a href="handover.html">인수인계<span class="lg">의 정석</span></a></nav>
-  <nav class="links" aria-label="주요 메뉴"><a href="#tool">계산하기</a><a href="#howto">사용법</a><a href="#guide">안내</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
+  <nav class="links" aria-label="주요 메뉴"><a href="#tool">계산하기</a><a href="#guide">안내</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
 </div></header>
 
 <style>
 .hero{padding-bottom:clamp(48px,6vw,88px)}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}@media(max-width:960px){.htop{grid-template-columns:1fr;gap:20px}}
+.hv-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f7f4ed}.hv-frame video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.hv-frame video.ph{aspect-ratio:9/16;max-height:72vh;object-fit:contain}
+.hv-b{display:none;width:100%;align-items:center;gap:12px;padding:10px 14px 10px 10px;border:1px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.hv-b img{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line)}
+.hv-b span{flex:1}.hv-b b{display:block;font-size:15px;font-weight:600}.hv-b small{display:block;font-size:12px;color:var(--ink3)}
+.hv-b i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.hv-b{display:flex}.hv .hv-frame{display:none;margin-top:10px}.hv.open .hv-frame{display:block}}
 .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;letter-spacing:-1.2px}
 .eyebrow{font-size:14px;color:var(--ink2);margin-bottom:12px}.eyebrow b{color:var(--acc);font-weight:600}
 .tool{margin-top:32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:1px solid var(--field);border-radius:16px;background:var(--card);box-shadow:rgba(0,0,0,.04) 0 1px 2px,rgba(0,0,0,.06) 0 16px 40px;overflow:hidden}
@@ -100,9 +107,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 @media(max-width:600px){.in,.out{padding:20px}.tabs{margin:0 -20px;padding:0 12px}.row3{grid-template-columns:1fr 1fr}.row3 label:last-child{grid-column:1/-1}.kp{grid-template-columns:1fr 1fr}.kp div:nth-child(2){border-right:0}.kp div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
 </style>
 <section class="band hero" id="top"><div class="wrap">
+  <div class="htop"><div>
   <div class="eyebrow"><b>퇴사 전에</b> · 2026·2027년 기준 금액으로 계산해요</div>
   <h1><span class="u">퇴사일을 정하기 전에</span> <span class="u">받을 돈과 할 일부터 확인하세요</span></h1>
   <p class="lead"><span class="u">내 상황을 적으면 실업급여, 퇴직금, 퇴사 후 일정, 놓치기 쉬운 혜택을 한 번에 보여 드려요.</span> <span class="u">퇴사일을 바꾸면 무엇이 달라지는지도 바로 비교해요.</span></p>
+  </div><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/toesa-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>24초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/toesa-web.mp4" data-phone="media/toesa-phone.mp4" data-web-poster="media/toesa-web-poster.jpg" data-phone-poster="media/toesa-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="퇴사의 정석 사용법 영상"></video></div></div></div>
 
   <div class="tool" id="tool">
     <form class="in" id="form" onsubmit="return false">
@@ -158,10 +167,6 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .faq summary::-webkit-details-marker{display:none}.faq summary svg{flex:none;transition:transform .2s}.faq details[open] summary svg{transform:rotate(180deg)}
 .faq p{margin:0 0 18px;color:var(--ink2);font-size:15px;max-width:46em}
 .gsub{margin-top:56px}
-.howto{margin-top:56px}.vids{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.vid{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.vid video.ph{aspect-ratio:9/16;max-height:78vh;object-fit:contain}
-.vid div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:15px;font-weight:600}.vid a{font-size:13px;font-weight:400;color:var(--ink2)}
-@media(max-width:760px){.vids{grid-template-columns:1fr}}
 
 .ho{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .ho h3{font-size:19px;letter-spacing:-.3px}.ho p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
@@ -175,11 +180,6 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
     <div class="sc"><div class="st"><span class="dot" style="background:var(--warn)"></span>확인 필요</div><p>유급일이 180일 근처이거나 퇴사 사유가 애매할 때예요. 고용보험 이력이나 고용센터로 한 번 더 확인하라고 알려 드려요.</p></div>
     <div class="sc"><div class="st"><span class="dot" style="background:var(--acc)"></span>요건 미충족으로 보임</div><p>지금 조건으로는 어려워요. 무엇이 바뀌면 달라지는지, 대신 받을 수 있는 지원은 무엇인지 보여 드려요.</p></div>
   </div>
-  <div class="howto" id="howto"><h2>사용법 영상</h2>
-    <div class="vids">
-      <figure class="vid" style="margin:0"><video data-web="media/toesa-web.mp4" data-phone="media/toesa-phone.mp4" data-web-poster="media/toesa-web-poster.jpg" data-phone-poster="media/toesa-phone-poster.jpg" muted loop playsinline controls preload="none" aria-label="퇴사의 정석 사용법 영상"></video><div><span>퇴사의 정석 · 24초</span><a href="#tool">직접 해 보기</a></div></figure>
-      <figure class="vid" style="margin:0"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="none" aria-label="인수인계의 정석 사용법 영상"></video><div><span>인수인계의 정석 · 28초</span><a href="handover.html">직접 해 보기</a></div></figure>
-    </div></div>
   <div class="gsub" id="faq"><h2>자주 묻는 질문</h2><div class="faq" id="faqs"></div></div>
   <div class="ho"><div><h3>인수인계도 정석대로</h3><p>퇴사, 육아휴직, 부서 이동 때 쓰는 인수인계서를 가이드대로 만들어요.</p></div><a class="btn s" href="handover.html">인수인계의 정석 열기</a></div>
 </div></section>
@@ -398,7 +398,8 @@ $('nf').addEventListener('submit', e => {
 });
 function pickVid() { const ph = matchMedia('(max-width: 760px)').matches; document.querySelectorAll('video[data-web]').forEach(v => { const src = ph ? v.dataset.phone : v.dataset.web, pos = ph ? v.dataset.phonePoster : v.dataset.webPoster; if (v.getAttribute('src') !== src) { const was = !v.paused; v.setAttribute('src', src); v.setAttribute('poster', pos); v.classList.toggle('ph', ph); if (was) v.play().catch(() => {}); } }); }
 pickVid(); try { matchMedia('(max-width: 760px)').addEventListener('change', pickVid); } catch (e) {}
-try { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(() => {}); } else v.pause(); }), { threshold: .5 }); document.querySelectorAll('.vid video').forEach(v => io.observe(v)); } catch (e) {}
+$('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.toggle('open'), v = h.querySelector('video'); $('hvBtn').setAttribute('aria-expanded', o); $('hvLab').textContent = o ? '영상 닫기' : '사용법 영상 보기'; if (o) v.play().catch(() => {}); else v.pause(); });
+try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
 render();
 }
 </script>
