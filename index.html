@@ -41,7 +41,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.6px}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top">퇴사의 정석</a>
-  <nav class="links" aria-label="주요 메뉴"><a href="#check">점검 항목</a><a href="#schedule">일정</a><a href="#faq">자주 묻는 질문</a><a class="btn" href="#notify">오픈 알림 받기</a></nav>
+  <nav class="links" aria-label="주요 메뉴"><a href="handover.html">인수인계서</a><a href="#check">점검 항목</a><a href="#schedule">일정</a><a href="#faq">자주 묻는 질문</a><a class="btn" href="#notify">오픈 알림 받기</a></nav>
 </div></header>
 
 <style>
@@ -62,7 +62,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .sample{font-size:12px;color:var(--ink3);margin-top:16px}
 .total{font-size:14px;color:var(--ink2)}.big{font-size:clamp(40px,5.4vw,60px);font-weight:600;letter-spacing:-1.6px;line-height:1.05;margin-top:6px;white-space:nowrap}
 .lines{margin-top:20px;border-top:1px solid var(--line)}
-.ln{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.ln span:last-child{white-space:nowrap;text-align:right}
+.ln{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.ln>span:first-child{flex:1 1 auto}.ln>span:last-child{flex:none;max-width:42%;white-space:nowrap;text-align:right}.ln>span:last-child small{white-space:normal}.ln .st{justify-content:flex-end}
 .ln small{display:block;font-size:13px;color:var(--ink3)}
 .st{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;flex:none}
 .tip{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:var(--sunk);font-size:15px;line-height:1.5}
@@ -145,6 +145,18 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 </div></section>
 
 <style>
+.ho{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.ho ul{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.ho li{padding:6px 12px;border:1px solid var(--field);border-radius:999px;font-size:14px;color:var(--ink2)}
+@media(max-width:720px){.ho{grid-template-columns:1fr}}
+</style>
+<section class="band" id="handover"><div class="wrap ho">
+  <div><h2><span class="u">인수인계서도</span> <span class="u">가이드대로 적으면 완성돼요</span></h2>
+  <p class="lead"><span class="u">단계마다 누가 하는지 적으면 업무 흐름도가 그려지고, 후임이 막힐 곳을 미리 짚어 드려요.</span> <span class="u">퇴사 말고도 자리를 비울 때 쓸 수 있어요.</span></p>
+  <ul><li>퇴사</li><li>육아휴직</li><li>부서 이동</li><li>장기 휴가</li></ul></div>
+  <a class="btn" href="handover.html">인수인계서 쓰기</a>
+</div></section>
+
+<style>
 .sched{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .tl{border-top:1px solid var(--line)}
 .tr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -218,6 +230,12 @@ const I = {
   info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 };
+
+function brk(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [];
+  while (w.nextNode()) { const n = w.currentNode; if (/[.!?]\s+\S/.test(n.nodeValue) && !n.parentElement.closest('script,style,svg,input,textarea,button,summary,h1,h2,.lead,.big,label,table')) ns.push(n); }
+  ns.forEach(n => { const f = document.createDocumentFragment(); n.nodeValue.split(/(?<=[.!?])\s+(?=\S)/).forEach((s, i) => { if (i) f.appendChild(document.createElement('br')); f.appendChild(document.createTextNode(s)); }); n.replaceWith(f); });
+}
 let reason = 'advised';
 const RHINT = { contract: '계약 기간이 끝나 재계약하지 않은 경우예요. 회사가 갱신을 제안했는데 거절했다면 확인이 필요해요', advised: '회사가 먼저 그만두기를 권했다면 이직확인서 사유가 권고사직으로 적혔는지 꼭 확인해요', self: '원칙적으로 실업급여 대상이 아니에요. 다만 정당한 사유가 있으면 받을 수 있어요' };
 
@@ -267,6 +285,7 @@ function render() {
   if (!tip && reason === 'self') tip = `<div class="tip"><span style="color:var(--warn)">${I.info}</span><span>자진퇴사라도 통근 시간, 임금 체불, 회사 이전 같은 정당한 사유가 있으면 받을 수 있어요. 해당되면 확인할 서류를 안내해 드려요</span></div>`;
   $('tipWrap').innerHTML = tip;
   renderTl(leave);
+  brk($('lines')); brk($('tipWrap')); brk($('tl')); brk($('rhint'));
 }
 
 function renderTl(leave) {
@@ -307,6 +326,7 @@ $('nf').addEventListener('submit', e => {
   $('msg').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '프로토타입이라 실제로 저장되지는 않았어요. 정식 페이지에서는 이 자리에서 신청이 접수돼요' : '이메일 주소를 확인해 주세요';
 });
 render();
+brk(document.body);
 }
 </script>
 </body>
