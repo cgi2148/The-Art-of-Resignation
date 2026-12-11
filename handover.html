@@ -274,6 +274,7 @@ figure{margin:0}
 .vex-r.three{grid-template-columns:minmax(0,1fr) 3em 3.6em}.vex-r.three span{color:var(--ink)}.vex-r.three.head em{font-size:10px}.vex svg{display:block;color:var(--ink2)}
 .tk .tkm{font-size:14px;color:var(--ink2);margin-bottom:4px}.tk .tkm .kk{margin-left:0}
 .dbody>.vfig{margin-top:20px}.dbody>.vfig:first-child{margin-top:0}
+.vk{font-style:normal;font-size:13px;font-weight:600;color:var(--ink3);margin-right:8px}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -624,11 +625,11 @@ function boardHTML() {
 }
 const vf = (lab, body) => `<figure class="vfig"><figcaption>${lab}</figcaption>${body}</figure>`;
 const VIZ = {
-  sum: { name: '한눈에 보기 표', desc: '모든 업무를 종류, 주기·기한과 함께 한 표로 모아요', fixed: '먼저 챙길 일 바로 다음' },
-  flow: { name: '업무 흐름도', desc: '처리 순서를 담당별 칸으로 나눠 화살표로 그려요', fixed: '업무마다 처리 순서 위' },
-  cal: { name: '자리 비운 기간 일정표', desc: '정기 업무와 마감을 날짜에 찍어서, 언제 뭘 해야 하는지 보여줘요' },
-  people: { name: '사람별로 맡는 일', desc: '처리 순서에 적은 담당을 사람별로 모아, 누가 어느 업무에서 무엇을 해 주는지 보여줘요' },
-  hand: { name: '인수 확인표', desc: '업무와 계정마다 같이 해봄 → 혼자 해봄 → 넘겨받음을 인수자가 체크해요' }
+  sum: { kind: '표', name: '업무 목록표', desc: '맡길 업무를 한 장에 모은 표예요. 업무마다 종류와 언제 하는지가 같이 적혀요.', fixed: '먼저 챙길 일 바로 다음' },
+  flow: { kind: '그림', name: '업무 흐름도', desc: '한 업무를 누가 어떤 순서로 하는지 화살표로 그린 그림이에요. 업무마다 하나씩 그려져요.', fixed: '업무마다 처리 순서 위' },
+  cal: { kind: '표', name: '일정표', desc: '자리를 비운 동안 날짜별로 해야 할 일을 정리해요. 예: 1월 6일(수) 협찬 발송' },
+  people: { kind: '표', name: '사람별 할 일', desc: '다른 사람이 어떤 업무에서 무엇을 해 주는지 사람 기준으로 모아요. 누구에게 무엇을 부탁할지 바로 보여요.' },
+  hand: { kind: '표', name: '인수 확인표', desc: '인수자가 업무마다 같이 해봄 → 혼자 해봄 → 넘겨받음을 체크해요. 세 칸이 다 차면 인계가 끝난 거예요.' }
 };
 function vizOn(k) {
   if ((k === 'sum' || k === 'flow') && !(S.viz && k in S.viz)) return true;
@@ -655,7 +656,7 @@ const VEX = {
   hand: `<div class="vex-r hand head"><span></span><em>같이</em><em>혼자</em><em>넘겨받음</em></div><div class="vex-r hand"><span>월간 정산</span><i class="on"></i><i class="on"></i><i></i></div><div class="vex-r hand"><span>쇼핑몰 어드민</span><i class="on"></i><i></i><i></i></div>`
 };
 function vizCard(k) {
-  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div>${v.fixed ? `<div class="vz-p">들어가는 곳 · ${v.fixed}</div>` : `<label class="vz-p">넣을 곳<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${SECS_LAST.map(x => `<option value="${x.id}" ${vpos(k) === x.id ? 'selected' : ''}>${esc(x.no + ' ' + x.title)} 안</option>`).join('')}</select></label>`}</div>`; }
+  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b><em class="vk">${v.kind}</em>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div>${v.fixed ? `<div class="vz-p">들어가는 곳 · ${v.fixed}</div>` : `<label class="vz-p">넣을 곳<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${SECS_LAST.map(x => `<option value="${x.id}" ${vpos(k) === x.id ? 'selected' : ''}>${esc(x.no + ' ' + x.title)} 안</option>`).join('')}</select></label>`}</div>`; }
 const vizBox = (ks, note) => `<div class="vadd"><div class="vadd-h">그림·표 넣기 <span>${note}</span></div><div class="vzs">${[].concat(ks).map(vizCard).join('')}</div></div>`;
 
 
@@ -666,7 +667,7 @@ let SECS_LAST = [];
 function vizFig(k) {
   const K = KINDS[S.kind];
   if (k === 'cal') return vf(S.kind === '퇴사' || S.kind === '부서 이동' ? '일정표 · 넘긴 뒤 4주' : '일정표 · 자리 비운 동안', calHTML(calData()));
-  if (k === 'people') { const h = matrixHTML(matrix()); return h ? vf('사람별로 맡는 일', h) : ''; }
+  if (k === 'people') { const h = matrixHTML(matrix()); return h ? vf('사람별 할 일', h) : ''; }
   if (k === 'hand') { const h = handHTML(); if (!h) return ''; const r = handRows(), H = S.hand || {}; return vf(`인수 확인표 · ${r.filter(([x]) => (H[x] || []).filter(Boolean).length === 3).length} / ${r.length} 넘겨받음`, h); }
   return '';
 }
@@ -695,7 +696,7 @@ function renderPreview() {
     <div class="meta"><div><small>인계자</small>${esc(S.from) || '-'}</div><div><small>${K.to}</small>${esc(S.to) || '미정'}</div><div><small>${K.d1}</small>${fmtD(S.d1) || '-'}</div><div><small>${K.d2 || '작성일'}</small>${K.d2 ? fmtD(S.d2) || '-' : fmtD(new Date().toLocaleDateString('sv'))}</div></div>
     <div class="dtools"><button type="button" class="ghost" data-fold="open">모두 펼치기</button><button type="button" class="ghost" data-fold="close">모두 접기</button></div>
     ${dsec('must', must.length && (S.kind === '퇴사' || S.kind === '부서 이동' ? '먼저 챙길 일' : '자리를 비운 동안 꼭 처리할 일'), `${must.length}개`, `<div class="must">${must.map(t => `<div><span>${esc(t.name)}</span><span>${esc(whenOf(t))}</span></div>`).join('')}</div>`)}
-    ${vizOn('sum') ? dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>') : ''}
+    ${vizOn('sum') ? dsec('sum', '업무 목록표', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>') : ''}
     ${tasks.map(t => dsec('task-' + (S.tasks.indexOf(t) + 1), t.name || '이름 없는 업무', TYPES[t.type].label, tk(t))).join('')}
     ${dsec('people', people.length && '누구에게 물어보면 되나요', `${people.length}명`, `<div class="ppl">${people.map(p => `<div><b style="font-weight:600">${esc(p.name)}</b>${p.role ? ' · ' + esc(p.role) : ''}<small>${esc(p.when)}</small></div>`).join('')}</div>`)}
     ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템</th><th>아이디</th><th>권한 받는 방법</th><th>비밀번호</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.id || '-')}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td><td style="white-space:normal;text-align:left">${esc(a.pw || '-')}</td></tr>`).join('')}</tbody></table>`)}
