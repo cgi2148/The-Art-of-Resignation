@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 <header class="nav"><div class="in">
   <nav class="brands" aria-label="서비스"><a href="index.html">퇴사<span class="lg">의 정석</span></a><a href="handover.html" aria-current="page">인수인계<span class="lg">의 정석</span></a></nav>
-  <div class="acts"><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><span class="note" id="saved">이 브라우저에만 저장돼요</span><button class="btn s" type="button" id="ioOpen">노션<span class="lg"> · 파일</span></button><button class="btn" type="button" id="print">PDF<span class="lg">로 저장</span></button></div>
+  <div class="acts"><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><span class="note" id="saved">이 브라우저에만 저장돼요</span><button class="btn s" type="button" id="ioOpen">노션<span class="lg">&nbsp;· 파일</span></button><button class="btn" type="button" id="print">PDF<span class="lg">로 저장</span></button></div>
 </div></header>
 
 <style>
@@ -77,7 +77,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 .prow input{height:40px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:15px;width:100%}
 @media(max-width:560px){.row{grid-template-columns:16px 5.5em minmax(0,1fr) 32px 32px}.prow{grid-template-columns:1fr 1fr 32px}.prow input:nth-child(3){grid-column:1/3;grid-row:2}.prow .x{grid-column:3;grid-row:1}}
 .add{margin-top:8px;display:inline-flex;align-items:center;gap:6px}
-.sample{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.sample{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--sunk);font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 </style>
 <main class="page">
 <section class="editor" id="editor" aria-label="인수인계서 작성"></section>
@@ -230,6 +230,7 @@ function renderEditor() {
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
   <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p></div>
+  <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="btn s" type="button" data-act="clear" style="min-height:36px;background:var(--card)">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>
   <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
   <div class="sec"><h2>기본 정보</h2>
     <div class="grid2" style="margin-top:12px">${inp('dept', '부서 · 맡은 일', '예: 마케팅팀 · 운영 담당')}${inp('from', '인계자', '내 이름')}</div>
@@ -252,7 +253,7 @@ function renderEditor() {
     <label class="f" style="margin-top:10px"><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용을 자유롭게 적어요. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
   </div>
   <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
-  <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="ghost" type="button" data-act="clear">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>`;
+`;
 }
 
 function wrap(t, n) {
