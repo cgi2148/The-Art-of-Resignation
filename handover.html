@@ -248,6 +248,7 @@ figure{margin:0}
 .vfig figcaption{margin:0 -16px 14px}.fig figcaption span{font-weight:400;color:var(--ink3)}
 .vfig .board .bd:first-child{padding-top:0}
 @media print{.dsec>summary{background:none}.fig,.vfig{background:none}}
+.crash{padding:20px;border:1px solid var(--warn);border-radius:10px;background:var(--card)}.crash b{font-size:17px}.crash p{margin:6px 0 0;color:var(--ink2);font-size:15px}.crash small{display:block;margin-top:14px;font-size:12px;color:var(--ink3);font-family:ui-monospace,monospace;word-break:break-all}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -337,6 +338,14 @@ function migrate(o) {
 let S, isSample = false;
 try { S = migrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = null; }
 if (!S) { S = sample(); isSample = true; }
+try {
+  if (!KINDS[S.kind]) S.kind = '퇴사';
+  ['tasks', 'people', 'accounts'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+  S.tasks = S.tasks.filter(Boolean).map(t => { const n = Object.assign(newTask(TYPES[t.type] ? t.type : 'routine'), t); if (!TYPES[n.type]) n.type = 'routine'; n.steps = (Array.isArray(n.steps) ? n.steps : []).filter(Boolean).map(x => Object.assign({ who: '나', what: '', note: '' }, x)); return n; });
+  S.people = S.people.filter(Boolean).map(x => Object.assign({ name: '', role: '', when: '' }, x));
+  S.accounts = S.accounts.filter(Boolean).map(x => Object.assign({ sys: '', id: '', how: '', pw: '' }, x));
+  ['dept', 'from', 'to', 'd1', 'd2', 'memo'].forEach(k => { if (typeof S[k] !== 'string') S[k] = S[k] == null ? '' : String(S[k]); });
+} catch (e) { console.error('normalize', e); }
 let openTask = 0, clearArm = false;
 const noteOpen = new Set();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); $('saved').textContent = '이 브라우저에 저장됐어요'; } catch (e) { $('saved').textContent = '저장할 수 없는 브라우저예요'; } };
@@ -655,7 +664,25 @@ function parseSteps(txt) {
   });
 }
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-const all = () => { renderEditor(); renderPreview(); $('editor').querySelectorAll('.guide').forEach(brk); };
+function crash(where, er) {
+  console.error(where, er);
+  const msg = esc((er && (er.stack || er.message)) || String(er)).split('\n').slice(0, 3).join('<br>');
+  const box = where === 'editor' ? $('editor') : $('doc');
+  box.innerHTML = `<div class="crash"><b>화면을 그리다 문제가 생겼어요</b><p>저장된 내용은 그대로 있어요. 아래 버튼으로 먼저 받아 두고 다시 시작할 수 있어요.</p><div class="exp"><button class="btn s" type="button" data-fix="dl">저장된 내용 파일로 받기</button><button class="btn s" type="button" data-fix="home">처음 화면으로</button><button class="btn s" type="button" data-fix="reset">새로 시작</button></div><small>${msg}</small></div>`;
+  if (where === 'editor') $('intro').hidden = false;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fix]'); if (!b) return;
+  const f = b.dataset.fix;
+  if (f === 'dl') { let raw = ''; try { raw = localStorage.getItem(KEY) || ''; } catch (er) {} const u = URL.createObjectURL(new Blob([raw], { type: 'application/json' })), l = document.createElement('a'); l.href = u; l.download = '인수인계서_백업.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
+  if (f === 'home') { go(0); all(); return; }
+  if (f === 'reset') { if (!confirmReset) { confirmReset = true; b.textContent = '한 번 더 누르면 지우고 새로 시작해요'; return; } S = blank(); isSample = false; openTask = 0; go(1); save(); all(); }
+});
+let confirmReset = false;
+const all = () => {
+  try { renderEditor(); $('editor').querySelectorAll('.guide').forEach(brk); } catch (er) { crash('editor', er); }
+  try { renderPreview(); } catch (er) { crash('doc', er); }
+};
 
 $('editor').addEventListener('input', e => {
   const el = e.target;
