@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인수인계서 · 퇴사의 정석</title>
 <meta name="description" content="퇴사, 육아휴직, 부서 이동, 장기 휴가 때 필요한 인수인계서를 가이드에 따라 쓰면 업무 흐름도와 점검 목록이 함께 만들어져요.">
+<script>try{var t=localStorage.getItem("toesa-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <style>
@@ -22,6 +23,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid rgba(59,130,246,.5);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:0;background:var(--btn);color:var(--btnInk);box-shadow:rgba(255,255,255,.2) 0 .5px 0 inset,rgba(0,0,0,.2) 0 0 0 .5px inset,rgba(0,0,0,.05) 0 1px 2px}
 .btn.s{background:transparent;color:var(--ink);border:1px solid var(--field);box-shadow:none;font-weight:400}
+.theme{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--field);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;flex:none}.theme:hover{background:var(--sunk)}
 .ghost{border:0;background:transparent;color:var(--ink2);font-size:13px;cursor:pointer;padding:6px 4px;min-height:32px}.ghost:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -40,7 +42,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <header class="nav"><div class="in">
   <a class="logo" href="index.html">퇴사의 정석</a>
   <nav class="tabs" aria-label="기능"><a href="index.html">퇴사 점검</a><a href="handover.html" aria-current="page">인수인계서</a></nav>
-  <div class="acts"><span class="note" id="saved">이 브라우저에만 저장돼요</span><button class="btn s" type="button" id="copy">텍스트 복사</button><button class="btn" type="button" id="print">PDF로 저장</button></div>
+  <div class="acts"><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><span class="note" id="saved">이 브라우저에만 저장돼요</span><button class="btn s" type="button" id="copy">텍스트 복사</button><button class="btn" type="button" id="print">PDF로 저장</button></div>
 </div></header>
 
 <style>
@@ -63,12 +65,17 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 .task>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;cursor:pointer;font-weight:600}
 .task>summary::-webkit-details-marker{display:none}.task>summary small{font-weight:400;font-size:13px;color:var(--ink3)}
 .task .body{padding:4px 16px 16px;display:grid;gap:12px}
-.steps{display:grid;gap:6px}.row{display:grid;grid-template-columns:20px 7.5em minmax(0,1fr) 32px;gap:8px;align-items:center}
+.steps{display:grid;gap:6px}.row{display:grid;grid-template-columns:20px 7.5em minmax(0,1fr) 32px 32px;gap:8px;align-items:center}.row .nt{grid-column:3/6}.x[aria-pressed=true]{background:var(--sunk);color:var(--warn)}
+.seg3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;min-height:40px}.chk input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.paste summary{font-size:13px;color:var(--ink2);cursor:pointer;min-height:32px;display:flex;align-items:center}.paste textarea{width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);font-size:15px;line-height:1.5;resize:vertical}
+.badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:600;line-height:18px;color:var(--acc);border:1px solid currentColor;vertical-align:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .row span{font-size:12px;color:var(--ink3);text-align:center}.row input{height:40px;font-size:15px;background:var(--bg)}
 .x{width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer}.x:hover{background:var(--sunk);color:var(--ink)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) 32px;gap:8px;align-items:center;margin-top:6px}
 .prow input{height:40px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:15px;width:100%}
-@media(max-width:560px){.row{grid-template-columns:16px 5.5em minmax(0,1fr) 32px}.prow{grid-template-columns:1fr 1fr 32px}.prow input:nth-child(3){grid-column:1/3;grid-row:2}.prow .x{grid-column:3;grid-row:1}}
+@media(max-width:560px){.row{grid-template-columns:16px 5.5em minmax(0,1fr) 32px 32px}.prow{grid-template-columns:1fr 1fr 32px}.prow input:nth-child(3){grid-column:1/3;grid-row:2}.prow .x{grid-column:3;grid-row:1}}
 .add{margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .sample{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 </style>
@@ -90,13 +97,17 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font
 .tk{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.tk:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .tk h3{font-size:16px}.tk h3 span{color:var(--ink3);font-weight:400;margin-right:8px}.tk .sub{font-size:13px;color:var(--ink2);margin-top:2px}
 .fig{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 6px 4px;overflow-x:auto}
-.fig svg{display:block;margin:0 auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.tk,.fig,.must,.ppl div{break-inside:avoid}
 .sl{margin-top:12px}.sl div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.sl div span:first-child{color:var(--ink3);font-size:12px;line-height:22px}.sl small{color:var(--ink3);font-size:12px;margin-left:6px}
 .tip{margin-top:8px;padding:9px 12px;border-radius:8px;background:var(--sunk);font-size:14px}.tip b{font-weight:600;margin-right:6px}
 .kv{margin-top:6px;font-size:14px;color:var(--ink2)}.kv b{font-weight:400;color:var(--ink3);margin-right:6px}
 .ppl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ppl div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}.ppl small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
 @media(max-width:560px){.ppl{grid-template-columns:1fr}}
-.og div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.og div span:last-child{color:var(--warn);text-align:right}
+.grpH{font-size:13px;color:var(--ink3);margin:20px 0 4px;font-weight:400}
+.sl .note{display:block;color:var(--warn);font-size:13px;margin-top:2px}
+.must{border:1px solid var(--line);border-radius:12px;padding:4px 16px}.must div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.must div:first-child{border-top:0}.must div span:last-child{color:var(--ink2);text-align:right}
+.memo{white-space:pre-wrap;font-size:14px;color:var(--ink2)}
 .sign{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:12px;color:var(--ink3)}.sign i{display:block;height:28px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .empty{font-size:14px;color:var(--ink3)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--btn);color:var(--btnInk);padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s,transform .2s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
@@ -113,115 +124,173 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font
 {
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
 function brk(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [];
-  while (w.nextNode()) { const n = w.currentNode; if (/[.!?]\s+\S/.test(n.nodeValue) && !n.parentElement.closest('script,style,svg,input,textarea,button,summary,h1,h2,.lead,.big,label,table')) ns.push(n); }
+  while (w.nextNode()) { const n = w.currentNode; if (/[.!?]\s+\S/.test(n.nodeValue) && !n.parentElement.closest('script,style,svg,input,textarea,button,summary,h1,h2,label,table,.memo')) ns.push(n); }
   ns.forEach(n => { const f = document.createDocumentFragment(); n.nodeValue.split(/(?<=[.!?])\s+(?=\S)/).forEach((s, i) => { if (i) f.appendChild(document.createElement('br')); f.appendChild(document.createTextNode(s)); }); n.replaceWith(f); });
 }
+/* theme */
+const SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const curTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const paintTheme = () => { const d = curTheme() === 'dark'; $('theme').innerHTML = d ? SUN : MOON; $('theme').setAttribute('aria-label', d ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기'); $('theme').title = d ? '라이트 모드' : '다크 모드'; };
+$('theme').addEventListener('click', () => { const n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('toesa-theme', n); } catch (e) {} paintTheme(); });
+paintTheme();
+
 const KEY = 'toesa-handover-v1';
 const KINDS = {
-  '퇴사': { d1: '마지막 근무일', d2: null, to: '인수자', lead: '내가 나간 뒤에도 일이 멈추지 않게 적어요' },
-  '육아휴직': { d1: '휴직 시작일', d2: '복귀 예정일', to: '대신 맡을 사람', lead: '복귀할 때 그대로 돌려받을 수 있게 적어요' },
-  '부서 이동': { d1: '이동일', d2: null, to: '인수자', lead: '옮긴 뒤에 질문이 덜 오도록 적어요' },
-  '장기 휴가': { d1: '휴가 시작일', d2: '복귀일', to: '대신 맡을 사람', lead: '자리를 비운 동안 급한 일만 처리되게 적어요' }
+  '퇴사': { d1: '마지막 근무일', d2: null, to: '인수자', lead: '내가 나간 뒤에도 일이 멈추지 않게 적어요.' },
+  '육아휴직': { d1: '휴직 시작일', d2: '복귀 예정일', to: '대신 맡을 사람', lead: '복귀할 때 그대로 돌려받을 수 있게 적어요.' },
+  '부서 이동': { d1: '이동일', d2: null, to: '인수자', lead: '옮긴 뒤에 질문이 덜 오도록 적어요.' },
+  '장기 휴가': { d1: '휴가 시작일', d2: '복귀일', to: '대신 맡을 사람', lead: '자리를 비운 동안 꼭 필요한 일만 처리되게 적어요.' }
 };
+const TYPES = {
+  routine: { label: '정기 업무', group: '정기 업무', f: [['cycle', '주기', '매월 첫 영업일'], ['time', '걸리는 시간', '2시간'], ['trigger', '시작 신호', '무엇이 오면 시작하나요']], stepsLabel: '단계' },
+  request: { label: '요청 오면', group: '요청이 오면 하는 일', f: [['trigger', '요청이 오는 곳', '예: 고객센터 채널톡'], ['time', '처리 기한', '예: 당일 안에'], ['cycle', '얼마나 자주', '예: 하루 5건쯤']], stepsLabel: '처리 순서' },
+  project: { label: '진행 중', group: '진행 중인 일', f: [['status', '지금 상태', '예: 시안 2차 수정 중'], ['due', '마감', '', 'date'], ['next', '바로 다음 할 일', '이어받은 사람이 제일 먼저 할 일']], stepsLabel: '남은 단계' }
+};
+const newTask = (type = 'routine') => ({ type, name: '', cycle: '', time: '', trigger: '', status: '', due: '', next: '', urgent: false, steps: [{ who: '나', what: '', note: '' }], tip: '', exc: '', loc: '' });
+const T = o => Object.assign(newTask(o.type), o, { steps: (o.steps || []).map(s => Object.assign({ who: '나', what: '', note: '' }, s)) });
 const sample = () => ({
-  kind: '퇴사', dept: '마케팅팀 · 운영 담당', from: '김서윤', to: '', d1: '2027-01-04', d2: '',
+  v: 2, kind: '퇴사', dept: '마케팅팀 · 운영 담당', from: '김서윤', to: '', d1: '2027-01-04', d2: '',
   tasks: [
-    { name: '월간 정산 리포트 발송', cycle: '매월 첫 영업일', time: '2시간', trigger: '대행사 집행 내역 메일이 오면',
-      steps: [{ who: '최다은', what: '전월 광고 집행 내역을 메일로 보내 줘요' }, { who: '나', what: '어드민에서 전월 매출을 내려받아요' }, { who: '나', what: '정산 템플릿에 붙여 ROAS를 계산해요' }, { who: '이수민', what: '금액을 검토해 줘요' }, { who: '나', what: '팀장을 참조로 넣어 메일로 발송해요' }],
-      tip: '쿠폰 할인분은 매출에서 빼고 계산해요. 대행사 금액이 수수료 10%를 뺀 금액인지 먼저 확인해요', exc: '3일까지 메일이 안 오면 최다은 님에게 전화해요', loc: '공유 드라이브 › 마케팅 › 정산' },
-    { name: '인플루언서 협찬 발송', cycle: '격주 수요일', time: '반나절', trigger: '협찬 확정 메일',
-      steps: [{ who: '나', what: '협찬 목록에서 이번 회차 대상을 골라요' }, { who: '김현우', what: '물류센터에서 상품을 출고해요' }],
-      tip: '', exc: '', loc: '개인 드라이브 › 협찬' },
-    { name: '프로모션 쿠폰 등록', cycle: '매월 25일', time: '1시간', trigger: '', steps: [], tip: '', exc: '', loc: '' }
+    T({ type: 'routine', name: '월간 정산 리포트 발송', cycle: '매월 첫 영업일', time: '2시간', trigger: '대행사 집행 내역 메일이 오면', urgent: true,
+      steps: [{ who: '최다은', what: '전월 광고 집행 내역을 메일로 보내 줘요' }, { who: '나', what: '어드민에서 전월 매출을 내려받아요' }, { who: '나', what: '정산 템플릿에 붙여 ROAS를 계산해요', note: '대행사 금액과 1% 넘게 차이 나면 최다은 님에게 다시 요청해요' }, { who: '이수민', what: '금액을 검토해 줘요' }, { who: '나', what: '팀장을 참조로 넣어 메일로 발송해요' }],
+      tip: '쿠폰 할인분은 매출에서 빼고 계산해요. 대행사 금액이 수수료 10%를 뺀 금액인지 먼저 확인해요.', exc: '3일까지 메일이 안 오면 최다은 님에게 전화해요', loc: '공유 드라이브 › 마케팅 › 정산' }),
+    T({ type: 'request', name: '상품 리뷰 문의 대응', trigger: '고객센터 채널톡', time: '당일 안에', cycle: '하루 5건쯤',
+      steps: [{ who: '나', what: '문의 유형을 배송·품질·기타로 나눠요' }, { who: '김현우', what: '배송 문의면 송장을 확인해 줘요' }, { who: '나', what: '답변 템플릿을 골라 답해요' }],
+      tip: '품질 불만은 사진을 꼭 받아 두세요. 교환 여부는 박준호 팀장이 정해요.', loc: '노션 › CS 답변 템플릿' }),
+    T({ type: 'project', name: '1월 신년 프로모션 상세페이지', status: '시안 2차 수정 중', due: '2027-01-08', next: '디자이너 수정본이 오면 팀장 승인을 받아요', urgent: true,
+      steps: [{ who: '나', what: '수정본 문구를 검수해요' }, { who: '박준호', what: '최종 승인해 줘요' }, { who: '나', what: '쇼핑몰에 올리고 쿠폰을 연결해요' }], loc: '공유 드라이브 › 프로모션 › 2027신년' }),
+    T({ type: 'routine', name: '인플루언서 협찬 발송', cycle: '격주 수요일', time: '반나절', steps: [{ who: '나', what: '협찬 목록에서 이번 회차 대상을 골라요' }, { who: '김현우', what: '물류센터에서 상품을 출고해요' }], loc: '개인 드라이브 › 협찬' }),
+    T({ type: 'routine', name: '프로모션 쿠폰 등록', cycle: '매월 25일', time: '1시간', steps: [] })
   ],
-  people: [{ name: '박준호', role: '마케팅팀장', when: '우선순위가 겹칠 때, 최종 승인' }, { name: '이수민', role: '재무팀', when: '정산 금액 검토' }, { name: '최다은', role: '광고대행사', when: '집행 내역, 세금계산서' }, { name: '김현우', role: '물류센터', when: '협찬 상품 출고' }],
-  ongoing: [{ title: '1월 신년 프로모션 상세페이지', status: '시안 2차 수정 중 · 01.08 오픈' }, { title: '인플루언서 3명 협찬', status: '1명 주소 회신 대기' }]
+  people: [{ name: '박준호', role: '마케팅팀장', when: '우선순위가 겹칠 때, 최종 승인' }, { name: '이수민', role: '재무팀', when: '정산 금액 검토' }, { name: '최다은', role: '광고대행사', when: '집행 내역, 세금계산서' }, { name: '김현우', role: '물류센터', when: '협찬 출고, 배송 확인' }],
+  accounts: [{ sys: '쇼핑몰 어드민', how: '팀 공용 계정 · 박준호 팀장에게 요청' }, { sys: '메타 광고 관리자', how: '비즈니스 관리자에서 팀장이 권한 추가' }],
+  memo: ''
 });
-const blank = () => ({ kind: '퇴사', dept: '', from: '', to: '', d1: '', d2: '', tasks: [{ name: '', cycle: '', time: '', trigger: '', steps: [{ who: '나', what: '' }], tip: '', exc: '', loc: '' }], people: [{ name: '', role: '', when: '' }], ongoing: [] });
+const blank = () => ({ v: 2, kind: '퇴사', dept: '', from: '', to: '', d1: '', d2: '', tasks: [newTask()], people: [{ name: '', role: '', when: '' }], accounts: [], memo: '' });
+function migrate(o) {
+  if (!o || !Array.isArray(o.tasks)) return null;
+  if (o.v === 2) return o;
+  const n = Object.assign(blank(), o, { v: 2, accounts: [], memo: '' });
+  n.tasks = o.tasks.map(t => T(Object.assign({ type: 'routine' }, t)));
+  (o.ongoing || []).filter(x => x.title).forEach(x => n.tasks.push(T({ type: 'project', name: x.title, status: x.status, steps: [] })));
+  delete n.ongoing; return n;
+}
 let S, isSample = false;
-try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-if (!S || !Array.isArray(S.tasks)) { S = sample(); isSample = true; }
+try { S = migrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = null; }
+if (!S) { S = sample(); isSample = true; }
 let openTask = 0, clearArm = false;
+const noteOpen = new Set();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); $('saved').textContent = '이 브라우저에 저장됐어요'; } catch (e) { $('saved').textContent = '저장할 수 없는 브라우저예요'; } };
 const get = path => path.split('.').reduce((o, k) => o[k], S);
 const set = (path, v) => { const ks = path.split('.'), last = ks.pop(); ks.reduce((o, k) => o[k], S)[last] = v; };
 const fmtD = s => s ? s.replace(/-/g, '.') : '';
 const plus = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const bang = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
 const inp = (k, lab, ph = '', type = 'text') => `<label class="f">${lab}<input type="${type}" data-k="${k}" value="${esc(get(k))}" placeholder="${esc(ph)}"></label>`;
+const nSteps = t => t.steps.filter(s => s.what).length;
+const sumText = t => `${TYPES[t.type].label} · ${nSteps(t)}단계`;
+
+function taskHTML(t, i) {
+  const ty = TYPES[t.type];
+  return `<details class="task" data-i="${i}" ${i === openTask ? 'open' : ''}><summary><span><span class="tn">${esc(t.name) || '이름 없는 업무'}</span>${t.urgent ? '<span class="badge">필수</span>' : ''}</span><small class="ts">${sumText(t)}</small></summary><div class="body">
+    <div class="seg seg3" role="group" aria-label="업무 종류">${Object.entries(TYPES).map(([k, v]) => `<button type="button" data-act="type" data-i="${i}" data-v="${k}" aria-pressed="${t.type === k}">${v.label}</button>`).join('')}</div>
+    ${inp(`tasks.${i}.name`, '업무 이름', t.type === 'project' ? '예: 1월 신년 프로모션' : '예: 월간 정산 리포트 발송')}
+    <div class="grid3">${ty.f.map(([k, l, ph, tp]) => inp(`tasks.${i}.${k}`, l, ph, tp)).join('')}</div>
+    <div><div style="font-size:13px;color:var(--ink2);margin-bottom:6px">${ty.stepsLabel} · 누가 · 무엇을</div><div class="steps">
+      ${t.steps.map((s, j) => { const op = s.note || noteOpen.has(i + '.' + j); return `<div class="row"><span>${j + 1}</span><input list="owners" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}단계 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}단계 내용"><button class="x" type="button" data-act="note" data-i="${i}" data-j="${j}" aria-pressed="${!!op}" aria-label="${j + 1}단계 조건·주의 적기" title="조건·주의">${bang}</button><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}단계 삭제">${xi}</button>${op ? `<input class="nt" data-k="tasks.${i}.steps.${j}.note" value="${esc(s.note)}" placeholder="이럴 땐 이렇게 · 예: 금액이 다르면 다시 요청" aria-label="${j + 1}단계 조건">` : ''}</div>`; }).join('')}
+    </div>
+    <div class="foot"><button class="ghost add" type="button" data-act="addStep" data-i="${i}">${plus}단계 추가</button></div>
+    <details class="paste"><summary>메모를 붙여 넣어 한 번에 만들기</summary><textarea rows="4" id="paste-${i}" placeholder="한 줄에 한 단계씩 적어요&#10;재무팀: 금액 검토처럼 쓰면 담당도 같이 들어가요"></textarea><button class="btn s" type="button" data-act="parse" data-i="${i}" style="margin-top:6px">단계로 나누기</button></details></div>
+    <label class="f">막히기 쉬운 점<textarea rows="2" data-k="tasks.${i}.tip" placeholder="처음 할 때 실수하기 쉬운 곳">${esc(t.tip)}</textarea></label>
+    <div class="grid2">${inp(`tasks.${i}.exc`, '예외 상황', '이럴 땐 이렇게')}${inp(`tasks.${i}.loc`, '자료 위치', '공유 드라이브 › …')}</div>
+    <label class="chk"><input type="checkbox" data-k="tasks.${i}.urgent" ${t.urgent ? 'checked' : ''}>자리를 비운 동안에도 꼭 처리해야 해요</label>
+    <div class="foot"><span><button class="ghost" type="button" data-act="up" data-i="${i}" ${i ? '' : 'disabled'}>위로</button><button class="ghost" type="button" data-act="down" data-i="${i}" ${i < S.tasks.length - 1 ? '' : 'disabled'}>아래로</button></span><button class="ghost" type="button" data-act="del" data-k="tasks" data-j="${i}">이 업무 삭제</button></div>
+  </div></details>`;
+}
 
 function renderEditor() {
   const K = KINDS[S.kind];
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
-  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead}. 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p></div>
+  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p></div>
   <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
   <div class="sec"><h2>기본 정보</h2>
     <div class="grid2" style="margin-top:12px">${inp('dept', '부서 · 맡은 일', '예: 마케팅팀 · 운영 담당')}${inp('from', '인계자', '내 이름')}</div>
     <div class="grid3" style="margin-top:10px">${inp('to', K.to, '아직 없으면 비워 두세요')}${inp('d1', K.d1, '', 'date')}${K.d2 ? inp('d2', K.d2, '', 'date') : '<span></span>'}</div>
   </div>
   <div class="sec"><h2>업무 <small>${S.tasks.length}개</small></h2>
-    <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요</p>
-    ${S.tasks.map((t, i) => `<details class="task" data-i="${i}" ${i === openTask ? 'open' : ''}><summary>${esc(t.name) || '이름 없는 업무'}<small>${t.steps.filter(s => s.what).length}단계</small></summary><div class="body">
-      ${inp(`tasks.${i}.name`, '업무 이름', '예: 월간 정산 리포트 발송')}
-      <div class="grid3">${inp(`tasks.${i}.cycle`, '주기', '매월 첫 영업일')}${inp(`tasks.${i}.time`, '걸리는 시간', '2시간')}${inp(`tasks.${i}.trigger`, '시작 신호', '무엇이 오면 시작하나요')}</div>
-      <div><div style="font-size:13px;color:var(--ink2);margin-bottom:6px">단계 · 누가 · 무엇을</div><div class="steps">
-        ${t.steps.map((s, j) => `<div class="row"><span>${j + 1}</span><input list="owners" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}단계 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}단계 내용"><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}단계 삭제">${xi}</button></div>`).join('')}
-      </div><button class="ghost add" type="button" data-act="addStep" data-i="${i}">${plus}단계 추가</button></div>
-      <label class="f">막히기 쉬운 점<textarea rows="2" data-k="tasks.${i}.tip" placeholder="처음 할 때 실수하기 쉬운 곳">${esc(t.tip)}</textarea></label>
-      <div class="grid2">${inp(`tasks.${i}.exc`, '예외 상황', '이럴 땐 이렇게')}${inp(`tasks.${i}.loc`, '자료 위치', '공유 드라이브 › …')}</div>
-      <div style="text-align:right"><button class="ghost" type="button" data-act="del" data-k="tasks" data-j="${i}">이 업무 삭제</button></div>
-    </div></details>`).join('')}
-    <button class="btn s add" type="button" data-act="addTask">${plus}업무 추가</button>
+    <p class="guide">정기 업무, 요청이 오면 하는 일, 진행 중인 일로 나눠 적어요. 처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적으면 돼요.</p>
+    ${S.tasks.map(taskHTML).join('')}
+    <div class="foot" style="justify-content:flex-start;margin-top:8px">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>
   </div>
   <div class="sec"><h2>관계자 <small>이럴 때 이 사람에게</small></h2>
     ${S.people.map((p, i) => `<div class="prow"><input data-k="people.${i}.name" value="${esc(p.name)}" placeholder="이름" aria-label="이름"><input data-k="people.${i}.role" value="${esc(p.role)}" placeholder="소속·역할" aria-label="소속"><input data-k="people.${i}.when" value="${esc(p.when)}" placeholder="이럴 때 물어봐요" aria-label="물어볼 때"><button class="x" type="button" data-act="del" data-k="people" data-j="${i}" aria-label="관계자 삭제">${xi}</button></div>`).join('')}
     <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>
   </div>
-  <div class="sec"><h2>진행 중인 일</h2>
-    ${S.ongoing.map((o, i) => `<div class="prow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 32px"><input data-k="ongoing.${i}.title" value="${esc(o.title)}" placeholder="무슨 일" aria-label="일"><input data-k="ongoing.${i}.status" value="${esc(o.status)}" placeholder="지금 상태" aria-label="상태"><button class="x" type="button" data-act="del" data-k="ongoing" data-j="${i}" aria-label="삭제">${xi}</button></div>`).join('') || '<p class="guide">아직 없어요</p>'}
-    <button class="ghost add" type="button" data-act="addOngoing">${plus}진행 중인 일 추가</button>
+  <div class="sec"><h2>계정·권한 <small>비밀번호는 적지 않아요</small></h2>
+    ${S.accounts.map((a, i) => `<div class="prow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 32px"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템·계정" aria-label="시스템"><input data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한을 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button></div>`).join('') || '<p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요</p>'}
+    <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>
+  </div>
+  <div class="sec"><h2>그 밖에 알아둘 것</h2>
+    <label class="f" style="margin-top:10px"><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용을 자유롭게 적어요. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
   </div>
   <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
-  <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요' : '비밀번호는 적지 말고 어디에 있는지만 적어요'}</span><button class="ghost" type="button" data-act="clear">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>`;
+  <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="ghost" type="button" data-act="clear">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>`;
 }
 
-function wrap(t, n) { const s = String(t); if (s.length <= n) return [s]; const a = s.slice(0, n), b = s.slice(n); return [a, b.length > n ? b.slice(0, n - 1) + '…' : b]; }
+function wrap(t, n) {
+  const out = []; let cur = '';
+  String(t).split(/\s+/).filter(Boolean).forEach(w => {
+    while (w.length > n) { if (cur) { out.push(cur); cur = ''; } out.push(w.slice(0, n)); w = w.slice(n); }
+    if (!cur) cur = w; else if ((cur + ' ' + w).length <= n) cur += ' ' + w; else { out.push(cur); cur = w; }
+  });
+  if (cur) out.push(cur);
+  return out.length ? out : [''];
+}
 function flow(steps) {
   steps = steps.filter(s => s.what);
   if (!steps.length) return '';
   const lanes = [...new Set(steps.map(s => (s.who || '나').trim() || '나'))];
-  const W = Math.max(320, Math.min(620, lanes.length * 160)), cw = W / lanes.length, bw = Math.min(150, cw - 16), H = 30 + steps.length * 66;
-  const cx = i => cw * i + cw / 2, chars = Math.max(5, Math.floor((bw - 14) / 12.5));
+  const W = Math.max(340, Math.min(640, lanes.length * 180)), cw = W / lanes.length, bw = Math.min(180, cw - 16);
+  const cx = i => cw * i + cw / 2, chars = Math.max(6, Math.floor((bw - 20) / 12.5)), LH = 16, GAP = 20;
+  const boxes = []; let y = 34;
+  steps.forEach(s => { const ls = wrap(s.what, chars), h = 24 + ls.length * LH + (s.note ? 0 : 0); boxes.push({ s, ls, y, h }); y += h + GAP; });
+  const H = y - GAP + 8;
   let o = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="업무 흐름도" style="font-family:inherit"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink3)"/></marker></defs>`;
-  lanes.forEach((l, i) => { if (i) o += `<line x1="${cw * i}" y1="0" x2="${cw * i}" y2="${H}" stroke="var(--line)"/>`; o += `<text x="${cx(i)}" y="16" text-anchor="middle" font-size="12" fill="var(--ink3)">${esc(l === '나' ? '나 · ' + KINDS[S.kind].to.replace('대신 맡을 사람', '대신 맡을 분') : l)}</text>`; });
+  lanes.forEach((l, i) => { if (i) o += `<line x1="${cw * i}" y1="0" x2="${cw * i}" y2="${H}" stroke="var(--line)"/>`; o += `<text x="${cx(i)}" y="16" text-anchor="middle" font-size="12" fill="var(--ink3)">${esc(l === '나' ? '나 → 이어받는 분' : l)}</text>`; });
   let prev = null;
-  steps.forEach((s, k) => {
-    const li = lanes.indexOf((s.who || '나').trim() || '나'), x = cx(li), y = 34 + k * 66, ls = wrap(s.what, chars);
-    if (prev) { const [px, py] = prev; o += `<path d="${px === x ? `M${px} ${py}V${y - 1}` : `M${px} ${py}V${py + 8}H${x}V${y - 1}`}" fill="none" stroke="var(--ink3)" stroke-width="1.25" marker-end="url(#ah)"/>`; }
-    o += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="48" rx="8" fill="var(--card)" stroke="var(--field)"/><text x="${x - bw / 2 + 7}" y="${y + 13}" font-size="10" fill="var(--ink3)">${k + 1}</text>`;
-    o += ls.length === 1 ? `<text x="${x}" y="${y + 29}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(ls[0])}</text>` : `<text x="${x}" y="${y + 21}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(ls[0])}</text><text x="${x}" y="${y + 37}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(ls[1])}</text>`;
-    prev = [x, y + 48];
+  boxes.forEach(({ s, ls, y, h }, k) => {
+    const x = cx(lanes.indexOf((s.who || '나').trim() || '나'));
+    if (prev) { const [px, py] = prev, mid = py + GAP / 2; o += `<path d="${px === x ? `M${px} ${py}V${y - 1}` : `M${px} ${py}V${mid}H${x}V${y - 1}`}" fill="none" stroke="var(--ink3)" stroke-width="1.25" marker-end="url(#ah)"/>`; }
+    o += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${h}" rx="8" fill="var(--card)" stroke="${s.note ? 'var(--warn)' : 'var(--field)'}"/><text x="${x - bw / 2 + 7}" y="${y + 13}" font-size="10" fill="${s.note ? 'var(--warn)' : 'var(--ink3)'}">${k + 1}${s.note ? ' 조건' : ''}</text>`;
+    ls.forEach((l, n) => { o += `<text x="${x}" y="${y + 12 + LH + n * LH}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(l)}</text>`; });
+    prev = [x, y + h];
   });
   return o + '</svg>';
 }
 
+const PW = /(비밀번호|비번|패스워드|password|pw)\s*[:=은는]\s*\S+/i;
 function issues() {
   const out = [], names = new Set(S.people.map(p => p.name.trim()).filter(Boolean));
   S.tasks.forEach(t => {
     const n = t.name || '이름 없는 업무', st = t.steps.filter(s => s.what);
-    if (st.length < 2) out.push(['w', n, '절차가 비어 있어요. 단계를 두 개 이상 적어 주세요']);
-    else if (!t.tip) out.push(['w', n, '막히기 쉬운 점이 비어 있어요']);
-    if (/개인|내 pc|바탕화면|로컬/i.test(t.loc)) out.push(['w', n, '자료가 개인 공간에 있어요. 나가기 전에 공유 위치로 옮겨 두세요']);
+    if (t.type === 'routine') { if (st.length < 2) out.push(['w', n, '절차가 비어 있어요. 단계를 두 개 이상 적어 주세요.']); else if (!t.tip) out.push(['w', n, '막히기 쉬운 점이 비어 있어요.']); if (!t.cycle) out.push(['w', n, '주기가 없어요. 언제 하는 일인지 적어 주세요.']); }
+    if (t.type === 'request') { if (!t.trigger) out.push(['w', n, '요청이 어디로 오는지 적어 주세요.']); if (!st.length) out.push(['w', n, '처리 순서가 비어 있어요.']); }
+    if (t.type === 'project') { if (!t.next) out.push(['w', n, '바로 다음 할 일이 비어 있어요. 이어받은 사람이 가장 먼저 찾는 칸이에요.']); if (!t.due) out.push(['i', n, '마감이 없어요. 없다면 그대로 두셔도 돼요.']); }
+    if (/개인|내 ?pc|바탕화면|로컬/i.test(t.loc)) out.push(['w', n, '자료가 개인 공간에 있어요. 나가기 전에 공유 위치로 옮겨 두세요.']);
     const miss = [...new Set(st.map(s => s.who.trim()).filter(w => w && w !== '나' && !names.has(w)))];
-    if (miss.length) out.push(['w', n, `${miss.join(', ')} 님이 관계자 목록에 없어요`]);
+    if (miss.length) out.push(['w', n, `${miss.join(', ')} 님이 관계자 목록에 없어요.`]);
   });
-  if (!S.to) out.push(['i', KINDS[S.kind].to, '아직 정하지 않았어요. 정해지면 이 문서를 그대로 넘기면 돼요']);
+  if (PW.test(JSON.stringify(S))) out.unshift(['w', '비밀번호', '비밀번호처럼 보이는 내용이 있어요. 지우고 보관 위치만 적어 주세요.']);
+  if ((S.kind === '장기 휴가' || S.kind === '육아휴직') && !S.tasks.some(t => t.urgent)) out.push(['i', '꼭 처리할 일', '자리를 비운 동안 꼭 처리할 업무에 표시해 두면 대신 맡을 분이 우선순위를 알아요.']);
+  if (!S.to) out.push(['i', KINDS[S.kind].to, '아직 정하지 않았어요. 정해지면 이 문서를 그대로 넘기면 돼요.']);
   return out;
 }
+const whenOf = t => t.type === 'project' ? (t.due ? fmtD(t.due) + ' 마감' : (t.status || '-')) : t.type === 'request' ? [t.trigger, t.time].filter(Boolean).join(' · ') || '-' : t.cycle || '-';
 
 function renderPreview() {
   const K = KINDS[S.kind], iss = issues(), warn = iss.filter(x => x[0] === 'w').length;
@@ -229,50 +298,73 @@ function renderPreview() {
   $('checks').innerHTML = `<h2>넘기기 전 점검 <span style="color:var(--${warn ? 'warn' : 'good'})">${warn ? warn + '개 남음' : '빠진 곳이 없어요'}</span></h2>` +
     (iss.length ? iss.map(([t, a, b]) => `<div class="ck">${ic(t === 'w' ? 'warn' : 'ink3')}<div>${esc(a)}<small>${esc(b)}</small></div></div>`).join('') : `<div class="ck">${ic('good')}<div>후임이 혼자 해낼 수 있을 만큼 적었어요</div></div>`);
   const tasks = S.tasks.filter(t => t.name || t.steps.some(s => s.what));
-  const people = S.people.filter(p => p.name), og = S.ongoing.filter(o => o.title);
+  const people = S.people.filter(p => p.name), acc = S.accounts.filter(a => a.sys), must = tasks.filter(t => t.urgent);
+  let no = 0;
+  const tk = t => { no++; const st = t.steps.filter(s => s.what), sub = t.type === 'project' ? [t.status, t.due && fmtD(t.due) + ' 마감'] : t.type === 'request' ? [t.trigger && t.trigger + '로 요청', t.time, t.cycle] : [t.cycle, t.time && '약 ' + t.time, t.trigger && t.trigger + ' 시작'];
+    return `<div class="tk"><h3><span>${no}</span>${esc(t.name) || '이름 없는 업무'}${t.urgent ? '<span class="badge">필수</span>' : ''}</h3><div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
+      ${t.type === 'project' && t.next ? `<div class="tip"><b>바로 다음 할 일</b>${esc(t.next)}</div>` : ''}
+      ${st.length ? `<div class="fig">${flow(st)}</div><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</span></div>`).join('')}</div>` : t.type === 'project' ? '' : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
+      ${t.tip ? `<div class="tip"><b>막히기 쉬운 점</b>${esc(t.tip)}</div>` : ''}${t.exc ? `<div class="kv"><b>예외 상황</b>${esc(t.exc)}</div>` : ''}${t.loc ? `<div class="kv"><b>자료 위치</b>${esc(t.loc)}</div>` : ''}</div>`; };
   $('doc').innerHTML = `
     <div class="ey">${esc(S.kind)} 인수인계${S.dept ? ' · ' + esc(S.dept) : ''}</div>
     <h1>${esc((S.dept.split('·')[0] || '').trim() || '내')} 업무 인수인계서</h1>
     <div class="meta"><div><small>인계자</small>${esc(S.from) || '-'}</div><div><small>${K.to}</small>${esc(S.to) || '미정'}</div><div><small>${K.d1}</small>${fmtD(S.d1) || '-'}</div><div><small>${K.d2 || '작성일'}</small>${K.d2 ? fmtD(S.d2) || '-' : fmtD(new Date().toLocaleDateString('sv'))}</div></div>
+    ${must.length ? `<h2>${S.kind === '퇴사' || S.kind === '부서 이동' ? '먼저 챙길 일' : '자리를 비운 동안 꼭 처리할 일'}</h2><div class="must">${must.map(t => `<div><span>${esc(t.name)}</span><span>${esc(whenOf(t))}</span></div>`).join('')}</div>` : ''}
     <h2>한눈에 보기</h2>
-    ${tasks.length ? `<table><thead><tr><th>업무</th><th>주기</th><th>걸리는 시간</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${esc(t.cycle) || '-'}</td><td>${esc(t.time) || '-'}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>'}
-    ${tasks.length ? '<h2>업무별 절차</h2>' : ''}
-    ${tasks.map((t, i) => { const st = t.steps.filter(s => s.what); return `<div class="tk"><h3><span>${i + 1}</span>${esc(t.name) || '이름 없는 업무'}</h3><div class="sub">${[t.cycle, t.time && '약 ' + t.time, t.trigger && t.trigger + ' 시작'].filter(Boolean).map(esc).join(' · ')}</div>
-      ${st.length ? `<div class="fig">${flow(st)}</div><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small></span></div>`).join('')}</div>` : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
-      ${t.tip ? `<div class="tip"><b>막히기 쉬운 점</b>${esc(t.tip)}</div>` : ''}${t.exc ? `<div class="kv"><b>예외 상황</b>${esc(t.exc)}</div>` : ''}${t.loc ? `<div class="kv"><b>자료 위치</b>${esc(t.loc)}</div>` : ''}</div>`; }).join('')}
+    ${tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>'}
+    ${Object.entries(TYPES).map(([k, v]) => { const g = tasks.filter(t => t.type === k); return g.length ? `<h2>${v.group}</h2>${g.map(tk).join('')}` : ''; }).join('')}
     ${people.length ? `<h2>누구에게 물어보면 되나요</h2><div class="ppl">${people.map(p => `<div><b style="font-weight:600">${esc(p.name)}</b>${p.role ? ' · ' + esc(p.role) : ''}<small>${esc(p.when)}</small></div>`).join('')}</div>` : ''}
-    ${og.length ? `<h2>진행 중인 일</h2><div class="og">${og.map(o => `<div><span>${esc(o.title)}</span><span>${esc(o.status)}</span></div>`).join('')}</div>` : ''}
+    ${acc.length ? `<h2>계정·권한</h2><table><thead><tr><th>시스템·계정</th><th>권한 받는 방법</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${S.memo.trim() ? `<h2>그 밖에 알아둘 것</h2><p class="memo">${esc(S.memo)}</p>` : ''}
     <div class="sign"><div><i></i>인계자 ${esc(S.from)}</div><div><i></i>${K.to} ${esc(S.to)}</div><div><i></i>확인</div></div>`;
+  brk($('checks')); brk($('doc'));
 }
 
 function toText() {
   const K = KINDS[S.kind], L = [`# ${S.dept || ''} 업무 인수인계서 (${S.kind})`, `인계자: ${S.from} / ${K.to}: ${S.to || '미정'} / ${K.d1}: ${fmtD(S.d1)}${K.d2 ? ` / ${K.d2}: ${fmtD(S.d2)}` : ''}`, ''];
-  S.tasks.forEach((t, i) => { L.push(`## ${i + 1}. ${t.name}`, `주기: ${t.cycle} · 걸리는 시간: ${t.time}${t.trigger ? ' · 시작: ' + t.trigger : ''}`); t.steps.filter(s => s.what).forEach((s, j) => L.push(`${j + 1}) [${s.who || '나'}] ${s.what}`)); if (t.tip) L.push(`- 막히기 쉬운 점: ${t.tip}`); if (t.exc) L.push(`- 예외 상황: ${t.exc}`); if (t.loc) L.push(`- 자료 위치: ${t.loc}`); L.push(''); });
+  Object.entries(TYPES).forEach(([k, v]) => { const g = S.tasks.filter(t => t.type === k && t.name); if (!g.length) return; L.push(`## ${v.group}`, '');
+    g.forEach(t => { L.push(`### ${t.name}${t.urgent ? ' [필수]' : ''}`, whenOf(t)); if (t.next) L.push(`- 바로 다음 할 일: ${t.next}`); t.steps.filter(s => s.what).forEach((s, j) => L.push(`${j + 1}) [${s.who || '나'}] ${s.what}${s.note ? ` (조건: ${s.note})` : ''}`)); if (t.tip) L.push(`- 막히기 쉬운 점: ${t.tip}`); if (t.exc) L.push(`- 예외 상황: ${t.exc}`); if (t.loc) L.push(`- 자료 위치: ${t.loc}`); L.push(''); }); });
   if (S.people.some(p => p.name)) { L.push('## 관계자'); S.people.filter(p => p.name).forEach(p => L.push(`- ${p.name} (${p.role}): ${p.when}`)); L.push(''); }
-  if (S.ongoing.length) { L.push('## 진행 중인 일'); S.ongoing.forEach(o => L.push(`- ${o.title}: ${o.status}`)); }
+  if (S.accounts.some(a => a.sys)) { L.push('## 계정·권한'); S.accounts.filter(a => a.sys).forEach(a => L.push(`- ${a.sys}: ${a.how}`)); L.push(''); }
+  if (S.memo.trim()) L.push('## 그 밖에 알아둘 것', S.memo);
   return L.join('\n');
 }
+function parseSteps(txt) {
+  return txt.split('\n').map(l => l.replace(/^\s*(\d+\s*[.)]|[-*•·]|→)\s*/, '').trim()).filter(Boolean).map(l => {
+    let m = l.match(/^\[([^\]]{1,12})\]\s*(.+)$/) || l.match(/^([^:：]{1,12})\s*[:：]\s*(.+)$/);
+    return m ? { who: m[1].trim(), what: m[2].trim(), note: '' } : { who: '나', what: l, note: '' };
+  });
+}
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-const all = () => { renderEditor(); renderPreview(); brk($('editor').querySelector('.intro')); brk($('checks')); };
+const all = () => { renderEditor(); renderPreview(); brk($('editor').querySelector('.intro')); brk($('editor').querySelector('.guide')); };
 
 $('editor').addEventListener('input', e => {
-  const k = e.target.dataset.k; if (!k) return;
-  set(k, e.target.value); isSample = false; save(); renderPreview(); brk($('checks'));
-  if (/^tasks\.\d+\.name$/.test(k)) e.target.closest('details').querySelector('summary').firstChild.nodeValue = e.target.value || '이름 없는 업무';
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  set(k, el.type === 'checkbox' ? el.checked : el.value); isSample = false; save();
+  if (el.type === 'checkbox') { all(); return; }
+  renderPreview();
+  const m = k.match(/^tasks\.(\d+)\./);
+  if (m) { const d = el.closest('details.task'), t = S.tasks[+m[1]]; d.querySelector('.tn').textContent = t.name || '이름 없는 업무'; d.querySelector('.ts').textContent = sumText(t); }
   if (/^people\.\d+\.name$/.test(k)) $('owners').innerHTML = ['나', ...S.people.map(p => p.name).filter(Boolean)].map(o => `<option value="${esc(o)}">`).join('');
 });
-$('editor').addEventListener('toggle', e => { if (e.target.open) openTask = +e.target.dataset.i; }, true);
+$('editor').addEventListener('toggle', e => { if (e.target.matches('details.task') && e.target.open) openTask = +e.target.dataset.i; }, true);
 $('editor').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const a = b.dataset.act;
+  const a = b.dataset.act, i = +b.dataset.i;
   if (a !== 'clear') clearArm = false;
   if (a === 'kind') S.kind = b.dataset.v;
-  if (a === 'addStep') { S.tasks[+b.dataset.i].steps.push({ who: '나', what: '' }); openTask = +b.dataset.i; }
-  if (a === 'addTask') { S.tasks.push({ name: '', cycle: '', time: '', trigger: '', steps: [{ who: '나', what: '' }], tip: '', exc: '', loc: '' }); openTask = S.tasks.length - 1; }
+  if (a === 'type') { S.tasks[i].type = b.dataset.v; openTask = i; }
+  if (a === 'addStep') { S.tasks[i].steps.push({ who: '나', what: '', note: '' }); openTask = i; }
+  if (a === 'note') { const key = i + '.' + b.dataset.j; if (noteOpen.has(key) || S.tasks[i].steps[+b.dataset.j].note) { noteOpen.delete(key); S.tasks[i].steps[+b.dataset.j].note = ''; } else noteOpen.add(key); openTask = i; }
+  if (a === 'parse') { const ta = $('paste-' + i), add = parseSteps(ta.value); if (!add.length) { toast('붙여 넣은 내용이 없어요'); return; } const t = S.tasks[i]; t.steps = t.steps.filter(s => s.what).concat(add); openTask = i; toast(add.length + '단계를 넣었어요'); }
+  if (a === 'up' && i > 0) { [S.tasks[i - 1], S.tasks[i]] = [S.tasks[i], S.tasks[i - 1]]; openTask = i - 1; noteOpen.clear(); }
+  if (a === 'down' && i < S.tasks.length - 1) { [S.tasks[i + 1], S.tasks[i]] = [S.tasks[i], S.tasks[i + 1]]; openTask = i + 1; noteOpen.clear(); }
+  if (a === 'addTask') { S.tasks.push(newTask(b.dataset.v)); openTask = S.tasks.length - 1; }
   if (a === 'addPerson') S.people.push({ name: '', role: '', when: '' });
-  if (a === 'addOngoing') S.ongoing.push({ title: '', status: '' });
-  if (a === 'del') get(b.dataset.k).splice(+b.dataset.j, 1);
-  if (a === 'clear') { if (clearArm) { S = blank(); clearArm = false; isSample = false; openTask = 0; } else clearArm = true; }
+  if (a === 'addAccount') S.accounts.push({ sys: '', how: '' });
+  if (a === 'del') { get(b.dataset.k).splice(+b.dataset.j, 1); noteOpen.clear(); }
+  if (a === 'clear') { if (clearArm) { S = blank(); clearArm = false; isSample = false; openTask = 0; noteOpen.clear(); } else clearArm = true; }
+  isSample = isSample && a === 'kind' ? isSample : (a === 'clear' ? isSample : false);
   save(); all();
 });
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(toText()); toast('복사했어요. 메일이나 노션에 붙여 넣으세요'); } catch (e) { toast('이 화면에서는 복사가 막혀 있어요'); } });
