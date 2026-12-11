@@ -20,15 +20,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 h1,h2,h3{font-weight:600;margin:0}
 .u{display:inline-block}h1 .u,h2 .u,.lead .u{display:block}p{text-wrap:pretty}
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:0;background:var(--btn);color:var(--btnInk);box-shadow:rgba(255,255,255,.2) 0 .5px 0 inset,rgba(0,0,0,.2) 0 0 0 .5px inset,rgba(0,0,0,.05) 0 1px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;font-size:16px;line-height:1;font-family:inherit;text-decoration:none;cursor:pointer;border:0;background:var(--btn);color:var(--btnInk);box-shadow:rgba(255,255,255,.2) 0 .5px 0 inset,rgba(0,0,0,.2) 0 0 0 .5px inset,rgba(0,0,0,.05) 0 1px 2px}
 .btn.s{background:transparent;color:var(--ink);border:1px solid var(--field);box-shadow:none;font-weight:400}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid rgba(59,130,246,.5);outline-offset:2px}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.6px}
-.lead{font-size:17px;color:var(--ink2);max-width:44em;margin:12px 0 0}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.8px}
+.lead{font-size:19px;color:var(--ink2);max-width:40em;margin:14px 0 0;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -39,7 +39,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.6px}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 max(5vw,16px);max-width:none}
 .brands{display:flex;gap:2px;align-items:center}.brands a{display:inline-flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-.3px;color:var(--ink3);text-decoration:none;white-space:nowrap}.brands a:hover{color:var(--ink)}.brands a[aria-current]{color:var(--ink);background:var(--sunk)}
 @media(max-width:560px){.brands .lg{display:none}.brands a{font-size:15px;padding:0 9px}}
-.links{display:flex;gap:20px;align-items:center}.links a{color:var(--ink2);text-decoration:none;font-size:14px;white-space:nowrap}.links a:hover{color:var(--ink)}
+.links{display:flex;gap:22px;align-items:center}.links a{color:var(--ink2);text-decoration:none;font-size:15px;white-space:nowrap}.links a:hover{color:var(--ink)}
 .theme{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--field);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;flex:none}.theme:hover{background:var(--sunk)}
 .links .btn{min-height:36px;padding:0 14px;font-size:14px;color:var(--btnInk)}
 @media(max-width:720px){.links a:not(.btn){display:none}}
@@ -51,112 +51,124 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.6px}
 </div></header>
 
 <style>
-.hero{padding-bottom:clamp(48px,6vw,88px)}
-.htop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}@media(max-width:960px){.htop{grid-template-columns:1fr;gap:20px}}
-.hv-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f7f4ed}.hv-frame video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.hv-frame video.ph{aspect-ratio:9/16;max-height:72vh;object-fit:contain}
-.hv-b{display:none;width:100%;align-items:center;gap:12px;padding:10px 14px 10px 10px;border:1px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
-.hv-b img{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line)}
-.hv-b span{flex:1}.hv-b b{display:block;font-size:15px;font-weight:600}.hv-b small{display:block;font-size:12px;color:var(--ink3)}
-.hv-b i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:inline-flex;align-items:center;justify-content:center}
-@media(max-width:760px){.hv-b{display:flex}.hv .hv-frame{display:none;margin-top:10px}.hv.open .hv-frame{display:block}}
-.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;letter-spacing:-1.2px}
-.eyebrow{font-size:14px;color:var(--ink2);margin-bottom:12px}.eyebrow b{color:var(--acc);font-weight:600}
-.tool{margin-top:32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:1px solid var(--field);border-radius:16px;background:var(--card);box-shadow:rgba(0,0,0,.04) 0 1px 2px,rgba(0,0,0,.06) 0 16px 40px;overflow:hidden}
-.in{padding:28px;border-right:1px solid var(--line)}.out{padding:20px 28px 28px;display:flex;flex-direction:column}
-.step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink2);margin:22px 0 10px}.step:first-child{margin-top:0}.step i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnInk);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
-.f input{height:44px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;width:100%}
-.f input.num{text-align:right}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border-radius:8px;background:var(--sunk)}
-.seg button{min-height:40px;border:0;border-radius:6px;background:transparent;color:var(--ink2);font:15px inherit;font-family:inherit;cursor:pointer;transition:background-color .16s}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:rgba(0,0,0,.08) 0 1px 2px}
-.hint{font-size:13px;color:var(--ink3);margin:8px 0 0}.hint:empty{display:none}.lvn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);cursor:pointer}.lvn input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
-.f>input#annual{height:44px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;width:100%}
-.dw{position:relative;display:block}.dw input{padding-right:40px!important}.calb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.calb:hover{background:var(--sunk);color:var(--ink)}
+.hero{padding-bottom:clamp(56px,7vw,96px)}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}@media(max-width:960px){.htop{grid-template-columns:1fr;gap:24px}}
+.hv-frame{border-radius:12px;overflow:hidden;background:#f7f4ed;box-shadow:0 0 0 1px var(--line)}.hv-frame video{display:block;width:100%;aspect-ratio:16/9;background:#f7f4ed}.hv-frame video.ph{aspect-ratio:9/16;max-height:72vh;object-fit:contain}
+.hv-b{display:none;width:100%;align-items:center;gap:14px;padding:10px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.hv-b img{width:48px;height:48px;border-radius:8px;object-fit:cover;object-position:top;flex:none}
+.hv-b span{flex:1}.hv-b b{display:block;font-size:17px;font-weight:600}.hv-b small{display:block;font-size:14px;color:var(--ink3)}
+.hv-b i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.hv-b{display:flex}.hv .hv-frame{display:none;margin-top:12px}.hv.open .hv-frame{display:block}}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.14;letter-spacing:-1.4px}
+.kick{font-size:17px;color:var(--ink2);margin-bottom:14px}
+.tool{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 20px 48px rgba(0,0,0,.06);overflow:hidden}
+.in{padding:36px;border-right:1px solid var(--line)}.out{padding:20px 36px 36px;display:flex;flex-direction:column}
+.sh{font-size:18px;font-weight:600;letter-spacing:-.3px;margin:32px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sh:first-child{margin-top:0}.sh span{font-size:15px;font-weight:400;color:var(--ink3);letter-spacing:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.row3.dates{grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.7fr)}
+label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink2)}
+.f input{height:50px;padding:0 14px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px;font-family:inherit;width:100%}
+.f input:focus{border-color:var(--ink3);outline:none;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.f input.num,#annual{text-align:right}
+.f input::placeholder{color:var(--ink3);opacity:.55}
+.f .lh{font-size:13px;color:var(--ink3)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:10px;background:var(--sunk)}
+.seg button{min-height:46px;border:0;border-radius:7px;background:transparent;color:var(--ink2);font-size:16px;font-family:inherit;cursor:pointer;transition:background-color .16s}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:rgba(0,0,0,.08) 0 1px 3px}
+.hint{font-size:15px;color:var(--ink3);margin:10px 0 0;line-height:1.55}.hint:empty{display:none}
+.lvn{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink3);cursor:pointer;margin-top:2px}.lvn input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.dw{position:relative;display:block}.dw input{padding-right:44px!important}.calb{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.calb:hover{background:var(--sunk);color:var(--ink)}
 .hidd{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .flatpickr-calendar{font-family:inherit;background:var(--card);border:1px solid var(--field);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}.flatpickr-calendar:before,.flatpickr-calendar:after{display:none}
 .flatpickr-months .flatpickr-month,.flatpickr-current-month input.cur-year,.flatpickr-current-month .flatpickr-monthDropdown-months,span.flatpickr-weekday,.flatpickr-day{color:var(--ink);fill:var(--ink)}
 .flatpickr-current-month{font-size:16px;font-weight:600}.flatpickr-current-month input.cur-year{font-weight:600;border:1px solid var(--field);border-radius:6px;padding:0 4px;width:5.5ch}.flatpickr-current-month .flatpickr-monthDropdown-months{background:var(--card);border:1px solid var(--field);border-radius:6px;font-weight:600}
 .flatpickr-months .flatpickr-prev-month,.flatpickr-months .flatpickr-next-month{color:var(--ink2);fill:var(--ink2)}
 .flatpickr-day:hover{background:var(--sunk);border-color:var(--sunk)}.flatpickr-day.today{border-color:var(--field)}.flatpickr-day.selected,.flatpickr-day.selected:hover{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}.flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:var(--ink3)}
-.addp{margin-top:10px;display:flex;align-items:center;gap:6px;width:100%;min-height:40px;padding:0 12px;border:1px dashed var(--field);border-radius:8px;background:transparent;color:var(--ink2);font:14px inherit;font-family:inherit;cursor:pointer;text-align:left}.addp:hover{color:var(--ink);border-color:var(--ink3)}
-.prev:empty{display:none}.prev{margin-top:12px;display:grid;gap:8px}
-.pv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-.pvh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
-.pvh button{width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer}.pvh button:hover{background:var(--sunk);color:var(--ink)}
-.pv .row2{margin-top:6px}.pv .f input{background:var(--card);height:40px}
-.pv .chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--ink2);cursor:pointer}.pv .chk input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-.pvn{font-size:12px;color:var(--ink3);margin-top:2px}
-.sample{font-size:12px;color:var(--ink3);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);margin:0 -28px;padding:0 28px}
-.tabs button{position:relative;min-height:48px;border:0;background:transparent;color:var(--ink3);font:15px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.more{margin-top:28px;border-top:1px solid var(--line)}
+.more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;cursor:pointer;font-size:17px;font-weight:600}.more>summary::-webkit-details-marker{display:none}
+.more>summary small{display:block;font-size:14px;font-weight:400;color:var(--ink3)}.more>summary svg{flex:none;transition:transform .2s}.more[open]>summary svg{transform:rotate(180deg)}
+.more .body{padding:4px 0 8px}
+.addp{margin-top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);font-size:16px;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.addp:hover{text-decoration-color:var(--ink)}
+.prev:empty{display:none}.prev{margin-top:16px;display:grid;gap:16px}
+.pv{padding-left:14px;border-left:2px solid var(--field)}
+.pvh{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--ink2)}
+.pvh button{min-height:36px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer;font-size:14px;font-family:inherit}.pvh button:hover{color:var(--ink)}
+.pv .row2{margin-top:6px}
+.pv .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--ink2);cursor:pointer}.pv .chk input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.pvn{font-size:14px;color:var(--ink3);margin-top:0}
+.acts{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+.lnk{border:0;background:none;padding:0;min-height:36px;font-size:15px;font-family:inherit;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.lnk:hover{color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);margin:0 -36px;padding:0 36px}
+.tabs button{position:relative;min-height:54px;border:0;background:transparent;color:var(--ink3);font-size:16px;font-family:inherit;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:600}.tabs button[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
-.tabs small{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--sunk);font-size:11px;font-weight:600;color:var(--ink2)}
-.pane{padding-top:20px}
-.total{font-size:14px;color:var(--ink2)}.big{font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-1.6px;line-height:1.05;margin-top:6px;white-space:nowrap}
-.blk{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--sunk);font-size:15px;font-weight:600}.bh span:last-child{white-space:nowrap}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.kp div{padding:12px 16px;border-right:1px solid var(--line)}.kp div:last-child{border-right:0}
-.kp small{display:block;font-size:12px;color:var(--ink3)}.kp b{display:block;font-size:20px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}.kp em{display:block;font-style:normal;font-size:12px;color:var(--ink2)}
-.bn{padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:400}.dot{width:8px;height:8px;border-radius:50%;flex:none}
-.tip{margin-top:16px;display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:var(--sunk);font-size:15px;line-height:1.5}.tip svg{flex:none;margin-top:3px}
-.cmp{margin-top:12px;display:grid;gap:8px}.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--field)}.bar.on i{background:var(--ink)}.bar span:last-child{text-align:right;color:var(--ink);white-space:nowrap}
-.note{margin-top:14px;font-size:12px;color:var(--ink3)}
-.tr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.tr:first-child{padding-top:0}
-.tr .d{font-size:18px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}.tr .d small{display:block;font-size:12px;font-weight:400;color:var(--ink3);letter-spacing:0;white-space:normal;line-height:1.4}
-.tr b{font-size:15px;font-weight:600}.tr p{margin:2px 0 0;font-size:14px;color:var(--ink2)}.tr.hot .d{color:var(--acc)}
-.ex{padding:14px 0;border-bottom:1px solid var(--line)}.ex:first-child{padding-top:0}
-.ex .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ex b{font-size:15px;font-weight:600}.ex .amt{font-size:15px;font-weight:600;white-space:nowrap}
-.ex p{margin:4px 0 0;font-size:14px;color:var(--ink2)}.ex .st{margin-top:6px}
+.tabs small{margin-left:5px;font-size:14px;font-weight:400;color:var(--ink3)}
+.pane{padding-top:24px}
+.total{font-size:16px;color:var(--ink2)}.big{font-size:clamp(42px,5.4vw,62px);font-weight:600;letter-spacing:-1.8px;line-height:1.05;margin-top:6px;white-space:nowrap}
+.empty{padding:8px 0 4px}.empty .big{color:var(--field)}.empty p{font-size:17px;color:var(--ink2);margin:14px 0 18px}
+.blk{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;font-weight:600}.bh span:last-child{white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.kp small{display:block;font-size:14px;color:var(--ink3)}.kp b{display:block;font-size:24px;font-weight:600;letter-spacing:-.5px;white-space:nowrap;margin-top:2px}.kp em{display:block;font-style:normal;font-size:14px;color:var(--ink2)}
+.bn{margin-top:10px;font-size:15px;color:var(--ink2);line-height:1.6}
+.st{font-weight:600}.st.good{color:var(--good)}.st.warn{color:var(--warn)}.st.acc{color:var(--acc)}.st.ink3{color:var(--ink3)}
+.tip{margin-top:28px;padding:18px 20px;border-radius:12px;background:var(--sunk);font-size:16px;line-height:1.6}
+.tip b{display:block;font-size:18px;font-weight:600;letter-spacing:-.3px}.tip ul{margin:8px 0 0;padding-left:18px;color:var(--ink2)}.tip li{margin-top:2px}
+.cmp{margin-top:14px;display:grid;gap:10px}.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--field)}.bar.on i{background:var(--ink)}.bar span:last-child{text-align:right;color:var(--ink);white-space:nowrap;font-weight:600}
+.note{margin-top:18px;font-size:14px;color:var(--ink3)}
+.tr{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.tr:first-of-type{padding-top:0}
+.tr .d{font-size:20px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}.tr .d small{display:block;font-size:14px;font-weight:400;color:var(--ink3);letter-spacing:0;white-space:normal;line-height:1.4}
+.tr b{font-size:17px;font-weight:600}.tr p{margin:4px 0 0;font-size:15px;color:var(--ink2)}.tr.hot .d{color:var(--acc)}
+.ex{padding:16px 0;border-bottom:1px solid var(--line)}.ex:first-child{padding-top:0}
+.ex .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ex b{font-size:17px;font-weight:600}.ex .amt{font-size:16px;font-weight:600;white-space:nowrap}
+.ex p{margin:4px 0 0;font-size:15px;color:var(--ink2)}.ex .st{display:inline-block;margin-top:6px;font-size:14px}
 .ex.dim b,.ex.dim .amt{color:var(--ink3)}
-.dg{font-size:13px;font-weight:600;color:var(--ink2);margin:18px 0 4px;display:flex;justify-content:space-between}.dg:first-child{margin-top:0}
-.dc{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.dc input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}.dc b{font-size:15px;font-weight:600}.dc p{margin:3px 0 0;font-size:14px;color:var(--ink2)}.dc small{display:inline-block;margin-top:5px;font-size:12px;color:var(--ink3)}
-.dc.done b{color:var(--ink3);text-decoration:line-through}.dc.done.key b::after{opacity:.4}.dc.key b::after{content:"꼭";margin-left:6px;padding:0 6px;border-radius:4px;border:1px solid var(--acc);color:var(--acc);font-size:11px;vertical-align:2px;text-decoration:none;display:inline-block}
-@media(max-width:600px){.tabs{gap:0}.tabs button{font-size:14px;letter-spacing:-.3px}.tabs small{margin-left:3px;padding:0 4px;min-width:16px}}
-@media(max-width:400px){.tabs button{font-size:13px}.tabs .lgt{display:none}}
+.dg{font-size:15px;font-weight:600;color:var(--ink2);margin:26px 0 4px;display:flex;justify-content:space-between}.dg:first-child{margin-top:0}
+.dc{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.dc input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink)}.dc b{font-size:17px;font-weight:600}.dc p{margin:4px 0 0;font-size:15px;color:var(--ink2)}.dc small{display:inline-block;margin-top:6px;font-size:14px;color:var(--ink3)}
+.dc.done b{color:var(--ink3);text-decoration:line-through}.dc .must{margin-left:8px;font-size:14px;font-weight:600;color:var(--acc)}.dc.done .must{color:var(--ink3)}
+@media(max-width:600px){.tabs{gap:0}.tabs button{font-size:15px;letter-spacing:-.3px}.tabs small{margin-left:3px}}
+@media(max-width:400px){.tabs button{font-size:14px}.tabs .lgt{display:none}}
 @media(max-width:900px){.tool{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
-@media(max-width:600px){.in,.out{padding:20px}.tabs{margin:0 -20px;padding:0 12px}.row3{grid-template-columns:1fr 1fr}.row3 label:last-child{grid-column:1/-1}.kp{grid-template-columns:1fr 1fr}.kp div:nth-child(2){border-right:0}.kp div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+@media(max-width:600px){.in,.out{padding:22px 20px}.tabs{margin:0 -20px;padding:0 10px}.row3,.row3.dates{grid-template-columns:1fr 1fr}.row3 .wide{grid-column:1/-1}.kp{grid-template-columns:1fr 1fr}.kp div:last-child{grid-column:1/-1}.tr{grid-template-columns:5.8em minmax(0,1fr)}}
 </style>
 <section class="band hero" id="top"><div class="wrap">
   <div class="htop"><div>
-  <div class="eyebrow"><b>퇴사 전에</b> · 2026·2027년 기준 금액으로 계산해요</div>
+  <div class="kick">2026·2027년 기준 금액으로 계산해요</div>
   <h1><span class="u">퇴사일을 정하기 전에</span> <span class="u">받을 돈과 할 일부터 확인하세요</span></h1>
-  <p class="lead"><span class="u">내 상황을 적으면 실업급여, 퇴직금, 퇴사 후 일정, 놓치기 쉬운 혜택을 한 번에 보여 드려요.</span> <span class="u">퇴사일을 바꾸면 무엇이 달라지는지도 바로 비교해요.</span></p>
+  <p class="lead"><span class="u">날짜와 급여만 적으면 실업급여, 퇴직금, 챙길 서류까지 한 번에 보여 드려요.</span></p>
   </div><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/toesa-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>32초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/toesa-web.mp4" data-phone="media/toesa-phone.mp4" data-web-poster="media/toesa-web-poster.jpg" data-phone-poster="media/toesa-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="퇴사의 정석 사용법 영상"></video></div></div></div>
 
   <div class="tool" id="tool">
     <form class="in" id="form" onsubmit="return false">
-      <div class="step"><i>1</i>근무 기간</div>
+      <div class="sh">언제 들어가서 언제 나오나요</div>
+      <div class="row3 dates">
+        <label class="f">입사일<span class="dw"><input class="dt" id="join" inputmode="numeric" placeholder="2024.03.04" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+        <label class="f">퇴사 예정일<span class="dw"><input class="dt" id="leave" inputmode="numeric" placeholder="2026.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+        <label class="f wide">만 나이<input type="number" id="age" min="15" max="80" inputmode="numeric" placeholder="29"></label>
+      </div>
+      <p class="hint">숫자 8자리만 적어도 돼요. 퇴사 예정일은 마지막 근무일 다음 날이에요.</p>
+      <div class="sh">최근 3개월 급여<span>세전 · 매달 같으면 첫 칸만 적어요</span></div>
       <div class="row3">
-        <label class="f">입사일<span class="dw"><input class="dt" id="join" value="2026.01.05" inputmode="numeric" placeholder="2026.01.05" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
-        <label class="f">퇴사 예정일<span class="dw"><input class="dt" id="leave" value="2026.12.31" inputmode="numeric" placeholder="2026.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
-        <label class="f">만 나이<input type="number" id="age" value="29" min="15" max="80" inputmode="numeric"></label>
+        <label class="f" id="l1">10월<input class="num" id="m1" inputmode="numeric" placeholder="3,200,000"></label>
+        <label class="f" id="l2">11월<input class="num" id="m2" inputmode="numeric" placeholder="같으면 비워 두기"></label>
+        <label class="f wide" id="l3">12월<input class="num" id="m3" inputmode="numeric" placeholder="같으면 비워 두기"></label>
       </div>
-      <p class="hint">숫자만 적으면 돼요. 퇴사 예정일은 마지막 근무일 다음 날이에요.</p>
-      <div class="prev" id="prev"></div>
-      <button type="button" class="addp" id="addPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>이전 회사 더하기 · 여러 회사를 합쳐 실업급여를 받을 때</button>
-      <div class="step"><i>2</i>최근 3개월 급여 · 세전</div>
-      <div class="row3">
-        <label class="f" id="l1">10월<input class="num" id="m1" value="3,200,000" inputmode="numeric"></label>
-        <label class="f" id="l2">11월<input class="num" id="m2" value="3,200,000" inputmode="numeric"></label>
-        <label class="f" id="l3">12월<input class="num" id="m3" value="3,400,000" inputmode="numeric"></label>
-      </div>
-      <div class="row2" style="margin-top:10px">
-        <label class="f">최근 1년 상여금<input class="num" id="bonus" value="0" inputmode="numeric"></label>
-        <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)"><label for="annual">남은 연차 · 일</label><input id="annual" value="0" inputmode="decimal" autocomplete="off" style="text-align:right"><label class="lvn"><input type="checkbox" id="lvNeg">더 많이 당겨 썼어요</label></div>
-      </div>
-      <p class="hint" id="lvhint"></p>
-      <p class="hint">퇴직금과 실업급여는 퇴사 전 3개월 급여로 계산해요. 그 전에 급여가 바뀐 건 결과에 영향이 없어요.</p>
-      <div class="step"><i>3</i>퇴사 사유</div>
+      <div class="sh">왜 그만두나요</div>
       <div class="seg" role="group" aria-label="퇴사 사유">
-        <button type="button" data-r="contract">계약만료</button><button type="button" data-r="advised" aria-pressed="true">권고사직</button><button type="button" data-r="self">자진퇴사</button>
+        <button type="button" data-r="contract">계약만료</button><button type="button" data-r="advised">권고사직</button><button type="button" data-r="self">자진퇴사</button>
       </div>
       <p class="hint" id="rhint"></p>
-      <p class="sample">예시 값이 들어 있어요. 내 정보로 바꾸면 결과가 바로 바뀌어요.</p>
+      <details class="more" id="more"><summary><span>더 정확하게 계산하기<small>상여금 · 남은 연차 · 이전 회사</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body">
+        <div class="row2">
+          <label class="f">최근 1년 상여금<input class="num" id="bonus" inputmode="numeric" placeholder="0"></label>
+          <div class="f"><label for="annual">남은 연차 · 일</label><input id="annual" inputmode="decimal" autocomplete="off" placeholder="0"><label class="lvn"><input type="checkbox" id="lvNeg">당겨 쓴 연차예요</label></div>
+        </div>
+        <p class="hint" id="lvhint"></p>
+        <div class="sh" style="margin-top:24px">이전 회사<span>여러 회사를 합쳐 실업급여를 받을 때</span></div>
+        <div class="prev" id="prev"></div>
+        <button type="button" class="addp" id="addPrev">이전 회사 더하기</button>
+      </div></details>
+      <div class="acts"><button type="button" class="lnk" id="fillEx">예시로 채워 보기</button><button type="button" class="lnk" id="clearAll">모두 지우기</button></div>
     </form>
     <div class="out" aria-live="polite">
       <div class="tabs" role="tablist" aria-label="결과">
@@ -174,30 +186,27 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 </div></section>
 
 <style>
-.guide{background:var(--card);border-top:1px solid var(--field)}
-.ghead{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink3);margin-bottom:28px}.ghead::after{content:"";flex:1;height:1px;background:var(--line)}
-.states{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sc{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
-.sc .st{font-weight:600;font-size:15px}.sc p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
-@media(max-width:860px){.states{grid-template-columns:1fr}}
-.faq{margin-top:20px;border-top:1px solid var(--line);max-width:820px}
+.guide{background:var(--card);border-top:1px solid var(--line)}
+.states{margin-top:28px;border-top:1px solid var(--line);max-width:860px}
+.sc{display:grid;grid-template-columns:12em minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.sc .st{font-size:18px}.sc p{margin:0;font-size:17px;color:var(--ink2)}
+@media(max-width:700px){.sc{grid-template-columns:1fr;gap:4px}}
+.faq{margin-top:24px;border-top:1px solid var(--line);max-width:860px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;cursor:pointer;font-size:16px}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font-size:18px}
 .faq summary::-webkit-details-marker{display:none}.faq summary svg{flex:none;transition:transform .2s}.faq details[open] summary svg{transform:rotate(180deg)}
-.faq p{margin:0 0 18px;color:var(--ink2);font-size:15px;max-width:46em}
-.gsub{margin-top:56px}
-
-.ho{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.ho h3{font-size:19px;letter-spacing:-.3px}.ho p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.faq p{margin:0 0 20px;color:var(--ink2);font-size:17px;max-width:46em}
+.gsub{margin-top:72px}
+.ho{margin-top:72px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--line)}
+.ho h3{font-size:22px;letter-spacing:-.4px}.ho p{margin:6px 0 0;font-size:17px;color:var(--ink2)}
 </style>
 <section class="band guide" id="guide"><div class="wrap">
-  <div class="ghead">서비스 안내</div>
   <h2>애매하면 애매하다고 말해요</h2>
   <p class="lead"><span class="u">실업급여 지급 여부는 고용센터가 판단해요.</span> <span class="u">확신할 수 없는 경우에는 결론을 내리지 않고 확인할 곳을 알려 드려요.</span></p>
   <div class="states">
-    <div class="sc"><div class="st"><span class="dot" style="background:var(--good)"></span>요건 충족으로 보임</div><p>입력한 내용이 맞다면 받을 가능성이 높아요. 신청 시기와 준비할 것을 바로 안내해요.</p></div>
-    <div class="sc"><div class="st"><span class="dot" style="background:var(--warn)"></span>확인 필요</div><p>유급일이 180일 근처이거나 퇴사 사유가 애매할 때예요. 고용보험 이력이나 고용센터로 한 번 더 확인하라고 알려 드려요.</p></div>
-    <div class="sc"><div class="st"><span class="dot" style="background:var(--acc)"></span>요건 미충족으로 보임</div><p>지금 조건으로는 어려워요. 무엇이 바뀌면 달라지는지, 대신 받을 수 있는 지원은 무엇인지 보여 드려요.</p></div>
+    <div class="sc"><div class="st good">요건 충족으로 보임</div><p>입력한 내용이 맞다면 받을 가능성이 높아요. 신청 시기와 준비할 것을 바로 안내해요.</p></div>
+    <div class="sc"><div class="st warn">확인 필요</div><p>유급일이 180일 근처이거나 퇴사 사유가 애매할 때예요. 고용보험 이력이나 고용센터로 한 번 더 확인하라고 알려 드려요.</p></div>
+    <div class="sc"><div class="st acc">요건 미충족으로 보임</div><p>지금 조건으로는 어려워요. 무엇이 바뀌면 달라지는지, 대신 받을 수 있는 지원은 무엇인지 보여 드려요.</p></div>
   </div>
   <div class="gsub" id="faq"><h2>자주 묻는 질문</h2><div class="faq" id="faqs"></div></div>
   <div class="ho"><div><h3>인수인계도 정석대로</h3><p>퇴사, 육아휴직, 부서 이동 때 쓰는 인수인계서를 가이드대로 만들어요.</p></div><a class="btn s" href="handover.html">인수인계의 정석 열기</a></div>
@@ -207,11 +216,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .cta{background:var(--btn);color:var(--btnInk)}
 .cta h2{color:var(--btnInk)}.cta .lead{color:color-mix(in srgb,var(--btnInk) 70%,transparent)}
 .cta form{margin-top:24px;display:flex;gap:8px;max-width:520px;flex-wrap:wrap}
-.cta input{flex:1 1 240px;height:48px;padding:0 14px;border-radius:6px;border:1px solid color-mix(in srgb,var(--btnInk) 25%,transparent);background:transparent;color:var(--btnInk);font:16px inherit;font-family:inherit}
+.cta input{flex:1 1 240px;height:48px;padding:0 14px;border-radius:6px;border:1px solid color-mix(in srgb,var(--btnInk) 25%,transparent);background:transparent;color:var(--btnInk);font-size:16px;font-family:inherit}
 .cta input::placeholder{color:color-mix(in srgb,var(--btnInk) 55%,transparent)}
 .cta .btn{background:var(--btnInk);color:var(--btn);min-height:48px}
-.cta .msg{margin-top:12px;font-size:14px;min-height:22px;color:color-mix(in srgb,var(--btnInk) 75%,transparent)}
-footer{padding:28px max(5vw,16px);font-size:13px;color:var(--ink3)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cta .msg{margin-top:12px;font-size:16px;min-height:22px;color:color-mix(in srgb,var(--btnInk) 75%,transparent)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--ink3)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <section class="band cta" id="notify"><div class="wrap">
   <h2><span class="u">2027년 1월에 열고,</span> <span class="u">3월까지는 모두 무료예요</span></h2>
@@ -261,9 +270,9 @@ const I = {
   info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 };
-let reason = 'advised', tab = 'money';
+let reason = null, tab = 'money';
 const RHINT = { contract: '계약 기간이 끝나 재계약하지 않은 경우예요. 회사가 갱신을 제안했는데 거절했다면 확인이 필요해요.', advised: '회사가 먼저 그만두기를 권했다면 이직확인서 사유가 권고사직으로 적혔는지 꼭 확인해요.', self: '원칙적으로 실업급여 대상이 아니에요. 다만 정당한 사유가 있으면 받을 수 있어요.' };
-const st = (c, t) => `<span class="st"><span class="dot" style="background:var(--${c})"></span>${t}</span>`;
+const st = (c, t) => `<span class="st ${c}">${t}</span>`;
 
 let prev = [];
 function insured(join, leave) {
@@ -295,7 +304,7 @@ function calc(join, leave, age, wages, bonus, lv, last) {
 
 function money(r, join, leave, age, wages, bonus, lv, last) {
   const near = r.paid >= 160 && r.paid < 210;
-  const benState = !r.okReason ? st('warn', '사유 확인 필요') : !r.okPaid ? st('acc', '요건 미충족으로 보임') : near ? st('warn', '확인 필요') : st('good', '요건 충족으로 보임');
+  const benState = !reason ? st('warn', '퇴사 사유를 고르면 확정돼요') : !r.okReason ? st('warn', '사유 확인 필요') : !r.okPaid ? st('acc', '요건 미충족으로 보임') : near ? st('warn', '확인 필요') : st('good', '요건 충족으로 보임');
   const floor = r.raw < r.R.low ? '하한액' : r.raw > r.R.high ? '상한액' : '';
   const months = (r.bdays / 30).toFixed(r.bdays % 30 ? 1 : 0);
   let h = `<div class="total">${md(leave)} 퇴사 기준 · 받을 수 있는 금액 합계</div><div class="big">${man(r.total)}</div>
@@ -315,7 +324,7 @@ function money(r, join, leave, age, wages, bonus, lv, last) {
       if (a.bdays > r.bdays) why.push(`실업급여 기간이 ${r.bdays}일에서 ${a.bdays}일로 늘어요`);
       why.push('1년을 채운 다음 날까지 다니면 연차 15일이 새로 생겨요(출근율 80% 이상)');
       if (a.R !== r.R) why.push('2027년 퇴사라 하한액도 올라요');
-      h += `<div class="tip"><span style="color:var(--acc)">${I.info}</span><span><b style="display:block">${md(alt)} 퇴사로 미루면 ${man(more)} 더 받아요</b>${md(addD(alt, -1))}까지 근무하면 ${why.join(', ')}.</span></div>
+      h += `<div class="tip"><b>${md(alt)} 퇴사로 미루면 ${man(more)} 더 받아요</b><div>${md(addD(alt, -1))}까지 근무하면</div><ul>${why.map(w => `<li>${w}</li>`).join('')}</ul></div>
       <div class="cmp">${[[md(leave), r.total, 0], [md(alt), a.total, 1]].map(([l, v, on]) => `<div class="bar${on ? ' on' : ''}"><span>${l}</span><i style="width:${Math.max(4, v / mx * 100)}%"></i><span>${man(v)}</span></div>`).join('')}</div>`;
     }
   }
@@ -354,12 +363,12 @@ function extras(r, age) {
 
 function renderPrev() {
   const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  $('prev').innerHTML = prev.map((p, i) => `<div class="pv"><div class="pvh"><span>이전 회사 ${i + 1}</span><button type="button" data-del="${i}" aria-label="이전 회사 ${i + 1} 지우기">${xi}</button></div>
+  $('prev').innerHTML = prev.map((p, i) => `<div class="pv"><div class="pvh"><span>이전 회사 ${i + 1}</span><button type="button" data-del="${i}" aria-label="이전 회사 ${i + 1} 지우기">지우기</button></div>
     <div class="row2"><label class="f">입사일<span class="dw"><input class="dt" data-p="${i}" data-k="s" value="${p.s}" inputmode="numeric" placeholder="2023.03.02" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label><label class="f">퇴사일<span class="dw"><input class="dt" data-p="${i}" data-k="e" value="${p.e}" inputmode="numeric" placeholder="2025.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label></div>
     <label class="chk"><input type="checkbox" data-p="${i}" data-k="got" ${p.got ? 'checked' : ''}>이 회사를 나온 뒤 실업급여를 받았어요</label></div>`).join('') + (prev.length ? '<p class="pvn">퇴사 사유와 급여는 마지막 회사 기준으로 봐요. 이전 회사는 180일 요건과 받는 기간 계산에 더해져요. 실업급여를 받은 회사와 그 전 기간은 빼요.</p>' : '');
   brk($('prev')); attachAll();
 }
-$('addPrev').addEventListener('click', () => { prev.push({ s: '', e: '', got: false }); renderPrev(); render(); const ins = $('prev').querySelectorAll('input[type=date]'); ins[ins.length - 2]?.focus(); });
+$('addPrev').addEventListener('click', () => { prev.push({ s: '', e: '', got: false }); renderPrev(); render(); const ins = $('prev').querySelectorAll('input.dt'); ins[ins.length - 2]?.focus(); });
 $('prev').addEventListener('input', e => { const el = e.target, i = el.dataset.p; if (i == null) return; prev[i][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; render(); });
 $('prev').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; prev.splice(+b.dataset.del, 1); renderPrev(); render(); });
 let docDone = {};
@@ -378,25 +387,33 @@ function docs(r) {
   if (r.I2.n || r.paid < 220) A.push(['ei', '고용보험 피보험자격 이력내역서', '다닌 회사와 가입 기간을 확인해요. 유급일 180일이 아슬아슬하거나 여러 회사를 합칠 때 특히 필요해요.', '고용24 · 정부24', r.paid < 220]);
   A.push(['hi', '건강보험 자격득실확인서', '직장가입이 끝나고 지역가입으로 바뀌었는지 확인해요.', '건강보험공단 · 정부24', false]);
   if (r.ok) A.push(['bank', '신분증 · 본인 명의 통장', '실업급여를 받을 계좌가 필요해요. 고용센터 방문이나 고용24 신청 때 준비해요.', '본인', false]);
-  const row = ([id, t, p, where, key]) => `<label class="dc${docDone[id] ? ' done' : ''}${key ? ' key' : ''}"><input type="checkbox" data-doc="${id}" ${docDone[id] ? 'checked' : ''}><span><b>${t}</b><p>${p}</p><small>받는 곳 · ${where}</small></span></label>`;
+  const row = ([id, t, p, where, key]) => `<label class="dc${docDone[id] ? ' done' : ''}"><input type="checkbox" data-doc="${id}" ${docDone[id] ? 'checked' : ''}><span><b>${t}${key ? '<span class="must">꼭</span>' : ''}</b><p>${p}</p><small>받는 곳 · ${where}</small></span></label>`;
   const left = [...B, ...A].filter(x => !docDone[x[0]]).length;
   $('docsN').textContent = left || '';
   return `<div class="dg"><span>퇴사 전 회사에서 받기</span><span>${B.filter(x => docDone[x[0]]).length} / ${B.length}</span></div>${B.map(row).join('')}
   <div class="dg"><span>퇴사 후 직접 떼기</span><span>${A.filter(x => docDone[x[0]]).length} / ${A.length}</span></div>${A.map(row).join('')}
-  <p class="note">"꼭" 표시는 지금 상황에서 빠지면 받을 돈이 달라질 수 있는 서류예요. 체크한 내용은 이 기기에만 저장돼요.</p>`;
+  <p class="note">"꼭"은 빠지면 받을 돈이 달라질 수 있는 서류예요. 체크한 내용은 이 기기에만 저장돼요.</p>`;
 }
 $('p-docs').addEventListener('change', e => { const id = e.target.dataset.doc; if (!id) return; docDone[id] = e.target.checked; try { localStorage.setItem('toesa-docs', JSON.stringify(docDone)); } catch (er) {} render(); });
+const KEY = 'toesa-calc-v1', IDS = ['join', 'leave', 'age', 'm1', 'm2', 'm3', 'bonus', 'annual'];
+const saveForm = () => { try { const o = { reason, prev, neg: $('lvNeg').checked }; IDS.forEach(k => o[k] = $(k).value); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+const loadForm = o => { IDS.forEach(k => { $(k).value = o[k] || ''; }); $('lvNeg').checked = !!o.neg; reason = o.reason || null; prev = Array.isArray(o.prev) ? o.prev : []; if (prev.length || o.bonus || o.annual) $('more').open = true; renderPrev(); };
+const EX = { join: '2026.01.05', leave: '2026.12.31', age: '29', m1: '3,200,000', m2: '3,200,000', m3: '3,400,000', bonus: '', annual: '', reason: 'advised', prev: [] };
+const emptyState = msg => `<div class="empty"><div class="big">0원</div><p>${msg}</p><button type="button" class="btn s" data-ex>예시로 채워 보기</button></div>`;
 function render() {
   const join = pd($('join').value), leave = pd($('leave').value);
-  const age = num($('age')), wages = num($('m1')) + num($('m2')) + num($('m3')), bonus = num($('bonus')), last = num($('m3')) || num($('m2')) || num($('m1'));
+  const w1 = num($('m1')), w2 = num($('m2')) || w1, w3 = num($('m3')) || w2;
+  const age = num($('age')), wages = w1 + w2 + w3, bonus = num($('bonus')), last = w3;
   const lv = (($('lvNeg').checked ? -1 : 1) * Math.min(200, Math.abs(parseFloat(String($('annual').value).replace(/[^0-9.]/g, '')) || 0)));
-  if (!join || !leave) { ['p-money', 'p-sched', 'p-docs', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">날짜를 2026.01.05처럼 끝까지 적어 주세요.</p>'); $('lvhint').textContent = ''; return; }
-  { const t = days(join, leave); let mths = 0; for (let k = 1; k <= 11; k++) if (new Date(join.getFullYear(), join.getMonth() + k, join.getDate()) <= leave) mths = k;
-    $('lvhint').textContent = t < 366 ? `이 기간이면 연차가 최대 ${mths}일 생겨요(한 달 개근마다 1일). 쓴 날을 빼고 적어요.` : '1년이 넘으면 해마다 15일 이상 생겨요. 회사 연차 내역에서 남은 날을 확인해 적어요.'; }
-  [1, 2, 3].forEach(i => { const m = new Date(leave.getFullYear(), leave.getMonth() - 3 + i, 1); $('l' + i).firstChild.nodeValue = (m.getMonth() + 1) + '월'; });
+  [1, 2, 3].forEach(i => { const m = new Date((leave || new Date()).getFullYear(), (leave || new Date()).getMonth() - 3 + i, 1); $('l' + i).firstChild.nodeValue = (m.getMonth() + 1) + '월'; });
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === reason));
-  $('rhint').textContent = RHINT[reason];
-  if (leave <= join) { ['p-money', 'p-sched', 'p-docs', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">퇴사 예정일이 입사일보다 뒤여야 해요.</p>'); return; }
+  $('rhint').textContent = reason ? RHINT[reason] : '';
+  saveForm();
+  const panes = ['p-money', 'p-sched', 'p-docs', 'p-more'];
+  if (!join || !leave || !w1) { const m = !join || !leave ? (($('join').value || $('leave').value) ? '날짜를 2026.01.05처럼 끝까지 적어 주세요.' : '입사일, 퇴사 예정일, 급여를 적으면 바로 계산돼요.') : '최근 급여를 적으면 바로 계산돼요.'; panes.forEach(id => $(id).innerHTML = emptyState(m)); $('lvhint').textContent = ''; $('docsN').textContent = ''; $('moreN').textContent = ''; brk($('rhint')); return; }
+  if (leave <= join) { panes.forEach(id => $(id).innerHTML = emptyState('퇴사 예정일이 입사일보다 뒤여야 해요.')); return; }
+  { const t = days(join, leave); let mths = 0; for (let k = 1; k <= 11; k++) if (new Date(join.getFullYear(), join.getMonth() + k, join.getDate()) <= leave) mths = k;
+    $('lvhint').textContent = t < 366 ? `이 기간이면 연차가 최대 ${mths}일 생겨요. 쓴 날을 빼고 적어요.` : '1년이 넘으면 해마다 15일 이상 생겨요. 회사 연차 내역에서 남은 날을 확인해 적어요.'; }
   const r = calc(join, leave, age, wages, bonus, lv, last);
   $('p-money').innerHTML = money(r, join, leave, age, wages, bonus, lv, last);
   $('p-sched').innerHTML = schedule(r, leave);
@@ -482,6 +499,8 @@ function pickVid() { const ph = matchMedia('(max-width: 760px)').matches; docume
 pickVid(); try { matchMedia('(max-width: 760px)').addEventListener('change', pickVid); } catch (e) {}
 $('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.toggle('open'), v = h.querySelector('video'); $('hvBtn').setAttribute('aria-expanded', o); $('hvLab').textContent = o ? '영상 닫기' : '사용법 영상 보기'; if (o) v.play().catch(() => {}); else v.pause(); });
 try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
+document.addEventListener('click', e => { if (e.target.closest('[data-ex]') || e.target.id === 'fillEx') { loadForm(EX); attachAll(); render(); } if (e.target.id === 'clearAll') { loadForm({}); $('more').open = false; attachAll(); render(); } });
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) loadForm(o); } catch (e) {}
 attachAll();
 render();
 }

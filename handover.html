@@ -17,15 +17,15 @@
 :root{color-scheme:light dark;--bg:light-dark(#f7f4ed,#1c1c1c);--card:light-dark(#fdfcf9,#242422);--sunk:light-dark(#edeae3,#2a2a28);--ink:light-dark(#1c1c1c,#f7f4ed);--ink2:light-dark(#5f5f5d,#b3b0a9);--ink3:light-dark(#6b6a66,#8e8b85);--line:light-dark(#eceae4,rgba(247,244,237,.1));--field:light-dark(#dcd8ce,#3a3936);--acc:light-dark(#b3261e,#ff8a7a);--good:light-dark(#15803d,#4cc38a);--warn:light-dark(#a16207,#e2a336);--btn:light-dark(#1c1c1c,#f7f4ed);--btnInk:light-dark(#fcfbf8,#1c1c1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 h1,h2,h3{font-weight:600;margin:0}.u{display:inline-block}
 button,input,textarea,select{font:inherit;color:inherit}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left;line-height:normal}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}input[type=date]::-webkit-datetime-edit{padding:0}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid rgba(59,130,246,.5);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:0;background:var(--btn);color:var(--btnInk);box-shadow:rgba(255,255,255,.2) 0 .5px 0 inset,rgba(0,0,0,.2) 0 0 0 .5px inset,rgba(0,0,0,.05) 0 1px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;border:0;background:var(--btn);color:var(--btnInk);box-shadow:rgba(255,255,255,.2) 0 .5px 0 inset,rgba(0,0,0,.2) 0 0 0 .5px inset,rgba(0,0,0,.05) 0 1px 2px}
 .btn.s{background:transparent;color:var(--ink);border:1px solid var(--field);box-shadow:none;font-weight:400}
 .theme{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--field);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;flex:none}.theme:hover{background:var(--sunk)}
-.ghost{border:0;background:transparent;color:var(--ink2);font-size:13px;cursor:pointer;padding:6px 4px;min-height:32px}.ghost:hover{color:var(--ink)}
+.ghost{border:0;background:transparent;color:var(--ink2);font-size:15px;cursor:pointer;padding:6px 4px;min-height:40px}.ghost:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -92,6 +92,50 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 @media(max-width:560px){.row{grid-template-columns:16px 5.5em minmax(0,1fr) 32px 32px}.prow{grid-template-columns:1fr 1fr 32px}.prow input:nth-child(3){grid-column:1/3;grid-row:2}.prow .x{grid-column:3;grid-row:1}}
 .add{margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .sample{margin-top:20px;padding:10px 14px;border-radius:10px;background:var(--sunk);font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* 2026-12 정리: 시작 화면 + 단계 */
+.intro h1{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.8px}.intro p{font-size:17px;margin-top:10px}
+.sh{font-size:19px;font-weight:600;letter-spacing:-.3px;margin:36px 0 12px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opts.one{grid-template-columns:1fr;gap:0}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;border:1px solid var(--field);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt b{font-size:17px;font-weight:600}.opt span{font-size:15px;color:var(--ink2);line-height:1.5}
+.opt:hover{border-color:var(--ink3)}.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.go{position:relative;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:18px 40px 18px 0}.opts.one .opt.go:last-child{border-bottom:1px solid var(--line)}
+.opt.go>svg{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--ink3);transition:transform .15s}.opt.go:hover>svg{transform:translate(3px,-50%);color:var(--ink)}
+.opt.go:hover{background:none}
+.fine{margin-top:20px;font-size:14px;color:var(--ink3)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--ink3)}
+.lnk{border:0;background:none;padding:0;color:var(--ink2);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.lnk:hover{color:var(--ink)}
+.stepnav{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stepnav button{width:100%;border:0;background:none;padding:10px 0 0;border-top:3px solid var(--line);color:var(--ink3);font-size:14px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stepnav button.done{border-top-color:var(--ink3);color:var(--ink2)}.stepnav button[aria-current]{border-top-color:var(--ink);color:var(--ink);font-weight:600}
+.stepnav .sm{display:none}@media(max-width:560px){.stepnav .lg{display:none}.stepnav .sm{display:inline}}
+.stp>label.f{margin-top:16px}.stp{margin-top:36px}.stp .cnt{font-size:14px;color:var(--ink3)}.stp>h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.5px;margin-top:2px}
+.stp .guide{margin:8px 0 20px;font-size:16px;color:var(--ink2)}
+.stp .seg{margin:0 0 16px}.stp .grid2,.stp .grid3{margin-top:14px;gap:12px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.checks{margin-top:28px}.checks h3{font-size:17px;display:flex;justify-content:space-between;gap:12px}.checks h3 span{font-weight:400;font-size:15px}
+.ck{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}.ck:first-of-type{margin-top:10px}
+.ck>span{font-size:14px;color:var(--ink3);line-height:26px}.ck>span.w{color:var(--warn);font-weight:600}.ck>span.g{color:var(--good);font-weight:600}
+.ck small{display:block;color:var(--ink2);font-size:14px}
+label.f{font-size:15px;gap:6px}label.f small{font-weight:400;color:var(--ink3)}
+.f input,.f textarea,.row input{height:48px;font-size:17px}.f textarea{font-size:16px;padding:11px 12px}
+.seg button{min-height:44px;font-size:16px}
+.task{border-color:var(--line)}.task>summary{min-height:60px;font-size:17px}.task>summary small{font-size:14px}
+.kk{margin-left:8px;font-size:14px;font-weight:600;color:var(--warn)}
+.part{padding-top:16px;border-top:1px solid var(--line)}.part>.ph{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px}.part>.ph small{font-weight:400;color:var(--ink3);margin-left:6px}
+.row{grid-template-columns:20px 7em minmax(0,1fr) auto 32px}.row span{font-size:14px}.row input{height:44px;font-size:16px}
+.cn{height:44px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:none;color:var(--ink2);font-size:14px;cursor:pointer;white-space:nowrap}.cn[aria-pressed=true]{background:var(--sunk);color:var(--ink)}.cn:hover{color:var(--ink)}
+.paste summary{font-size:15px}.chk{font-size:16px}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) 32px;gap:8px;font-size:14px;color:var(--ink3)}
+.prow{margin-top:8px}.prow input{height:46px;font-size:16px}.prow.two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 32px}
+@media(max-width:560px){.phead{display:none}
+.steps{gap:14px}.row{grid-template-columns:16px minmax(0,1fr) auto 32px;gap:6px}
+.row>span{grid-column:1;grid-row:1;line-height:44px}.row>input[data-k$=".what"]{grid-column:2/4;grid-row:1}.row>.x{grid-column:4;grid-row:1}
+.row>input[data-k$=".who"]{grid-column:2;grid-row:2;max-width:12em}.row>.cn{grid-column:3/5;grid-row:2;justify-self:end}.row>.nt{grid-column:2/5;grid-row:3}}
 </style>
 <main class="page">
 <section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>28초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
@@ -105,10 +149,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 .pvgo{display:inline-flex;align-items:center;gap:6px;flex:none;height:36px;padding:0 14px;border-radius:6px;background:var(--btn);color:var(--btnInk);font-size:14px;font-weight:600}
 .pvgo svg{transition:transform .2s}.preview.open .pvgo svg{transform:rotate(180deg)}
 .preview:not(.open) .pvbody{display:none}.preview.open .pvbody{margin-top:16px}}
-.checks{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;background:var(--card)}
-.checks h2{font-size:15px;display:flex;justify-content:space-between}.checks h2 span{font-weight:400;font-size:13px}
-.ck{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;margin-top:8px}.ck:first-of-type{margin-top:10px}
-.ck small{display:block;color:var(--ink2);font-size:13px}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(24px,4vw,48px);box-shadow:rgba(0,0,0,.04) 0 1px 2px}
 .doc .ey{font-size:13px;color:var(--ink3)}.doc h1{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.5px;line-height:1.25;margin-top:4px}
 .meta{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--field)}
@@ -141,12 +181,21 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font
 .sign{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:12px;color:var(--ink3)}.sign i{display:block;height:28px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .empty{font-size:14px;color:var(--ink3)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--btn);color:var(--btnInk);padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s,transform .2s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.doc{font-size:16px}.doc .ey{font-size:14px}.meta div{font-size:16px}.meta small{font-size:13px}
+table{font-size:15px}th{font-size:13px}
+.dsec{margin-top:0;border:0;border-top:1px solid var(--line);border-radius:0}.dsec:last-of-type{border-bottom:1px solid var(--line)}
+.dsec>summary{background:none;padding:0;min-height:60px;font-size:18px}.dsec[open]>summary{border-bottom:0}
+.dbody{padding:4px 0 28px}
+.tk h3{font-size:17px}.tk .sub{font-size:14px}.sl div{font-size:15px}.tip{font-size:15px}.kv{font-size:15px}
+.ppl{gap:0 24px}.ppl div{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;font-size:15px}
+.must{border:0;padding:0}.must div{font-size:15px}
+.pvbar b{font-size:17px}.pvbar small{font-size:14px}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <section class="preview" id="preview" aria-label="인수인계서 미리보기">
   <button class="pvbar" type="button" id="pvToggle" aria-expanded="false" aria-controls="pvBody"><span><b>완성된 인수인계서 미리보기</b><small id="pvSum"></small></span><span class="pvgo"><span id="pvLab">전체 보기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
   <div class="pvbody" id="pvBody">
-  <div class="checks" id="checks"></div>
   <article class="doc" id="doc"></article>
   </div>
 </section>
@@ -244,13 +293,13 @@ const sumText = t => `${TYPES[t.type].label} · ${nSteps(t)}단계`;
 
 function taskHTML(t, i) {
   const ty = TYPES[t.type];
-  return `<details class="task" data-i="${i}" ${i === openTask ? 'open' : ''}><summary><span><span class="tn">${esc(t.name) || '이름 없는 업무'}</span>${t.urgent ? '<span class="badge">필수</span>' : ''}</span><small class="ts">${sumText(t)}</small></summary><div class="body">
-    <div class="part"><div class="ph">업무 종류와 기본</div>
+  return `<details class="task" data-i="${i}" ${i === openTask ? 'open' : ''}><summary><span><span class="tn">${esc(t.name) || '이름 없는 업무'}</span>${t.urgent ? '<span class="kk">꼭</span>' : ''}</span><small class="ts">${sumText(t)}</small></summary><div class="body">
+    <div class="part"><div class="ph">종류와 기본</div>
     <div class="seg seg3" role="group" aria-label="업무 종류">${Object.entries(TYPES).map(([k, v]) => `<button type="button" data-act="type" data-i="${i}" data-v="${k}" aria-pressed="${t.type === k}">${v.label}</button>`).join('')}</div>
     <div style="margin-top:10px">${inp(`tasks.${i}.name`, '업무 이름', t.type === 'project' ? '예: 1월 신년 프로모션' : '예: 월간 정산 리포트 발송')}</div>
     <div class="grid3" style="margin-top:10px">${ty.f.map(([k, l, ph, tp]) => inp(`tasks.${i}.${k}`, l, ph, tp)).join('')}</div></div>
-    <div class="part"><div class="ph">${ty.stepsLabel} · 누가 · 무엇을</div><div class="steps">
-      ${t.steps.map((s, j) => { const op = s.note || noteOpen.has(i + '.' + j); return `<div class="row"><span>${j + 1}</span><input list="owners" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}단계 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}단계 내용"><button class="x" type="button" data-act="note" data-i="${i}" data-j="${j}" aria-pressed="${!!op}" aria-label="${j + 1}단계 조건·주의 적기" title="조건·주의">${bang}</button><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}단계 삭제">${xi}</button>${op ? `<input class="nt" data-k="tasks.${i}.steps.${j}.note" value="${esc(s.note)}" placeholder="이럴 땐 이렇게 · 예: 금액이 다르면 다시 요청" aria-label="${j + 1}단계 조건">` : ''}</div>`; }).join('')}
+    <div class="part"><div class="ph">${ty.stepsLabel} <small>누가 · 무엇을</small></div><div class="steps">
+      ${t.steps.map((s, j) => { const op = s.note || noteOpen.has(i + '.' + j); return `<div class="row"><span>${j + 1}</span><input list="owners" placeholder="담당" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}단계 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}단계 내용"><button class="cn" type="button" data-act="note" data-i="${i}" data-j="${j}" aria-pressed="${!!op}" aria-label="${j + 1}단계 조건·주의 ${op ? '빼기' : '적기'}">${op ? '조건 빼기' : '조건 추가'}</button><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}단계 삭제">${xi}</button>${op ? `<input class="nt" data-k="tasks.${i}.steps.${j}.note" value="${esc(s.note)}" placeholder="이럴 땐 이렇게 · 예: 금액이 다르면 다시 요청" aria-label="${j + 1}단계 조건">` : ''}</div>`; }).join('')}
     </div>
     <div class="foot"><button class="ghost add" type="button" data-act="addStep" data-i="${i}">${plus}단계 추가</button></div>
     <details class="paste"><summary>메모를 붙여 넣어 한 번에 만들기</summary><textarea rows="4" id="paste-${i}" placeholder="한 줄에 한 단계씩 적어요&#10;재무팀: 금액 검토처럼 쓰면 담당도 같이 들어가요"></textarea><button class="btn s" type="button" data-act="parse" data-i="${i}" style="margin-top:6px">단계로 나누기</button></details></div>
@@ -262,35 +311,68 @@ function taskHTML(t, i) {
   </div></details>`;
 }
 
+const STEPS = ['기본 정보', '업무', '관계자', '계정·권한', '확인·내보내기'], STEPS_S = ['기본', '업무', '관계자', '계정', '확인'];
+const SKEY = 'toesa-handover-step';
+let step = 0;
+try { step = isSample ? 0 : Math.min(5, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
+const hasWork = () => S.tasks.some(t => t.name || t.steps.some(x => x.what)) || S.people.some(x => x.name) || !!S.from;
+const go = n => { step = n; try { localStorage.setItem(SKEY, n); } catch (e) {} };
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function startHTML() {
+  const resume = !isSample && hasWork();
+  return `<div class="start">
+    <div class="sh">어떤 상황인가요</div>
+    <div class="opts" role="group" aria-label="상황">${Object.entries(KINDS).map(([k, v]) => `<button type="button" class="opt" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}"><b>${k}</b><span>${v.lead}</span></button>`).join('')}</div>
+    <div class="sh">어떻게 시작할까요</div>
+    <div class="opts one">
+      ${resume ? `<button type="button" class="opt go" data-act="resume"><b>이어서 쓰기</b><span>이 브라우저에 저장된 인수인계서가 있어요 · 업무 ${S.tasks.filter(t => t.name).length}개</span>${ARROW}</button>` : ''}
+      <button type="button" class="opt go" data-act="fresh"><b>${clearArm ? '한 번 더 누르면 저장된 내용을 지우고 시작해요' : '처음부터 쓰기'}</b><span>빈 칸에 내 업무를 한 단계씩 적어요</span>${ARROW}</button>
+      <button type="button" class="opt go" data-act="import"><b>노션 메모 가져오기</b><span>노션이나 메모장에 적어 둔 내용을 붙여 넣으면 칸이 채워져요</span>${ARROW}</button>
+      <button type="button" class="opt go" data-act="example"><b>예시 먼저 보기</b><span>다 채운 예시로 어떤 문서가 나오는지 먼저 봐요</span>${ARROW}</button>
+    </div>
+    <p class="fine">적은 내용은 이 브라우저에만 저장돼요. 비밀번호는 적지 말고 어디에 있는지만 적어요.</p>
+  </div>`;
+}
+
+function stepBody(K) {
+  if (step === 1) return `
+    <p class="guide">문서 맨 위에 들어가는 정보예요. ${S.kind} 상황에 맞춰 칸 이름이 바뀌어요.</p>
+    <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
+    <div class="grid2">${inp('dept', '부서 · 맡은 일', '예: 마케팅팀 · 운영 담당')}${inp('from', '인계자', '내 이름')}</div>
+    <div class="grid3">${inp('to', K.to, '아직 없으면 비워 두기')}${inp('d1', K.d1, '', 'date')}${K.d2 ? inp('d2', K.d2, '', 'date') : '<span></span>'}</div>`;
+  if (step === 2) return `
+    <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요. 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p>
+    ${S.tasks.map(taskHTML).join('')}
+    <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>`;
+  if (step === 3) return `
+    <p class="guide">후임이 막혔을 때 누구에게 물어보면 되는지 적어요.</p>
+    <div class="phead"><span>이름</span><span>소속·역할</span><span>이럴 때 물어봐요</span></div>
+    ${S.people.map((p, i) => `<div class="prow"><input data-k="people.${i}.name" value="${esc(p.name)}" placeholder="이름" aria-label="이름"><input data-k="people.${i}.role" value="${esc(p.role)}" placeholder="재무팀 과장" aria-label="소속"><input data-k="people.${i}.when" value="${esc(p.when)}" placeholder="정산 금액이 다를 때" aria-label="물어볼 때"><button class="x" type="button" data-act="del" data-k="people" data-j="${i}" aria-label="관계자 삭제">${xi}</button></div>`).join('')}
+    <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>`;
+  if (step === 4) return `
+    <p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요. 비밀번호는 적지 않아요.</p>
+    ${S.accounts.map((a, i) => `<div class="prow two"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템·계정" aria-label="시스템"><input data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button></div>`).join('')}
+    <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>`;
+  return `
+    <label class="f"><span>그 밖에 알아둘 것 <small>선택</small></span><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
+    <div class="checks" id="checks"></div>
+    <div class="exp"><button class="btn" type="button" data-act="export">노션·파일로 내보내기</button><button class="btn s" type="button" data-act="print">PDF로 저장</button></div>`;
+}
+
 function renderEditor() {
   const K = KINDS[S.kind];
-  $('lead').textContent = K.lead + ' 단계마다 담당을 적으면 흐름도가 그려져요.'; brk($('lead'));
+  $('intro').hidden = step > 0;
+  $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 다섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
+  document.body.classList.toggle('home', step === 0);
+  if (step === 0) { $('editor').innerHTML = startHTML(); return; }
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
-  <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="btn s" type="button" data-act="clear" style="min-height:36px;background:var(--card)">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>
-  <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
-  <div class="sec"><h2><span><span class="num">1</span>기본 정보</span></h2>
-    <div class="grid2" style="margin-top:12px">${inp('dept', '부서 · 맡은 일', '예: 마케팅팀 · 운영 담당')}${inp('from', '인계자', '내 이름')}</div>
-    <div class="grid3" style="margin-top:10px">${inp('to', K.to, '아직 없으면 비워 두세요')}${inp('d1', K.d1, '', 'date')}${K.d2 ? inp('d2', K.d2, '', 'date') : '<span></span>'}</div>
-  </div>
-  <div class="sec"><h2><span><span class="num">2</span>업무</span><small>${S.tasks.length}개</small></h2>
-    <p class="guide">정기 업무, 요청이 오면 하는 일, 진행 중인 일로 나눠 적어요. 처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적으면 돼요.</p>
-    ${S.tasks.map(taskHTML).join('')}
-    <div class="foot" style="justify-content:flex-start;margin-top:8px">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>
-  </div>
-  <div class="sec"><h2><span><span class="num">3</span>관계자</span><small>이럴 때 이 사람에게</small></h2>
-    ${S.people.map((p, i) => `<div class="prow"><input data-k="people.${i}.name" value="${esc(p.name)}" placeholder="이름" aria-label="이름"><input data-k="people.${i}.role" value="${esc(p.role)}" placeholder="소속·역할" aria-label="소속"><input data-k="people.${i}.when" value="${esc(p.when)}" placeholder="이럴 때 물어봐요" aria-label="물어볼 때"><button class="x" type="button" data-act="del" data-k="people" data-j="${i}" aria-label="관계자 삭제">${xi}</button></div>`).join('')}
-    <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>
-  </div>
-  <div class="sec"><h2><span><span class="num">4</span>계정·권한</span><small>비밀번호는 적지 않아요</small></h2>
-    ${S.accounts.map((a, i) => `<div class="prow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 32px"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템·계정" aria-label="시스템"><input data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한을 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button></div>`).join('') || '<p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요</p>'}
-    <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>
-  </div>
-  <div class="sec"><h2><span><span class="num">5</span>그 밖에 알아둘 것</span><small>선택</small></h2>
-    <label class="f" style="margin-top:10px"><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용을 자유롭게 적어요. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
-  </div>
-  <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
-`;
+  <div class="top"><button class="lnk" type="button" data-act="home">처음 화면</button><span>${isSample ? '예시를 보는 중이에요 · 고쳐 쓰면 내 문서가 돼요' : S.kind + ' 인수인계'}</span></div>
+  <ol class="stepnav">${STEPS.map((l, n) => `<li><button type="button" data-act="go" data-v="${n + 1}" ${step === n + 1 ? 'aria-current="step"' : ''} class="${n + 1 < step ? 'done' : ''}"><span class="lg">${l}</span><span class="sm">${STEPS_S[n]}</span></button></li>`).join('')}</ol>
+  <div class="stp"><div class="cnt">${step} / 5</div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
+  <div class="pager">${step > 1 ? `<button class="btn s" type="button" data-act="go" data-v="${step - 1}">이전</button>` : '<span></span>'}${step < 5 ? `<button class="btn" type="button" data-act="go" data-v="${step + 1}">다음 · ${STEPS[step]}</button>` : ''}</div>
+  <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>`;
 }
 
 function wrap(t, n) {
@@ -349,19 +431,20 @@ const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 function dsec(id, title, meta, body) {
   if (!title) return '';
   secNo++;
-  return `<details class="dsec" data-s="${id}" ${closedSec.has(id) ? '' : 'open'}><summary><span class="dt"><span class="dn">${secNo}</span>${esc(title)}</span><span class="dm">${esc(meta)}${CHEV}</span></summary><div class="dbody">${body}</div></details>`;
+  return `<details class="dsec" data-s="${id}" ${closedSec.has(id) ? '' : 'open'}><summary><span class="dt">${esc(title)}</span><span class="dm">${esc(meta)}${CHEV}</span></summary><div class="dbody">${body}</div></details>`;
 }
 function renderPreview() {
   secNo = 0;
   const K = KINDS[S.kind], iss = issues(), warn = iss.filter(x => x[0] === 'w').length;
   const ic = c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--${c})" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c === 'warn' ? '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>' : c === 'good' ? '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'}</svg>`;
-  $('checks').innerHTML = `<h2>넘기기 전 점검 <span style="color:var(--${warn ? 'warn' : 'good'})">${warn ? warn + '개 남음' : '빠진 곳이 없어요'}</span></h2>` +
-    (iss.length ? iss.map(([t, a, b]) => `<div class="ck">${ic(t === 'w' ? 'warn' : 'ink3')}<div>${esc(a)}<small>${esc(b)}</small></div></div>`).join('') : `<div class="ck">${ic('good')}<div>후임이 혼자 해낼 수 있을 만큼 적었어요</div></div>`);
+  const CK = $('checks');
+  if (CK) CK.innerHTML = `<h3>넘기기 전 점검 <span style="color:var(--${warn ? 'warn' : 'good'})">${warn ? warn + '개 남음' : '빠진 곳이 없어요'}</span></h3>` +
+    (iss.length ? iss.map(([t, a, b]) => `<div class="ck"><span class="${t === 'w' ? 'w' : ''}">${t === 'w' ? '채우기' : '참고'}</span><div>${esc(a)}<small>${esc(b)}</small></div></div>`).join('') : `<div class="ck"><span class="g">완료</span><div>후임이 혼자 해낼 수 있을 만큼 적었어요</div></div>`);
   const tasks = S.tasks.filter(t => t.name || t.steps.some(s => s.what));
   const people = S.people.filter(p => p.name), acc = S.accounts.filter(a => a.sys), must = tasks.filter(t => t.urgent);
   let no = 0;
   const tk = t => { no++; const st = t.steps.filter(s => s.what), sub = t.type === 'project' ? [t.status, t.due && fmtD(t.due) + ' 마감'] : t.type === 'request' ? [t.trigger && t.trigger + '로 요청', t.time, t.cycle] : [t.cycle, t.time && '약 ' + t.time, t.trigger && t.trigger + ' 시작'];
-    return `<div class="tk"><h3><span>${no}</span>${esc(t.name) || '이름 없는 업무'}${t.urgent ? '<span class="badge">필수</span>' : ''}</h3><div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
+    return `<div class="tk"><h3><span>${no}</span>${esc(t.name) || '이름 없는 업무'}${t.urgent ? '<span class="kk">꼭</span>' : ''}</h3><div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
       ${t.type === 'project' && t.next ? `<div class="tip"><b>바로 다음 할 일</b>${esc(t.next)}</div>` : ''}
       ${st.length ? `<div class="fig">${flow(st)}</div><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</span></div>`).join('')}</div>` : t.type === 'project' ? '' : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
       ${t.tip ? `<div class="tip"><b>막히기 쉬운 점</b>${esc(t.tip)}</div>` : ''}${t.exc ? `<div class="kv"><b>예외 상황</b>${esc(t.exc)}</div>` : ''}${t.loc ? `<div class="kv"><b>자료 위치</b>${esc(t.loc)}</div>` : ''}</div>`; };
@@ -377,7 +460,7 @@ function renderPreview() {
     ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템·계정</th><th>권한 받는 방법</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td></tr>`).join('')}</tbody></table>`)}
     ${dsec('memo', S.memo.trim() && '그 밖에 알아둘 것', '', `<p class="memo">${esc(S.memo)}</p>`)}
     <div class="sign"><div><i></i>인계자 ${esc(S.from)}</div><div><i></i>${K.to} ${esc(S.to)}</div><div><i></i>확인</div></div>`;
-  brk($('checks')); brk($('doc'));
+  if (CK) brk(CK); brk($('doc'));
   $('pvSum').textContent = `업무 ${tasks.length}개 · ` + (warn ? `점검 ${warn}개 남음` : '빠진 곳 없음');
 }
 
@@ -388,7 +471,7 @@ function parseSteps(txt) {
   });
 }
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-const all = () => { renderEditor(); renderPreview(); brk($('editor').querySelector('.guide')); };
+const all = () => { renderEditor(); renderPreview(); $('editor').querySelectorAll('.guide').forEach(brk); };
 
 $('editor').addEventListener('input', e => {
   const el = e.target, k = el.dataset.k; if (!k) return;
@@ -403,8 +486,16 @@ $('editor').addEventListener('toggle', e => { if (e.target.matches('details.task
 $('editor').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, i = +b.dataset.i;
-  if (a !== 'clear') clearArm = false;
-  if (a === 'kind') S.kind = b.dataset.v;
+  if (a !== 'fresh') clearArm = false;
+  if (a === 'go') { go(+b.dataset.v); all(); scrollTo({ top: 0 }); return; }
+  if (a === 'home') { go(0); all(); scrollTo({ top: 0 }); return; }
+  if (a === 'resume') { go(1); all(); scrollTo({ top: 0 }); return; }
+  if (a === 'import') { ioTab = 'import'; openIO(); return; }
+  if (a === 'export') { ioTab = 'export'; openIO(); return; }
+  if (a === 'print') { $('print').click(); return; }
+  if (a === 'example') { const k = S.kind; S = sample(); S.kind = k; isSample = true; openTask = 0; noteOpen.clear(); go(1); try { localStorage.removeItem(KEY); } catch (e) {} all(); scrollTo({ top: 0 }); return; }
+  if (a === 'fresh') { if (hasWork() && !isSample && !clearArm) { clearArm = true; all(); return; } const k = S.kind; S = blank(); S.kind = k; clearArm = false; isSample = false; openTask = 0; noteOpen.clear(); go(1); save(); all(); scrollTo({ top: 0 }); return; }
+  if (a === 'kind') { S.kind = b.dataset.v; if (step === 0 && isSample) { all(); return; } }
   if (a === 'type') { S.tasks[i].type = b.dataset.v; openTask = i; }
   if (a === 'addStep') { S.tasks[i].steps.push({ who: '나', what: '', note: '' }); openTask = i; }
   if (a === 'note') { const key = i + '.' + b.dataset.j; if (noteOpen.has(key) || S.tasks[i].steps[+b.dataset.j].note) { noteOpen.delete(key); S.tasks[i].steps[+b.dataset.j].note = ''; } else noteOpen.add(key); openTask = i; }
@@ -415,8 +506,7 @@ $('editor').addEventListener('click', e => {
   if (a === 'addPerson') S.people.push({ name: '', role: '', when: '' });
   if (a === 'addAccount') S.accounts.push({ sys: '', how: '' });
   if (a === 'del') { get(b.dataset.k).splice(+b.dataset.j, 1); noteOpen.clear(); }
-  if (a === 'clear') { if (clearArm) { S = blank(); clearArm = false; isSample = false; openTask = 0; noteOpen.clear(); } else clearArm = true; }
-  isSample = isSample && a === 'kind' ? isSample : (a === 'clear' ? isSample : false);
+  if (a !== 'kind') isSample = false;
   save(); all();
 });
 const D2 = s => { const m = String(s).match(/(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; };
@@ -498,7 +588,7 @@ function applyImport(R, mode) {
     S.accounts = real(S.accounts).concat(R.accounts);
     S.memo = [S.memo.trim(), R.memo].filter(Boolean).join('\n');
   }
-  isSample = false; openTask = 0; noteOpen.clear(); save(); all();
+  isSample = false; openTask = 0; noteOpen.clear(); if (step === 0) go(2); save(); all();
 }
 let ioTab = 'export';
 function renderIO() {
