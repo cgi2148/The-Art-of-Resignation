@@ -9,6 +9,7 @@
 <script>try{var t=localStorage.getItem("toesa-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
 <style>
 /* VOICE: 차분하고 정확한 노무 상담 메모. 과장 없이 숫자와 기한으로 말함
    IDEA: 퇴사 전 점검표. 계산기가 곧 서비스, 아래는 안내서
@@ -74,6 +75,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .f>input#annual{height:44px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;width:100%}
 .dw{position:relative;display:block}.dw input{padding-right:40px!important}.calb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.calb:hover{background:var(--sunk);color:var(--ink)}
 .hidd{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.flatpickr-calendar{font-family:inherit;background:var(--card);border:1px solid var(--field);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}.flatpickr-calendar:before,.flatpickr-calendar:after{display:none}
+.flatpickr-months .flatpickr-month,.flatpickr-current-month input.cur-year,.flatpickr-current-month .flatpickr-monthDropdown-months,span.flatpickr-weekday,.flatpickr-day{color:var(--ink);fill:var(--ink)}
+.flatpickr-current-month{font-size:16px;font-weight:600}.flatpickr-current-month input.cur-year{font-weight:600;border:1px solid var(--field);border-radius:6px;padding:0 4px;width:5.5ch}.flatpickr-current-month .flatpickr-monthDropdown-months{background:var(--card);border:1px solid var(--field);border-radius:6px;font-weight:600}
+.flatpickr-months .flatpickr-prev-month,.flatpickr-months .flatpickr-next-month{color:var(--ink2);fill:var(--ink2)}
+.flatpickr-day:hover{background:var(--sunk);border-color:var(--sunk)}.flatpickr-day.today{border-color:var(--field)}.flatpickr-day.selected,.flatpickr-day.selected:hover{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}.flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:var(--ink3)}
 .addp{margin-top:10px;display:flex;align-items:center;gap:6px;width:100%;min-height:40px;padding:0 12px;border:1px dashed var(--field);border-radius:8px;background:transparent;color:var(--ink2);font:14px inherit;font-family:inherit;cursor:pointer;text-align:left}.addp:hover{color:var(--ink);border-color:var(--ink3)}
 .prev:empty{display:none}.prev{margin-top:12px;display:grid;gap:8px}
 .pv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
@@ -83,7 +89,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .pv .chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--ink2);cursor:pointer}.pv .chk input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .pvn{font-size:12px;color:var(--ink3);margin-top:2px}
 .sample{font-size:12px;color:var(--ink3);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);margin:0 -28px;padding:0 28px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);margin:0 -28px;padding:0 28px}
 .tabs button{position:relative;min-height:48px;border:0;background:transparent;color:var(--ink3);font:15px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:600}.tabs button[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
 .tabs small{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--sunk);font-size:11px;font-weight:600;color:var(--ink2)}
@@ -106,6 +112,12 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .ex .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ex b{font-size:15px;font-weight:600}.ex .amt{font-size:15px;font-weight:600;white-space:nowrap}
 .ex p{margin:4px 0 0;font-size:14px;color:var(--ink2)}.ex .st{margin-top:6px}
 .ex.dim b,.ex.dim .amt{color:var(--ink3)}
+.dg{font-size:13px;font-weight:600;color:var(--ink2);margin:18px 0 4px;display:flex;justify-content:space-between}.dg:first-child{margin-top:0}
+.dc{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.dc input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}.dc b{font-size:15px;font-weight:600}.dc p{margin:3px 0 0;font-size:14px;color:var(--ink2)}.dc small{display:inline-block;margin-top:5px;font-size:12px;color:var(--ink3)}
+.dc.done b{color:var(--ink3);text-decoration:line-through}.dc.done.key b::after{opacity:.4}.dc.key b::after{content:"꼭";margin-left:6px;padding:0 6px;border-radius:4px;border:1px solid var(--acc);color:var(--acc);font-size:11px;vertical-align:2px;text-decoration:none;display:inline-block}
+@media(max-width:600px){.tabs{gap:0}.tabs button{font-size:14px;letter-spacing:-.3px}.tabs small{margin-left:3px;padding:0 4px;min-width:16px}}
+@media(max-width:400px){.tabs button{font-size:13px}.tabs .lgt{display:none}}
 @media(max-width:900px){.tool{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:600px){.in,.out{padding:20px}.tabs{margin:0 -20px;padding:0 12px}.row3{grid-template-columns:1fr 1fr}.row3 label:last-child{grid-column:1/-1}.kp{grid-template-columns:1fr 1fr}.kp div:nth-child(2){border-right:0}.kp div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
 </style>
@@ -120,8 +132,8 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
     <form class="in" id="form" onsubmit="return false">
       <div class="step"><i>1</i>근무 기간</div>
       <div class="row3">
-        <label class="f">입사일<span class="dw"><input class="dt" id="join" value="2026.01.05" inputmode="numeric" placeholder="2026.01.05" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal="join" aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
-        <label class="f">퇴사 예정일<span class="dw"><input class="dt" id="leave" value="2026.12.31" inputmode="numeric" placeholder="2026.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal="leave" aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+        <label class="f">입사일<span class="dw"><input class="dt" id="join" value="2026.01.05" inputmode="numeric" placeholder="2026.01.05" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+        <label class="f">퇴사 예정일<span class="dw"><input class="dt" id="leave" value="2026.12.31" inputmode="numeric" placeholder="2026.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
         <label class="f">만 나이<input type="number" id="age" value="29" min="15" max="80" inputmode="numeric"></label>
       </div>
       <p class="hint">숫자만 적으면 돼요. 퇴사 예정일은 마지막 근무일 다음 날이에요.</p>
@@ -150,10 +162,12 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
       <div class="tabs" role="tablist" aria-label="결과">
         <button role="tab" id="t-money" aria-controls="p-money" aria-selected="true">받을 돈</button>
         <button role="tab" id="t-sched" aria-controls="p-sched" aria-selected="false">일정</button>
-        <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false">더 챙길 것<small id="moreN"></small></button>
+        <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false">서류<small id="docsN"></small></button>
+        <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false"><span class="lgt">더 </span>챙길 것<small id="moreN"></small></button>
       </div>
       <div class="pane" role="tabpanel" id="p-money" aria-labelledby="t-money"></div>
       <div class="pane" role="tabpanel" id="p-sched" aria-labelledby="t-sched" hidden></div>
+      <div class="pane" role="tabpanel" id="p-docs" aria-labelledby="t-docs" hidden></div>
       <div class="pane" role="tabpanel" id="p-more" aria-labelledby="t-more" hidden></div>
     </div>
   </div>
@@ -211,6 +225,8 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--ink3)}footer .wrap{
 </div></section>
 <footer><div class="wrap"><span>퇴사의 정석</span><span>법령과 고시 금액으로 계산한 추정치예요. 실제 지급 여부와 금액은 고용센터와 회사 산정에 따라 달라요.</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/ko.min.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -339,33 +355,58 @@ function extras(r, age) {
 function renderPrev() {
   const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $('prev').innerHTML = prev.map((p, i) => `<div class="pv"><div class="pvh"><span>이전 회사 ${i + 1}</span><button type="button" data-del="${i}" aria-label="이전 회사 ${i + 1} 지우기">${xi}</button></div>
-    <div class="row2"><label class="f">입사일<input class="dt" data-p="${i}" data-k="s" value="${p.s}" inputmode="numeric" placeholder="2023.03.02" maxlength="10" autocomplete="off"></label><label class="f">퇴사일<input class="dt" data-p="${i}" data-k="e" value="${p.e}" inputmode="numeric" placeholder="2025.12.31" maxlength="10" autocomplete="off"></label></div>
+    <div class="row2"><label class="f">입사일<span class="dw"><input class="dt" data-p="${i}" data-k="s" value="${p.s}" inputmode="numeric" placeholder="2023.03.02" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label><label class="f">퇴사일<span class="dw"><input class="dt" data-p="${i}" data-k="e" value="${p.e}" inputmode="numeric" placeholder="2025.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label></div>
     <label class="chk"><input type="checkbox" data-p="${i}" data-k="got" ${p.got ? 'checked' : ''}>이 회사를 나온 뒤 실업급여를 받았어요</label></div>`).join('') + (prev.length ? '<p class="pvn">퇴사 사유와 급여는 마지막 회사 기준으로 봐요. 이전 회사는 180일 요건과 받는 기간 계산에 더해져요. 실업급여를 받은 회사와 그 전 기간은 빼요.</p>' : '');
-  brk($('prev'));
+  brk($('prev')); attachAll();
 }
 $('addPrev').addEventListener('click', () => { prev.push({ s: '', e: '', got: false }); renderPrev(); render(); const ins = $('prev').querySelectorAll('input[type=date]'); ins[ins.length - 2]?.focus(); });
 $('prev').addEventListener('input', e => { const el = e.target, i = el.dataset.p; if (i == null) return; prev[i][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; render(); });
 $('prev').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; prev.splice(+b.dataset.del, 1); renderPrev(); render(); });
+let docDone = {};
+try { docDone = JSON.parse(localStorage.getItem('toesa-docs') || '{}') || {}; } catch (e) { docDone = {}; }
+function docs(r) {
+  const self = reason === 'self', B = [], A = [];
+  B.push(['sajik', self ? '사직서 사본' : '사직서·권고사직 확인서 사본', self ? '정당한 사유가 있다면 사유를 구체적으로 적고 사본을 남겨요.' : '사유가 "개인 사정"이 아니라 ' + (reason === 'advised' ? '권고사직' : '계약기간 만료') + '으로 적혔는지 확인하고 사본을 받아요.', '회사 인사팀', !self]);
+  if (!self || r.okPaid) B.push(['ijik', '이직확인서 제출 요청', '실업급여를 받으려면 회사가 고용센터에 이직확인서를 내야 해요. 상실 사유가 맞게 들어갔는지 꼭 물어봐요.', '회사 인사팀 → 고용센터', !self]);
+  if (self) B.push(['proof', '정당한 사유 증빙', '임금이 밀린 내역, 회사 이전·통근 시간 증빙, 괴롭힘 신고 기록처럼 자진퇴사라도 실업급여를 받을 근거를 모아요.', '본인이 준비', true]);
+  B.push(['career', '경력증명서', '재취업 때 거의 항상 내요. 퇴사 후에도 요청할 수 있지만 나가기 전에 받아 두는 게 편해요.', '회사 인사팀', false]);
+  B.push(['wage', '최근 3개월 급여명세서', '퇴직금·실업급여 금액이 맞는지 확인하는 근거예요.', '회사 급여 담당', false]);
+  B.push(['tax', '근로소득 원천징수영수증', '재취업한 회사 연말정산이나 5월 종합소득세 신고에 필요해요.', '회사 급여 담당', false]);
+  B.push(['contract', '근로계약서 사본', reason === 'contract' ? '계약기간이 끝난 퇴사라는 걸 보여 주는 근거예요.' : '근로조건과 퇴직금 기준을 확인할 때 써요.', '회사 인사팀', reason === 'contract']);
+  if (r.lv) B.push(['leave', '연차 사용 내역', '남은 연차 수당이나 당겨 쓴 연차 정산이 맞는지 확인해요.', '회사 근태 시스템', false]);
+  if (r.sev > 0) B.push(['sev', '퇴직금 산정 내역 · IRP 계좌', '평균임금과 근속일로 계산한 내역을 받고, 55세 미만이면 IRP 계좌를 미리 알려 줘요.', '회사 급여 담당 · 은행·증권사', true]);
+  if (r.I2.n || r.paid < 220) A.push(['ei', '고용보험 피보험자격 이력내역서', '다닌 회사와 가입 기간을 확인해요. 유급일 180일이 아슬아슬하거나 여러 회사를 합칠 때 특히 필요해요.', '고용24 · 정부24', r.paid < 220]);
+  A.push(['hi', '건강보험 자격득실확인서', '직장가입이 끝나고 지역가입으로 바뀌었는지 확인해요.', '건강보험공단 · 정부24', false]);
+  if (r.ok) A.push(['bank', '신분증 · 본인 명의 통장', '실업급여를 받을 계좌가 필요해요. 고용센터 방문이나 고용24 신청 때 준비해요.', '본인', false]);
+  const row = ([id, t, p, where, key]) => `<label class="dc${docDone[id] ? ' done' : ''}${key ? ' key' : ''}"><input type="checkbox" data-doc="${id}" ${docDone[id] ? 'checked' : ''}><span><b>${t}</b><p>${p}</p><small>받는 곳 · ${where}</small></span></label>`;
+  const left = [...B, ...A].filter(x => !docDone[x[0]]).length;
+  $('docsN').textContent = left || '';
+  return `<div class="dg"><span>퇴사 전 회사에서 받기</span><span>${B.filter(x => docDone[x[0]]).length} / ${B.length}</span></div>${B.map(row).join('')}
+  <div class="dg"><span>퇴사 후 직접 떼기</span><span>${A.filter(x => docDone[x[0]]).length} / ${A.length}</span></div>${A.map(row).join('')}
+  <p class="note">"꼭" 표시는 지금 상황에서 빠지면 받을 돈이 달라질 수 있는 서류예요. 체크한 내용은 이 기기에만 저장돼요.</p>`;
+}
+$('p-docs').addEventListener('change', e => { const id = e.target.dataset.doc; if (!id) return; docDone[id] = e.target.checked; try { localStorage.setItem('toesa-docs', JSON.stringify(docDone)); } catch (er) {} render(); });
 function render() {
   const join = pd($('join').value), leave = pd($('leave').value);
   const age = num($('age')), wages = num($('m1')) + num($('m2')) + num($('m3')), bonus = num($('bonus')), last = num($('m3')) || num($('m2')) || num($('m1'));
   const lv = (($('lvNeg').checked ? -1 : 1) * Math.min(200, Math.abs(parseFloat(String($('annual').value).replace(/[^0-9.]/g, '')) || 0)));
-  if (!join || !leave) { ['p-money', 'p-sched', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">날짜를 2026.01.05처럼 끝까지 적어 주세요.</p>'); $('lvhint').textContent = ''; return; }
+  if (!join || !leave) { ['p-money', 'p-sched', 'p-docs', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">날짜를 2026.01.05처럼 끝까지 적어 주세요.</p>'); $('lvhint').textContent = ''; return; }
   { const t = days(join, leave); let mths = 0; for (let k = 1; k <= 11; k++) if (new Date(join.getFullYear(), join.getMonth() + k, join.getDate()) <= leave) mths = k;
     $('lvhint').textContent = t < 366 ? `이 기간이면 연차가 최대 ${mths}일 생겨요(한 달 개근마다 1일). 쓴 날을 빼고 적어요.` : '1년이 넘으면 해마다 15일 이상 생겨요. 회사 연차 내역에서 남은 날을 확인해 적어요.'; }
   [1, 2, 3].forEach(i => { const m = new Date(leave.getFullYear(), leave.getMonth() - 3 + i, 1); $('l' + i).firstChild.nodeValue = (m.getMonth() + 1) + '월'; });
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === reason));
   $('rhint').textContent = RHINT[reason];
-  if (leave <= join) { ['p-money', 'p-sched', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">퇴사 예정일이 입사일보다 뒤여야 해요.</p>'); return; }
+  if (leave <= join) { ['p-money', 'p-sched', 'p-docs', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">퇴사 예정일이 입사일보다 뒤여야 해요.</p>'); return; }
   const r = calc(join, leave, age, wages, bonus, lv, last);
   $('p-money').innerHTML = money(r, join, leave, age, wages, bonus, lv, last);
   $('p-sched').innerHTML = schedule(r, leave);
   $('p-more').innerHTML = extras(r, age);
-  ['p-money', 'p-sched', 'p-more', 'rhint'].forEach(id => brk($(id)));
+  $('p-docs').innerHTML = docs(r);
+  ['p-money', 'p-sched', 'p-docs', 'p-more', 'rhint'].forEach(id => brk($(id)));
 }
 function setTab(t) {
   tab = t;
-  ['money', 'sched', 'more'].forEach(k => { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; });
+  ['money', 'sched', 'docs', 'more'].forEach(k => { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; });
 }
 document.querySelectorAll('.tabs button').forEach((b, i, all) => {
   b.addEventListener('click', () => setTab(b.id.slice(2)));
@@ -397,10 +438,18 @@ const fmtDate = el => {
 document.addEventListener('keydown', e => { const el = e.target; if (!el.classList || !el.classList.contains('dt')) return; const p = el.selectionStart; if (p === el.selectionEnd && e.key === 'Backspace' && el.value[p - 1] === '.') el.setSelectionRange(p - 1, p - 1); }, true);
 document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('dt')) fmtDate(e.target); }, true);
 document.addEventListener('focusin', e => { const el = e.target; if (el.classList && el.classList.contains('dt')) setTimeout(() => { try { el.select(); } catch (er) {} }, 0); });
-const hid = document.createElement('input'); hid.type = 'date'; hid.className = 'hidd'; hid.tabIndex = -1; hid.setAttribute('aria-hidden', 'true'); document.body.appendChild(hid);
-let calFor = null;
-document.addEventListener('click', e => { const b = e.target.closest('[data-cal]'); if (!b) return; e.preventDefault(); calFor = $(b.dataset.cal); const d = pd(calFor.value); hid.value = d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : ''; const r = b.getBoundingClientRect(); hid.style.left = r.left + 'px'; hid.style.top = r.bottom + 'px'; hid.style.position = 'fixed'; try { hid.showPicker(); } catch (er) { hid.focus(); hid.click(); } });
-hid.addEventListener('change', () => { if (!calFor || !hid.value) return; calFor.value = hid.value.replace(/-/g, '.'); calFor.dispatchEvent(new Event('input', { bubbles: true })); });
+function attachFp(el) {
+  if (!window.flatpickr || el._fp) return;
+  el._fp = flatpickr(el, { dateFormat: 'Y.m.d', allowInput: true, clickOpens: false, disableMobile: true, monthSelectorType: 'dropdown', locale: (flatpickr.l10ns && flatpickr.l10ns.ko) || 'default', positionElement: el.closest('.dw') || el,
+    onChange: (d, str) => { if (str && el.value !== str) { el.value = str; el.dispatchEvent(new Event('input', { bubbles: true })); } } });
+}
+const attachAll = () => document.querySelectorAll('input.dt').forEach(attachFp);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cal]'); if (!b) return; e.preventDefault();
+  const el = b.closest('.dw').querySelector('input'); attachFp(el);
+  if (el._fp) { const d = pd(el.value); if (d) el._fp.setDate(d, false); el._fp.open(); }
+  else { const h = document.createElement('input'); h.type = 'date'; h.className = 'hidd'; document.body.appendChild(h); h.addEventListener('change', () => { el.value = h.value.replace(/-/g, '.'); el.dispatchEvent(new Event('input', { bubbles: true })); h.remove(); }); try { h.showPicker(); } catch (er) { h.click(); } }
+});
 /* 금액 칸: 쉼표를 넣어도 커서 위치를 숫자 기준으로 지켜요 */
 const fmtNum = el => {
   const pos = el.selectionStart ?? el.value.length, before = el.value.slice(0, pos).replace(/[^0-9]/g, '').length;
@@ -433,6 +482,7 @@ function pickVid() { const ph = matchMedia('(max-width: 760px)').matches; docume
 pickVid(); try { matchMedia('(max-width: 760px)').addEventListener('change', pickVid); } catch (e) {}
 $('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.toggle('open'), v = h.querySelector('video'); $('hvBtn').setAttribute('aria-expanded', o); $('hvLab').textContent = o ? '영상 닫기' : '사용법 영상 보기'; if (o) v.play().catch(() => {}); else v.pause(); });
 try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
+attachAll();
 render();
 }
 </script>
