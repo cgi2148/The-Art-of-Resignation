@@ -271,6 +271,7 @@ figure{margin:0}
 .vex-r.hand i{width:10px;height:10px;border:1px solid var(--ink3);border-radius:2px}.vex-r.hand i.on{background:var(--ink);border-color:var(--ink)}
 @media(max-width:560px){.vz-top{grid-template-columns:1fr}.vex{margin:0 16px 12px 52px}.vz-p{flex-wrap:wrap;padding-left:52px;row-gap:6px}.vz-p select{width:100%}}
 .vz-p b{white-space:nowrap}.vz .vex b{display:inline;font-size:11px}
+.vex-r.three{grid-template-columns:minmax(0,1fr) 3em 3.6em}.vex-r.three span{color:var(--ink)}.vex-r.three.head em{font-size:10px}.vex svg{display:block;color:var(--ink2)}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -437,7 +438,7 @@ function stepBody(K) {
     <div class="lh"><b>적은 업무 ${S.tasks.length}개</b><span>눌러서 펼치면 내용을 고칠 수 있어요</span></div>
     ${S.tasks.map(taskHTML).join('')}
     <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>
-    ${vizBox('cal', '정기 업무의 주기와 진행 중인 일의 마감으로 만들어요')}`;
+    ${vizBox(['sum', 'flow', 'cal'], '이 단계에서 적은 업무로 만들어요. 켜고 끄면 오른쪽 문서에 바로 반영돼요')}`;
   if (step === 3) return `
     <p class="guide">후임이 막혔을 때 누구에게 물어보면 되는지 적어요.</p>
     <div class="phead"><span>이름</span><span>소속·역할</span><span>이럴 때 물어봐요</span></div>
@@ -621,11 +622,14 @@ function boardHTML() {
 }
 const vf = (lab, body) => `<figure class="vfig"><figcaption>${lab}</figcaption>${body}</figure>`;
 const VIZ = {
+  sum: { name: '한눈에 보기 표', desc: '모든 업무를 종류, 주기·기한과 함께 한 표로 모아요', fixed: '먼저 챙길 일 바로 다음' },
+  flow: { name: '업무 흐름도', desc: '처리 순서를 담당별 칸으로 나눠 화살표로 그려요', fixed: '업무마다 처리 순서 위' },
   cal: { name: '자리 비운 기간 일정표', desc: '정기 업무와 마감을 날짜에 찍어서, 언제 뭘 해야 하는지 보여줘요' },
   people: { name: '사람별로 맡는 일', desc: '처리 순서에 적은 담당을 사람별로 모아, 누가 어느 업무에서 무엇을 해 주는지 보여줘요' },
   hand: { name: '인수 확인표', desc: '업무와 계정마다 같이 해봄 → 혼자 해봄 → 넘겨받음을 인수자가 체크해요' }
 };
 function vizOn(k) {
+  if ((k === 'sum' || k === 'flow') && !(S.viz && k in S.viz)) return true;
   if (S.viz && k in S.viz) return !!S.viz[k];
   if (k === 'cal') return S.kind === '육아휴직' || S.kind === '장기 휴가' || S.tasks.some(t => t.type === 'routine' && parseCycle(t.cycle));
   if (k === 'board') return S.tasks.some(t => t.type === 'project' && t.name);
@@ -633,6 +637,8 @@ function vizOn(k) {
   return S.kind === '퇴사' || S.kind === '부서 이동';
 }
 function vizStat(k) {
+  if (k === 'sum') { const n = S.tasks.filter(t => t.name).length; return n ? [`업무 ${n}개`, 0] : ['업무를 적으면 만들어져요', 1]; }
+  if (k === 'flow') { const n = S.tasks.filter(t => t.steps.filter(x => x.what).length).length; return n ? [`처리 순서가 있는 업무 ${n}개`, 0] : ['처리 순서를 적으면 만들어져요', 1]; }
   const K = KINDS[S.kind];
   if (k === 'cal') { const c = calData(); if (!c.start) return [`기본 정보에 ${K.d1}을 적어야 만들어져요`, 1]; return c.miss.length ? [`일정 ${c.ev.length}개 · 주기를 못 읽은 업무 ${c.miss.length}개: ${c.miss.map(x => x.t.name || '이름 없는 업무').join(', ')}`, 2] : [`${c.span}일 동안 일정 ${c.ev.length}개${c.daily.length ? ` · 평일마다 하는 일 ${c.daily.length}개` : ''}`, 0]; }
   if (k === 'board') { const n = S.tasks.filter(t => t.type === 'project' && t.name).length; return n ? [`진행 중인 일 ${n}개${S.tasks.some(t => t.type === 'project' && t.name && !t.block) ? ' · 막힌 점은 업무 단계에서 적어요' : ''}`, 0] : ['진행 중인 일이 없어요', 1]; }
@@ -640,13 +646,15 @@ function vizStat(k) {
   const r = handRows(), H = S.hand || {}, done = r.filter(([key]) => (H[key] || []).filter(Boolean).length === 3).length; return r.length ? [`업무·계정 ${r.length}개 중 ${done}개 넘겨받음`, 0] : ['업무나 계정을 적으면 만들어져요', 1];
 }
 const VEX = {
+  sum: `<div class="vex-r three head"><em>업무</em><em>종류</em><em>주기</em></div><div class="vex-r three"><span>월간 정산</span><em>정기</em><em>매월 1일</em></div><div class="vex-r three"><span>리뷰 문의</span><em>요청</em><em>당일</em></div><div class="vex-r three"><span>프로모션</span><em>진행 중</em><em>1.8</em></div>`,
+  flow: `<svg viewBox="0 0 196 70" width="100%" height="70"><g font-size="8" fill="currentColor"><text x="40" y="8" text-anchor="middle" opacity=".6">나</text><text x="140" y="8" text-anchor="middle" opacity=".6">재무팀</text></g><line x1="98" y1="12" x2="98" y2="70" stroke="currentColor" opacity=".15"/><g fill="none" stroke="currentColor" stroke-width=".8"><rect x="12" y="14" width="56" height="16" rx="3"/><rect x="112" y="34" width="56" height="16" rx="3"/><rect x="12" y="52" width="56" height="16" rx="3"/><path d="M40 30v6h100v-2M140 50v2H40v0" opacity=".7"/></g><g font-size="7" fill="currentColor" text-anchor="middle"><text x="40" y="25">매출 받기</text><text x="140" y="45">금액 검토</text><text x="40" y="63">발송</text></g></svg>`,
   cal: `<div class="vex-h">1주차 <span>1.4 – 1.10</span></div><div class="vex-r"><span>1.4 월</span><span>월간 정산 리포트</span><em>정기</em></div><div class="vex-r"><span>1.6 수</span><span>협찬 발송</span><em>정기</em></div><div class="vex-r"><span>1.8 금</span><span>프로모션 마감</span><em class="due">마감</em></div>`,
   people: `<div class="vex-p"><b>이수민</b> 재무팀</div><div class="vex-r two"><span>월간 정산</span><span>금액을 검토해 줘요</span></div><div class="vex-p"><b>김현우</b> 물류센터</div><div class="vex-r two"><span>협찬 발송</span><span>상품을 출고해요</span></div>`,
   hand: `<div class="vex-r hand head"><span></span><em>같이</em><em>혼자</em><em>넘겨받음</em></div><div class="vex-r hand"><span>월간 정산</span><i class="on"></i><i class="on"></i><i></i></div><div class="vex-r hand"><span>쇼핑몰 어드민</span><i class="on"></i><i></i><i></i></div>`
 };
 function vizCard(k) {
-  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div><label class="vz-p">${(() => { const x = SECS.find(z => z.id === (k === 'people' ? 'mx' : k)); return x && vizOn(k) ? `문서에서 <b>${x.no}</b> · ` : ''; })()}넣을 위치<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${Object.keys(VPOS).map(pk => `<option value="${pk}" ${vpos(k) === pk ? 'selected' : ''}>${esc(slotLabel(pk))}</option>`).join('')}</select></label></div>`; }
-const vizBox = (k, note) => `<div class="vadd"><div class="vadd-h">그림·표 넣기 <span>${note}</span></div>${vizCard(k)}</div>`;
+  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div>${v.fixed ? `<div class="vz-p">들어가는 곳 · ${v.fixed}</div>` : `<label class="vz-p">${(() => { const x = SECS.find(z => z.id === (k === 'people' ? 'mx' : k)); return x && vizOn(k) ? `문서에서 <b>${x.no}</b> · ` : ''; })()}넣을 위치<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${Object.keys(VPOS).map(pk => `<option value="${pk}" ${vpos(k) === pk ? 'selected' : ''}>${esc(slotLabel(pk))}</option>`).join('')}</select></label>`}</div>`; }
+const vizBox = (ks, note) => `<div class="vadd"><div class="vadd-h">그림·표 넣기 <span>${note}</span></div><div class="vzs">${[].concat(ks).map(vizCard).join('')}</div></div>`;
 function vizStep() {
   return `
     <p class="guide">업무 흐름도 말고도 문서에 넣을 그림·표를 골라요. 이미 적은 내용으로 만들어지고, 넣을 위치도 정할 수 있어요.</p>
@@ -665,7 +673,7 @@ function vizSec(k) {
   if (k === 'hand') return vizOn('hand') ? (() => { const h = handHTML(); return dsec('hand', h && '인수 확인표', (() => { const r = handRows(), H = S.hand || {}; return r.filter(([k]) => (H[k] || []).filter(Boolean).length === 3).length + ' / ' + r.length; })(), vf('인수 확인표', h)); })() : '';
   return '';
 }
-const slot = pos => { SECS.push({ slot: pos }); return Object.keys(VIZ).filter(k => vpos(k) === pos).map(vizSec).join(''); };
+const slot = pos => { SECS.push({ slot: pos }); return Object.keys(VIZ).filter(k => !VIZ[k].fixed && vpos(k) === pos).map(vizSec).join(''); };
 const slotLabel = pos => { const i = SECS.findIndex(x => x.slot === pos); let j = i - 1; while (j >= 0 && SECS[j].slot) j--; const prev = j >= 0 ? SECS[j] : null, last = !SECS.slice(i + 1).some(x => !x.slot); return (prev ? `${prev.no} ${prev.title} 다음` : '맨 앞') + (pos === 'end' ? ' (맨 끝)' : ''); };
 
 function renderPreview() {
@@ -681,7 +689,7 @@ function renderPreview() {
   const tk = t => { no++; const st = t.steps.filter(s => s.what), sub = t.type === 'project' ? [t.status, t.due && fmtD(t.due) + ' 마감'] : t.type === 'request' ? [t.trigger && t.trigger + '로 요청', t.time, t.cycle] : [t.cycle, t.time && '약 ' + t.time, t.trigger && t.trigger + ' 시작'];
     return `<div class="tk"><h3><span>${no}</span>${esc(t.name) || '이름 없는 업무'}${t.urgent ? '<span class="kk">꼭</span>' : ''}</h3><div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
       ${t.type === 'project' && t.next ? `<div class="tip"><b>바로 다음 할 일</b>${esc(t.next)}</div>` : ''}${t.type === 'project' && t.block ? `<div class="kv"><b>막힌 점</b>${esc(t.block)}</div>` : ''}
-      ${st.length ? `<figure class="fig"><figcaption>업무 흐름도 <span>칸마다 담당, 화살표는 처리 순서</span></figcaption>${flow(st)}</figure><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</span></div>`).join('')}</div>` : t.type === 'project' ? '' : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
+      ${st.length && vizOn('flow') ? `<figure class="fig"><figcaption>업무 흐름도 <span>칸마다 담당, 화살표는 처리 순서</span></figcaption>${flow(st)}</figure><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</span></div>`).join('')}</div>` : t.type === 'project' ? '' : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
       ${t.tip ? `<div class="tip"><b>막히기 쉬운 점</b>${esc(t.tip)}</div>` : ''}${t.exc ? `<div class="kv"><b>예외 상황</b>${esc(t.exc)}</div>` : ''}${t.loc ? `<div class="kv"><b>자료 위치</b>${esc(t.loc)}</div>` : ''}</div>`; };
   $('doc').innerHTML = `
     <div class="ey">${esc(S.kind)} 인수인계${S.dept ? ' · ' + esc(S.dept) : ''}</div>
@@ -690,7 +698,7 @@ function renderPreview() {
     <div class="meta"><div><small>인계자</small>${esc(S.from) || '-'}</div><div><small>${K.to}</small>${esc(S.to) || '미정'}</div><div><small>${K.d1}</small>${fmtD(S.d1) || '-'}</div><div><small>${K.d2 || '작성일'}</small>${K.d2 ? fmtD(S.d2) || '-' : fmtD(new Date().toLocaleDateString('sv'))}</div></div>
     <div class="dtools"><button type="button" class="ghost" data-fold="open">모두 펼치기</button><button type="button" class="ghost" data-fold="close">모두 접기</button></div>
     ${dsec('must', must.length && (S.kind === '퇴사' || S.kind === '부서 이동' ? '먼저 챙길 일' : '자리를 비운 동안 꼭 처리할 일'), `${must.length}개`, `<div class="must">${must.map(t => `<div><span>${esc(t.name)}</span><span>${esc(whenOf(t))}</span></div>`).join('')}</div>`)}
-    ${dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>')}
+    ${vizOn('sum') ? dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>') : ''}
     ${slot('top')}
     ${Object.entries(TYPES).map(([k, v]) => { const g = tasks.filter(t => t.type === k); return dsec('t-' + k, g.length && v.group, `${g.length}개`, g.map(tk).join('')); }).join('')}
     ${slot('tasks')}
