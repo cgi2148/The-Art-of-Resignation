@@ -70,7 +70,10 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border-radius:8px;background:var(--sunk)}
 .seg button{min-height:40px;border:0;border-radius:6px;background:transparent;color:var(--ink2);font:15px inherit;font-family:inherit;cursor:pointer;transition:background-color .16s}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:rgba(0,0,0,.08) 0 1px 2px}
-.hint{font-size:13px;color:var(--ink3);margin:8px 0 0}
+.hint{font-size:13px;color:var(--ink3);margin:8px 0 0}.hint:empty{display:none}.lvn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);cursor:pointer}.lvn input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.f>input#annual{height:44px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;width:100%}
+.dw{position:relative;display:block}.dw input{padding-right:40px!important}.calb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.calb:hover{background:var(--sunk);color:var(--ink)}
+.hidd{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .addp{margin-top:10px;display:flex;align-items:center;gap:6px;width:100%;min-height:40px;padding:0 12px;border:1px dashed var(--field);border-radius:8px;background:transparent;color:var(--ink2);font:14px inherit;font-family:inherit;cursor:pointer;text-align:left}.addp:hover{color:var(--ink);border-color:var(--ink3)}
 .prev:empty{display:none}.prev{margin-top:12px;display:grid;gap:8px}
 .pv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
@@ -117,10 +120,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
     <form class="in" id="form" onsubmit="return false">
       <div class="step"><i>1</i>근무 기간</div>
       <div class="row3">
-        <label class="f">입사일<input type="date" id="join" value="2026-01-05"></label>
-        <label class="f">퇴사 예정일<input type="date" id="leave" value="2026-12-31"></label>
+        <label class="f">입사일<span class="dw"><input class="dt" id="join" value="2026.01.05" inputmode="numeric" placeholder="2026.01.05" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal="join" aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+        <label class="f">퇴사 예정일<span class="dw"><input class="dt" id="leave" value="2026.12.31" inputmode="numeric" placeholder="2026.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal="leave" aria-label="달력에서 고르기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
         <label class="f">만 나이<input type="number" id="age" value="29" min="15" max="80" inputmode="numeric"></label>
       </div>
+      <p class="hint">숫자만 적으면 돼요. 퇴사 예정일은 마지막 근무일 다음 날이에요.</p>
       <div class="prev" id="prev"></div>
       <button type="button" class="addp" id="addPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>이전 회사 더하기 · 여러 회사를 합쳐 실업급여를 받을 때</button>
       <div class="step"><i>2</i>최근 3개월 급여 · 세전</div>
@@ -131,8 +135,9 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
       </div>
       <div class="row2" style="margin-top:10px">
         <label class="f">최근 1년 상여금<input class="num" id="bonus" value="0" inputmode="numeric"></label>
-        <label class="f">미사용 연차수당<input class="num" id="annual" value="0" inputmode="numeric"></label>
+        <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)"><label for="annual">남은 연차 · 일</label><input id="annual" value="0" inputmode="decimal" autocomplete="off" style="text-align:right"><label class="lvn"><input type="checkbox" id="lvNeg">더 많이 당겨 썼어요</label></div>
       </div>
+      <p class="hint" id="lvhint"></p>
       <p class="hint">퇴직금과 실업급여는 퇴사 전 3개월 급여로 계산해요. 그 전에 급여가 바뀐 건 결과에 영향이 없어요.</p>
       <div class="step"><i>3</i>퇴사 사유</div>
       <div class="seg" role="group" aria-label="퇴사 사유">
@@ -212,7 +217,8 @@ const $ = id => document.getElementById(id);
 const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const man = n => n >= 10000 ? Math.round(n / 10000).toLocaleString('ko-KR') + '만 원' : won(n);
 const num = el => +String(el.value).replace(/[^0-9]/g, '') || 0;
-const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const pd = s => { const m = String(s || '').match(/^(\d{4})\D?(\d{1,2})\D?(\d{1,2})$/); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return d.getMonth() === +m[2] - 1 && +m[1] > 1950 ? d : null; };
+const dotD = d => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 const days = (a, b) => Math.round((b - a) / 864e5);
 const md = d => (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
 const ymd = d => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
@@ -256,10 +262,11 @@ function insured(join, leave) {
   });
   return { unit, ins, used, n: ps.length };
 }
-function calc(join, leave, age, wages, bonus, annual) {
+function calc(join, leave, age, wages, bonus, lv, last) {
   const R = rule(leave), tenure = days(join, leave), I2 = insured(join, leave);
   const start3 = new Date(leave.getFullYear(), leave.getMonth() - 3, leave.getDate());
-  const avg = (wages + bonus * 3 / 12 + annual * 3 / 12) / Math.max(1, days(start3, leave));
+  const avg = (wages + bonus * 3 / 12) / Math.max(1, days(start3, leave));
+  const ord = last / 209 * 8, lvPay = Math.max(0, lv) * ord, lvCut = Math.min(0, lv) * ord;
   const sev = tenure >= 365 ? avg * 30 * tenure / 365 : 0;
   const paid = Math.round(I2.unit * 6 / 7);
   const yrs = I2.ins / 365, row = TABLE.find(r => yrs < r[0]);
@@ -267,10 +274,10 @@ function calc(join, leave, age, wages, bonus, annual) {
   const raw = avg * 0.6, daily = Math.min(Math.max(raw, R.low), R.high);
   const okPaid = paid >= 180, okReason = reason !== 'self', ok = okPaid && okReason;
   const ben = ok ? daily * bdays : 0;
-  return { R, I2, tenure, avg, sev, paid, bdays, raw, daily, okPaid, okReason, ok, ben, annual, total: sev + ben + annual };
+  return { R, I2, tenure, avg, sev, paid, bdays, raw, daily, okPaid, okReason, ok, ben, lv, ord, lvPay, lvCut, total: sev + ben + lvPay };
 }
 
-function money(r, join, leave, age, wages, bonus, annual) {
+function money(r, join, leave, age, wages, bonus, lv, last) {
   const near = r.paid >= 160 && r.paid < 210;
   const benState = !r.okReason ? st('warn', '사유 확인 필요') : !r.okPaid ? st('acc', '요건 미충족으로 보임') : near ? st('warn', '확인 필요') : st('good', '요건 충족으로 보임');
   const floor = r.raw < r.R.low ? '하한액' : r.raw > r.R.high ? '상한액' : '';
@@ -282,13 +289,17 @@ function money(r, join, leave, age, wages, bonus, annual) {
     : `<div class="bn">${benState} · ${!r.okReason ? '자진퇴사는 정당한 사유가 있어야 받을 수 있어요. 해당하면 받는 기간은 ' + r.bdays + '일이에요.' : `추정 유급일 약 ${r.paid}일이라 180일에 못 미쳐요.`} 대신 받을 수 있는 지원은 "더 챙길 것"에서 확인해요.</div>`}
   </div>
   <div class="blk"><div class="bh"><span>퇴직금</span><span>${man(r.sev)}</span></div><div class="bn">${r.tenure >= 365 ? st('good', '지급 대상') + ` · 근속 ${r.tenure}일 · 평균임금 하루 ${won(r.avg)}` : st('acc', '지급 대상 아님') + ` · 근속 ${r.tenure}일, 1년(365일)이 안 돼요`}</div></div>
-  ${annual ? `<div class="blk"><div class="bh"><span>미사용 연차수당</span><span>${man(annual)}</span></div><div class="bn">마지막 급여와 함께 정산받아요. 퇴직금 평균임금에도 일부(3/12)가 들어가요.</div></div>` : ''}`;
-  const gap = 365 - r.tenure;
-  if (gap > 0 && gap <= 60) {
-    const alt = addD(join, 365), a = calc(join, alt, age, wages, bonus, annual), more = a.total - r.total;
+  ${r.lv > 0 ? `<div class="blk"><div class="bh"><span>미사용 연차수당</span><span>${man(r.lvPay)}</span></div><div class="bn">남은 연차 ${r.lv}일 × 하루 통상임금 약 ${won(r.ord)} · 마지막 달 급여를 통상임금으로 보고 계산했어요. 퇴사 후 14일 안에 받아요.</div></div>` : ''}
+  ${r.lv < 0 ? `<div class="blk"><div class="bh"><span>당겨 쓴 연차</span><span>최대 −${man(-r.lvCut)}</span></div><div class="bn">${st('warn', '확인 필요')} · 법에는 연차를 미리 쓰는 규정이 없어요. 회사 규정과 내 동의가 있을 때만 급여에서 뺄 수 있으니, 동의서를 썼는지 먼저 확인해요.</div></div>` : ''}`;
+  if (r.tenure < 366 && 366 - r.tenure <= 61) {
+    const alt = addD(join, 366), a = calc(join, alt, age, wages, bonus, Math.max(0, lv) + 15, last), more = a.total - r.total;
     if (more > 0) {
-      const mx = Math.max(a.total, r.total) || 1;
-      h += `<div class="tip"><span style="color:var(--acc)">${I.info}</span><span><b style="display:block">${md(alt)}까지 다니면 ${man(more)} 더 받아요</b>${gap}일 차이로 퇴직금이 생기고, 가입 1년을 넘겨 실업급여 기간이 ${r.bdays}일에서 ${a.bdays}일로 늘어요.${a.R !== r.R ? ' 2027년 퇴사라 하한액도 올라요.' : ''}</span></div>
+      const mx = Math.max(a.total, r.total) || 1, why = [];
+      if (r.tenure < 365) why.push('퇴직금이 생겨요');
+      if (a.bdays > r.bdays) why.push(`실업급여 기간이 ${r.bdays}일에서 ${a.bdays}일로 늘어요`);
+      why.push('1년을 채운 다음 날까지 다니면 연차 15일이 새로 생겨요(출근율 80% 이상)');
+      if (a.R !== r.R) why.push('2027년 퇴사라 하한액도 올라요');
+      h += `<div class="tip"><span style="color:var(--acc)">${I.info}</span><span><b style="display:block">${md(alt)} 퇴사로 미루면 ${man(more)} 더 받아요</b>${md(addD(alt, -1))}까지 근무하면 ${why.join(', ')}.</span></div>
       <div class="cmp">${[[md(leave), r.total, 0], [md(alt), a.total, 1]].map(([l, v, on]) => `<div class="bar${on ? ' on' : ''}"><span>${l}</span><i style="width:${Math.max(4, v / mx * 100)}%"></i><span>${man(v)}</span></div>`).join('')}</div>`;
     }
   }
@@ -328,7 +339,7 @@ function extras(r, age) {
 function renderPrev() {
   const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $('prev').innerHTML = prev.map((p, i) => `<div class="pv"><div class="pvh"><span>이전 회사 ${i + 1}</span><button type="button" data-del="${i}" aria-label="이전 회사 ${i + 1} 지우기">${xi}</button></div>
-    <div class="row2"><label class="f">입사일<input type="date" data-p="${i}" data-k="s" value="${p.s}"></label><label class="f">퇴사일<input type="date" data-p="${i}" data-k="e" value="${p.e}"></label></div>
+    <div class="row2"><label class="f">입사일<input class="dt" data-p="${i}" data-k="s" value="${p.s}" inputmode="numeric" placeholder="2023.03.02" maxlength="10" autocomplete="off"></label><label class="f">퇴사일<input class="dt" data-p="${i}" data-k="e" value="${p.e}" inputmode="numeric" placeholder="2025.12.31" maxlength="10" autocomplete="off"></label></div>
     <label class="chk"><input type="checkbox" data-p="${i}" data-k="got" ${p.got ? 'checked' : ''}>이 회사를 나온 뒤 실업급여를 받았어요</label></div>`).join('') + (prev.length ? '<p class="pvn">퇴사 사유와 급여는 마지막 회사 기준으로 봐요. 이전 회사는 180일 요건과 받는 기간 계산에 더해져요. 실업급여를 받은 회사와 그 전 기간은 빼요.</p>' : '');
   brk($('prev'));
 }
@@ -336,14 +347,18 @@ $('addPrev').addEventListener('click', () => { prev.push({ s: '', e: '', got: fa
 $('prev').addEventListener('input', e => { const el = e.target, i = el.dataset.p; if (i == null) return; prev[i][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; render(); });
 $('prev').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; prev.splice(+b.dataset.del, 1); renderPrev(); render(); });
 function render() {
-  const join = pd($('join').value || '2026-01-05'), leave = pd($('leave').value || '2026-12-31');
-  const age = num($('age')), wages = num($('m1')) + num($('m2')) + num($('m3')), bonus = num($('bonus')), annual = num($('annual'));
+  const join = pd($('join').value), leave = pd($('leave').value);
+  const age = num($('age')), wages = num($('m1')) + num($('m2')) + num($('m3')), bonus = num($('bonus')), last = num($('m3')) || num($('m2')) || num($('m1'));
+  const lv = (($('lvNeg').checked ? -1 : 1) * Math.min(200, Math.abs(parseFloat(String($('annual').value).replace(/[^0-9.]/g, '')) || 0)));
+  if (!join || !leave) { ['p-money', 'p-sched', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">날짜를 2026.01.05처럼 끝까지 적어 주세요.</p>'); $('lvhint').textContent = ''; return; }
+  { const t = days(join, leave); let mths = 0; for (let k = 1; k <= 11; k++) if (new Date(join.getFullYear(), join.getMonth() + k, join.getDate()) <= leave) mths = k;
+    $('lvhint').textContent = t < 366 ? `이 기간이면 연차가 최대 ${mths}일 생겨요(한 달 개근마다 1일). 쓴 날을 빼고 적어요.` : '1년이 넘으면 해마다 15일 이상 생겨요. 회사 연차 내역에서 남은 날을 확인해 적어요.'; }
   [1, 2, 3].forEach(i => { const m = new Date(leave.getFullYear(), leave.getMonth() - 3 + i, 1); $('l' + i).firstChild.nodeValue = (m.getMonth() + 1) + '월'; });
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === reason));
   $('rhint').textContent = RHINT[reason];
   if (leave <= join) { ['p-money', 'p-sched', 'p-more'].forEach(id => $(id).innerHTML = '<p class="note">퇴사 예정일이 입사일보다 뒤여야 해요.</p>'); return; }
-  const r = calc(join, leave, age, wages, bonus, annual);
-  $('p-money').innerHTML = money(r, join, leave, age, wages, bonus, annual);
+  const r = calc(join, leave, age, wages, bonus, lv, last);
+  $('p-money').innerHTML = money(r, join, leave, age, wages, bonus, lv, last);
   $('p-sched').innerHTML = schedule(r, leave);
   $('p-more').innerHTML = extras(r, age);
   ['p-money', 'p-sched', 'p-more', 'rhint'].forEach(id => brk($(id)));
@@ -369,6 +384,23 @@ $('faqs').innerHTML = [
 brk($('faqs')); brk(document.querySelector('.states')); brk(document.querySelector('.ho')); brk(document.querySelector('.hint'));
 
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { reason = b.dataset.r; render(); }));
+/* 날짜 칸: 숫자만 적으면 2026.01.05로 맞춰요 */
+const fmtDate = el => {
+  const pos = el.selectionStart ?? el.value.length, before = el.value.slice(0, pos).replace(/\D/g, '').length;
+  const d = el.value.replace(/\D/g, '').slice(0, 8);
+  const out = d.length > 6 ? `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}` : d.length > 4 ? `${d.slice(0, 4)}.${d.slice(4)}` : d;
+  el.value = out;
+  let i = 0, seen = 0; while (i < out.length && seen < before) { if (/\d/.test(out[i])) seen++; i++; }
+  if (seen === before && (out[i] === '.') && before < d.length) i++;
+  try { el.setSelectionRange(i, i); } catch (e) {}
+};
+document.addEventListener('keydown', e => { const el = e.target; if (!el.classList || !el.classList.contains('dt')) return; const p = el.selectionStart; if (p === el.selectionEnd && e.key === 'Backspace' && el.value[p - 1] === '.') el.setSelectionRange(p - 1, p - 1); }, true);
+document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('dt')) fmtDate(e.target); }, true);
+document.addEventListener('focusin', e => { const el = e.target; if (el.classList && el.classList.contains('dt')) setTimeout(() => { try { el.select(); } catch (er) {} }, 0); });
+const hid = document.createElement('input'); hid.type = 'date'; hid.className = 'hidd'; hid.tabIndex = -1; hid.setAttribute('aria-hidden', 'true'); document.body.appendChild(hid);
+let calFor = null;
+document.addEventListener('click', e => { const b = e.target.closest('[data-cal]'); if (!b) return; e.preventDefault(); calFor = $(b.dataset.cal); const d = pd(calFor.value); hid.value = d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : ''; const r = b.getBoundingClientRect(); hid.style.left = r.left + 'px'; hid.style.top = r.bottom + 'px'; hid.style.position = 'fixed'; try { hid.showPicker(); } catch (er) { hid.focus(); hid.click(); } });
+hid.addEventListener('change', () => { if (!calFor || !hid.value) return; calFor.value = hid.value.replace(/-/g, '.'); calFor.dispatchEvent(new Event('input', { bubbles: true })); });
 /* 금액 칸: 쉼표를 넣어도 커서 위치를 숫자 기준으로 지켜요 */
 const fmtNum = el => {
   const pos = el.selectionStart ?? el.value.length, before = el.value.slice(0, pos).replace(/[^0-9]/g, '').length;
@@ -390,6 +422,7 @@ document.querySelectorAll('#form input').forEach(el => el.addEventListener('inpu
   if (el.classList.contains('num')) fmtNum(el);
   render();
 }));
+$('annual').addEventListener('focus', e => setTimeout(() => { try { e.target.select(); } catch (er) {} }, 0));
 $('age').addEventListener('focus', e => setTimeout(() => { try { e.target.select(); } catch (er) {} }, 0));
 $('nf').addEventListener('submit', e => {
   e.preventDefault();
