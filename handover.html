@@ -275,6 +275,15 @@ figure{margin:0}
 .tk .tkm{font-size:14px;color:var(--ink2);margin-bottom:4px}.tk .tkm .kk{margin-left:0}
 .dbody>.vfig{margin-top:20px}.dbody>.vfig:first-child{margin-top:0}
 .vk{font-style:normal;font-size:13px;font-weight:600;color:var(--ink3);margin-right:8px}
+
+/* 그림·표: 자동 생성, 배경으로 구분 */
+:root{--figbg:light-dark(#edf1f5,#222a31);--figline:light-dark(#d3dce5,#36424d);--figink:light-dark(#36536e,#a8c0d4)}
+.fig,.vfig{background:var(--figbg);border:1px solid var(--figline);border-left:4px solid var(--figink);border-radius:10px}
+.fig figcaption,.vfig figcaption{color:var(--figink);border-bottom-color:var(--figline);background:color-mix(in srgb,var(--figbg) 60%,var(--card))}
+.fig figcaption span{color:var(--figink);opacity:.75}
+.vfig .cal-r,.vfig .cal-h,.vfig .pw-p,.vfig table td,.vfig table th{border-color:var(--figline)}
+.fig svg rect{fill:var(--card)}
+@media print{.fig,.vfig{background:none;border-left-width:2px}}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -440,14 +449,12 @@ function stepBody(K) {
     <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요. 처리 순서마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p>
     <div class="lh"><b>적은 업무 ${S.tasks.length}개</b><span>눌러서 펼치면 내용을 고칠 수 있어요</span></div>
     ${S.tasks.map(taskHTML).join('')}
-    <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>
-    ${vizBox(['sum', 'flow', 'cal'], '이 단계에서 적은 업무로 만들어요. 켜고 끄면 오른쪽 문서에 바로 반영돼요')}`;
+    <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>`;
   if (step === 3) return `
     <p class="guide">후임이 막혔을 때 누구에게 물어보면 되는지 적어요.</p>
     <div class="phead"><span>이름</span><span>소속·역할</span><span>이럴 때 물어봐요</span></div>
     ${S.people.map((p, i) => `<div class="prow"><input data-k="people.${i}.name" value="${esc(p.name)}" placeholder="이름" aria-label="이름"><input data-k="people.${i}.role" value="${esc(p.role)}" placeholder="재무팀 과장" aria-label="소속"><input data-k="people.${i}.when" value="${esc(p.when)}" placeholder="정산 금액이 다를 때" aria-label="물어볼 때"><button class="x" type="button" data-act="del" data-k="people" data-j="${i}" aria-label="관계자 삭제">${xi}</button></div>`).join('')}
-    <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>
-    ${vizBox('people', '업무의 처리 순서에 적은 담당으로 만들어요')}`;
+    <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>`;
   if (step === 4) return `
     <p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요.</p>
     <div class="pwnote"><b>비밀번호는 직접 적지 말고 넘기는 방법만 적어요.</b> 이 문서는 PDF·노션으로 여러 사람에게 돌고 퇴사 뒤에도 남아요. 공용 계정이면 넘기기 전에 바꾸고, 새 비밀번호는 비밀번호 관리자나 직접 전달로 넘겨요.</div>
@@ -456,7 +463,6 @@ function stepBody(K) {
     <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>`;
   return `
     <label class="f"><span>그 밖에 알아둘 것 <small>선택</small></span><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
-    ${vizBox('hand', '적은 업무와 계정으로 만들어요')}
     <div class="checks" id="checks"></div>
     <div class="exp"><button class="btn" type="button" data-act="export">노션·파일로 내보내기</button><button class="btn s" type="button" data-act="print">PDF로 저장</button></div>`;
 }
@@ -632,6 +638,7 @@ const VIZ = {
   hand: { kind: '표', name: '인수 확인표', desc: '인수자가 업무마다 같이 해봄 → 혼자 해봄 → 넘겨받음을 체크해요. 세 칸이 다 차면 인계가 끝난 거예요.' }
 };
 function vizOn(k) {
+  return true;
   if ((k === 'sum' || k === 'flow') && !(S.viz && k in S.viz)) return true;
   if (S.viz && k in S.viz) return !!S.viz[k];
   if (k === 'cal') return S.kind === '육아휴직' || S.kind === '장기 휴가' || S.tasks.some(t => t.type === 'routine' && parseCycle(t.cycle));
