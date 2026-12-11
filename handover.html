@@ -36,13 +36,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .logo{font-size:17px;font-weight:600;letter-spacing:-.3px;color:var(--ink);text-decoration:none}
 .tabs{display:flex;gap:4px}.tabs a{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:8px;font-size:14px;color:var(--ink2);text-decoration:none}.tabs a[aria-current]{background:var(--sunk);color:var(--ink);font-weight:600}
 .acts{display:flex;gap:8px;align-items:center}.acts .note{font-size:13px;color:var(--ink3)}
-@media(max-width:820px){.acts .note,.nav .s{display:none}}
+@media(max-width:820px){.acts .note{display:none}}
+.nav a,.nav button{white-space:nowrap}
+@media(max-width:480px){.acts{gap:6px}.acts .btn{padding:0 10px;font-size:13px}.acts .lg{display:none}.tabs a{padding:0 8px;font-size:13px}.nav .in{gap:8px}}
 @media(max-width:560px){.logo{display:none}}
 </style>
 <header class="nav"><div class="in">
   <a class="logo" href="index.html">퇴사의 정석</a>
   <nav class="tabs" aria-label="기능"><a href="index.html">퇴사 점검</a><a href="handover.html" aria-current="page">인수인계서</a></nav>
-  <div class="acts"><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><span class="note" id="saved">이 브라우저에만 저장돼요</span><button class="btn s" type="button" id="copy">텍스트 복사</button><button class="btn" type="button" id="print">PDF로 저장</button></div>
+  <div class="acts"><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><span class="note" id="saved">이 브라우저에만 저장돼요</span><button class="btn s" type="button" id="ioOpen">노션<span class="lg"> · 파일</span></button><button class="btn" type="button" id="print">PDF<span class="lg">로 저장</span></button></div>
 </div></header>
 
 <style>
@@ -111,13 +113,26 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font
 .sign{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:12px;color:var(--ink3)}.sign i{display:block;height:28px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .empty{font-size:14px;color:var(--ink3)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--btn);color:var(--btnInk);padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s,transform .2s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
-@media print{.nav,.editor,.checks,.toast{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
+@media print{.nav,.editor,.checks,.toast,.io{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <section class="preview" aria-label="인수인계서 미리보기">
   <div class="checks" id="checks"></div>
   <article class="doc" id="doc"></article>
 </section>
 </main>
+<style>
+.io{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.io[hidden]{display:none}
+.iobox{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:rgba(0,0,0,.2) 0 16px 48px}
+.iohd{display:flex;justify-content:space-between;align-items:center;gap:12px}.iohd h2{font-size:18px}
+.iop{font-size:14px;color:var(--ink2);margin:14px 0 12px}
+.iob{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.iot{width:100%;height:240px;margin-top:12px;padding:10px 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+</style>
+<div class="io" id="io" hidden role="dialog" aria-modal="true" aria-labelledby="ioTitle"><div class="iobox">
+  <div class="iohd"><h2 id="ioTitle">노션 · 파일</h2><button class="x" type="button" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="방향"><button type="button" data-tab="export">내보내기</button><button type="button" data-tab="import">가져오기</button></div>
+  <div id="ioBody"></div>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -320,15 +335,6 @@ function renderPreview() {
   brk($('checks')); brk($('doc'));
 }
 
-function toText() {
-  const K = KINDS[S.kind], L = [`# ${S.dept || ''} 업무 인수인계서 (${S.kind})`, `인계자: ${S.from} / ${K.to}: ${S.to || '미정'} / ${K.d1}: ${fmtD(S.d1)}${K.d2 ? ` / ${K.d2}: ${fmtD(S.d2)}` : ''}`, ''];
-  Object.entries(TYPES).forEach(([k, v]) => { const g = S.tasks.filter(t => t.type === k && t.name); if (!g.length) return; L.push(`## ${v.group}`, '');
-    g.forEach(t => { L.push(`### ${t.name}${t.urgent ? ' [필수]' : ''}`, whenOf(t)); if (t.next) L.push(`- 바로 다음 할 일: ${t.next}`); t.steps.filter(s => s.what).forEach((s, j) => L.push(`${j + 1}) [${s.who || '나'}] ${s.what}${s.note ? ` (조건: ${s.note})` : ''}`)); if (t.tip) L.push(`- 막히기 쉬운 점: ${t.tip}`); if (t.exc) L.push(`- 예외 상황: ${t.exc}`); if (t.loc) L.push(`- 자료 위치: ${t.loc}`); L.push(''); }); });
-  if (S.people.some(p => p.name)) { L.push('## 관계자'); S.people.filter(p => p.name).forEach(p => L.push(`- ${p.name} (${p.role}): ${p.when}`)); L.push(''); }
-  if (S.accounts.some(a => a.sys)) { L.push('## 계정·권한'); S.accounts.filter(a => a.sys).forEach(a => L.push(`- ${a.sys}: ${a.how}`)); L.push(''); }
-  if (S.memo.trim()) L.push('## 그 밖에 알아둘 것', S.memo);
-  return L.join('\n');
-}
 function parseSteps(txt) {
   return txt.split('\n').map(l => l.replace(/^\s*(\d+\s*[.)]|[-*•·]|→)\s*/, '').trim()).filter(Boolean).map(l => {
     let m = l.match(/^\[([^\]]{1,12})\]\s*(.+)$/) || l.match(/^([^:：]{1,12})\s*[:：]\s*(.+)$/);
@@ -367,7 +373,119 @@ $('editor').addEventListener('click', e => {
   isSample = isSample && a === 'kind' ? isSample : (a === 'clear' ? isSample : false);
   save(); all();
 });
-$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(toText()); toast('복사했어요. 메일이나 노션에 붙여 넣으세요'); } catch (e) { toast('이 화면에서는 복사가 막혀 있어요'); } });
+const D2 = s => { const m = String(s).match(/(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; };
+function toMd() {
+  const K = KINDS[S.kind], L = [`# ${(S.dept.split('·')[0] || '').trim() || '내'} 업무 인수인계서`, '', `- 상황: ${S.kind}`];
+  [['부서', S.dept], ['인계자', S.from], [K.to, S.to], [K.d1, fmtD(S.d1)], [K.d2, fmtD(S.d2)]].forEach(([k, v]) => { if (k && v) L.push(`- ${k}: ${v}`); });
+  Object.entries(TYPES).forEach(([k, ty]) => {
+    const g = S.tasks.filter(t => t.type === k && (t.name || t.steps.some(s => s.what))); if (!g.length) return;
+    L.push('', `## ${ty.group}`);
+    g.forEach(t => {
+      L.push('', `### ${t.name || '이름 없는 업무'}${t.urgent ? ' (필수)' : ''}`);
+      ty.f.forEach(([f, lab]) => { if (t[f]) L.push(`- ${lab}: ${f === 'due' ? fmtD(t[f]) : t[f]}`); });
+      t.steps.filter(s => s.what).forEach((s, j) => { L.push(`${j + 1}. [${s.who || '나'}] ${s.what}`); if (s.note) L.push(`    - 조건: ${s.note}`); });
+      [['막히기 쉬운 점', t.tip], ['예외 상황', t.exc], ['자료 위치', t.loc]].forEach(([a, v]) => { if (v) L.push(`- ${a}: ${v.replace(/\n/g, ' ')}`); });
+    });
+  });
+  const pp = S.people.filter(p => p.name); if (pp.length) { L.push('', '## 관계자'); pp.forEach(p => L.push(`- ${[p.name, p.role, p.when].filter(Boolean).join(' · ')}`)); }
+  const ac = S.accounts.filter(a => a.sys); if (ac.length) { L.push('', '## 계정·권한'); ac.forEach(a => L.push(`- ${a.sys}: ${a.how}`)); }
+  if (S.memo.trim()) L.push('', '## 그 밖에 알아둘 것', S.memo.trim());
+  return L.join('\n') + '\n';
+}
+const TKEY = { '주기': 'cycle', '얼마나 자주': 'cycle', '빈도': 'cycle', '걸리는 시간': 'time', '소요 시간': 'time', '처리 기한': 'time', '시작 신호': 'trigger', '요청이 오는 곳': 'trigger', '요청 경로': 'trigger', '지금 상태': 'status', '상태': 'status', '현황': 'status', '진행 상황': 'status', '마감': 'due', '마감일': 'due', '기한': 'due', '바로 다음 할 일': 'next', '다음 할 일': 'next', '다음 단계': 'next', '막히기 쉬운 점': 'tip', '주의': 'tip', '주의사항': 'tip', '주의할 점': 'tip', '팁': 'tip', '참고': 'tip', '예외 상황': 'exc', '예외': 'exc', '자료 위치': 'loc', '자료': 'loc', '파일 위치': 'loc', '위치': 'loc', '경로': 'loc' };
+function fromMd(text) {
+  const R = blank(); R.tasks = []; R.people = [];
+  let sec = 'info', cur = null, lastStep = null;
+  const memo = [];
+  const sectionOf = h => /정기|매일|매주|매월|반복/.test(h) ? 'routine' : /요청/.test(h) ? 'request' : /진행/.test(h) ? 'project' : /관계자|연락처|담당자|누구에게/.test(h) ? 'people' : /계정|권한/.test(h) ? 'accounts' : /그 밖|기타|메모|알아둘/.test(h) ? 'memo' : /한눈에|점검|목차|요약/.test(h) ? 'skip' : null;
+  const startTask = (name, type) => { cur = newTask(type); cur.steps = []; cur.name = name.replace(/\s*[\(\[](필수|중요)[\)\]]\s*/g, '').trim(); cur.urgent = /필수|중요/.test(name); R.tasks.push(cur); lastStep = null; };
+  text.replace(/\r/g, '').split('\n').forEach(raw => {
+    let t = raw.trim();
+    if (sec === 'memo' && !/^#{1,6}\s/.test(t)) { memo.push(raw.replace(/^\s{0,4}/, '')); return; }
+    if (!t || /^\|?\s*:?-{3,}/.test(t) || /^-{3,}$/.test(t)) return;
+    const h = t.match(/^(#{1,6})\s+(.+)$/);
+    if (h) {
+      const lv = h[1].length, txt = h[2].replace(/\*\*/g, '').trim(), s2 = sectionOf(txt);
+      if (lv === 1 && /인수인계/.test(txt)) { const d = txt.replace(/\s*(업무\s*)?인수인계서?.*$/, '').trim(); if (d && d !== '내') R.dept = R.dept || d; sec = 'info'; cur = null; return; }
+      if (s2) { sec = s2; cur = null; return; }
+      startTask(txt, ['routine', 'request', 'project'].includes(sec) ? sec : 'routine'); if (!['routine', 'request', 'project'].includes(sec)) sec = 'routine'; return;
+    }
+    const indent = /^(\s{2,}|\t)/.test(raw);
+    const numbered = /^\d+\s*[.)]\s+/.test(t);
+    t = t.replace(/^(\d+\s*[.)]|[-*•·‣▪]|\[\s?[xX]?\]|-\s\[\s?[xX]?\])\s*/, '').replace(/\*\*/g, '').trim();
+    if (!t) return;
+    const cells = t.startsWith('|') ? t.split('|').map(c => c.trim()).filter(Boolean) : null;
+    const kv = t.match(/^([^:：\[\]]{1,14})\s*[:：]\s*(.+)$/), key = kv && kv[1].trim(), val = kv && kv[2].trim();
+    if (sec === 'skip') return;
+    if (sec === 'people') { const p = cells || t.split(/\s*[·|\-–]\s+|\s*\/\s*/); const m = !cells && t.match(/^(.+?)\s*\((.+?)\)\s*[:：]\s*(.+)$/); if (m) R.people.push({ name: m[1], role: m[2], when: m[3] }); else if (kv && p.length < 2) R.people.push({ name: key, role: '', when: val }); else R.people.push({ name: p[0] || '', role: p[1] || '', when: p.slice(2).join(' · ') }); return; }
+    if (sec === 'accounts') { if (cells) R.accounts.push({ sys: cells[0], how: cells.slice(1).join(' · ') }); else if (kv) R.accounts.push({ sys: key, how: val }); else { const p = t.split(/\s*·\s*/); R.accounts.push({ sys: p[0], how: p.slice(1).join(' · ') }); } return; }
+    if (!cur && sec === 'info') {
+      if (kv) {
+        if (key === '상황' && KINDS[val]) { R.kind = val; return; }
+        if (key === '부서') { R.dept = val; return; } if (key === '인계자') { R.from = val; return; }
+        if (/인수자|대신 맡을/.test(key)) { R.to = val; return; }
+        if (/근무일|시작일|이동일|복귀/.test(key)) { const d = D2(val); if (d) { if (/복귀/.test(key)) R.d2 = d; else R.d1 = d; return; } }
+      }
+      if (numbered || /^[-*•]/.test(raw.trim())) { startTask('가져온 업무', 'routine'); sec = 'routine'; } else { memo.push(t); return; }
+    }
+    if (!cur) { startTask('가져온 업무', ['routine', 'request', 'project'].includes(sec) ? sec : 'routine'); }
+    if (kv && /^조건$/.test(key) && lastStep) { lastStep.note = val; return; }
+    if (kv && TKEY[key]) { const f = TKEY[key]; if (/요청/.test(key) && cur.type === 'routine') cur.type = 'request'; if (['status', 'next'].includes(f) && cur.type === 'routine' && !cur.cycle) cur.type = 'project'; if (f === 'due') { const d = D2(val); if (d) cur.due = d; else cur.status = [cur.status, '마감 ' + val].filter(Boolean).join(' · '); } else cur[f] = cur[f] ? cur[f] + ' ' + val : val; return; }
+    if (indent && lastStep && !numbered) { lastStep.note = lastStep.note ? lastStep.note + ' ' + t : t; return; }
+    const sm = t.match(/^\[([^\]]{1,12})\]\s*(.+)$/) || (kv && !TKEY[key] && key.length <= 10 && !/\s{2}/.test(key) ? [0, key, val] : null);
+    lastStep = sm ? { who: sm[1].trim(), what: sm[2].trim(), note: '' } : { who: '나', what: t, note: '' };
+    cur.steps.push(lastStep);
+  });
+  R.memo = memo.join('\n').trim();
+  R.tasks = R.tasks.filter(t => t.steps.length || ['cycle', 'time', 'trigger', 'status', 'due', 'next', 'tip', 'exc', 'loc'].some(k => t[k]));
+  if (!R.tasks.length) R.tasks = [newTask()];
+  if (!R.people.length) R.people = [{ name: '', role: '', when: '' }];
+  return R;
+}
+function applyImport(R, mode) {
+  if (mode === 'replace') S = R;
+  else {
+    ['dept', 'from', 'to', 'd1', 'd2'].forEach(k => { if (!S[k] && R[k]) S[k] = R[k]; });
+    const real = a => a.filter(x => Object.values(x).some(v => typeof v === 'string' && v.trim()));
+    S.tasks = real(S.tasks).concat(R.tasks.filter(t => t.name || t.steps.length));
+    S.people = real(S.people).concat(real(R.people));
+    S.accounts = real(S.accounts).concat(R.accounts);
+    S.memo = [S.memo.trim(), R.memo].filter(Boolean).join('\n');
+  }
+  isSample = false; openTask = 0; noteOpen.clear(); save(); all();
+}
+let ioTab = 'export';
+function renderIO() {
+  const md = toMd();
+  $('ioBody').innerHTML = ioTab === 'export' ? `
+    <p class="iop">노션 페이지에 붙여 넣으면 제목과 목록이 그대로 살아나요. 받은 사람은 이 내용을 다시 가져와 고쳐 쓰고 다음 사람에게 넘길 수 있어요.</p>
+    <div class="iob"><button class="btn" type="button" data-io="copy">노션용으로 복사</button><button class="btn s" type="button" data-io="dl">.md 파일로 받기</button></div>
+    <textarea class="iot" readonly aria-label="내보낼 내용">${esc(md)}</textarea>` : `
+    <p class="iop">노션 페이지에서 전체 선택 후 복사해 붙여 넣거나, 노션 메뉴의 내보내기에서 Markdown으로 받은 파일을 올려요. 대충 적은 목록도 업무와 단계로 나눠 드려요.</p>
+    <textarea class="iot" id="ioIn" placeholder="# 월간 정산 리포트&#10;- 주기: 매월 첫 영업일&#10;1. 재무팀: 금액 검토&#10;2. 팀장 참조로 발송" aria-label="가져올 내용"></textarea>
+    <div class="iob" style="margin-top:10px"><label class="btn s" style="cursor:pointer">파일 올리기<input type="file" accept=".md,.txt,.markdown,text/plain,text/markdown" id="ioFile" hidden></label><span style="flex:1"></span><button class="btn s" type="button" data-io="append">지금 내용에 더하기</button><button class="btn" type="button" data-io="replace">새로 불러오기</button></div>`;
+  document.querySelectorAll('#io .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === ioTab));
+  brk($('ioBody'));
+}
+const openIO = () => { $('io').hidden = false; renderIO(); $('io').querySelector('.seg button[aria-pressed=true]').focus(); };
+const closeIO = () => { $('io').hidden = true; $('ioOpen').focus(); };
+$('ioOpen').addEventListener('click', openIO);
+$('io').addEventListener('click', async e => {
+  if (e.target === $('io') || e.target.closest('[data-close]')) { closeIO(); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { ioTab = tb.dataset.tab; renderIO(); return; }
+  const b = e.target.closest('[data-io]'); if (!b) return;
+  const a = b.dataset.io;
+  if (a === 'copy') { try { await navigator.clipboard.writeText(toMd()); toast('복사했어요. 노션 페이지에 붙여 넣으세요'); } catch (er) { $('io').querySelector('.iot').select(); toast('자동 복사가 막혀 있어요. 선택된 내용을 직접 복사하세요'); } }
+  if (a === 'dl') { try { const u = URL.createObjectURL(new Blob([toMd()], { type: 'text/markdown' })), l = document.createElement('a'); l.href = u; l.download = `인수인계서_${(S.from || '작성자').replace(/[^\w가-힣]/g, '')}.md`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (er) { toast('이 화면에서는 파일 받기가 막혀 있어요'); } }
+  if (a === 'append' || a === 'replace') {
+    const txt = $('ioIn').value.trim(); if (!txt) { toast('가져올 내용을 붙여 넣어 주세요'); return; }
+    const R = fromMd(txt), n = R.tasks.filter(t => t.name || t.steps.length).length, p = R.people.filter(x => x.name).length;
+    applyImport(R, a); closeIO(); toast(`업무 ${n}개${p ? `, 관계자 ${p}명` : ''}을 가져왔어요`);
+  }
+});
+$('io').addEventListener('change', e => { if (e.target.id !== 'ioFile' || !e.target.files[0]) return; const f = e.target.files[0], r = new FileReader(); r.onload = () => { $('ioIn').value = String(r.result); toast(f.name + '을 읽었어요'); }; r.readAsText(f); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('io').hidden) closeIO(); });
+
 $('print').addEventListener('click', () => { try { window.print(); } catch (e) { toast('이 화면에서는 인쇄가 막혀 있어요'); } });
 all();
 }
