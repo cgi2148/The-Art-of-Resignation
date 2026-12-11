@@ -822,6 +822,17 @@ $('editor').addEventListener('click', e => {
   save(); all();
 });
 const D2 = s => { const m = String(s).match(/(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; };
+function mermaid(t) {
+  const st = t.steps.filter(x => x.what); if (st.length < 2) return [];
+  const q = v => String(v).replace(/"/g, '#quot;').replace(/[\[\]{}<>]/g, ' ');
+  const lanes = [...new Set(st.map(x => (x.who || '나').trim() || '나'))];
+  const o = ['', '```mermaid', 'flowchart TB'];
+  lanes.forEach((l, i) => { o.push(`  subgraph L${i}["${q(l === '나' ? '나 → 이어받는 분' : l)}"]`); st.forEach((x, j) => { if (((x.who || '나').trim() || '나') === l) o.push(`    s${j + 1}["${j + 1}. ${q(x.what)}${x.note ? '<br/>조건: ' + q(x.note) : ''}"]`); }); o.push('  end'); });
+  o.push('  ' + st.map((x, j) => 's' + (j + 1)).join(' --> '));
+  st.forEach((x, j) => { if (x.note) o.push(`  style s${j + 1} stroke:#a16207,stroke-width:2px`); });
+  o.push('```');
+  return o;
+}
 function toMd() {
   const K = KINDS[S.kind], L = [`# ${(S.dept.split('·')[0] || '').trim() || '내'} 업무 인수인계서`, '', `- 상황: ${S.kind}`];
   [['부서', S.dept], ['인계자', S.from], [K.to, S.to], [K.d1, fmtD(S.d1)], [K.d2, fmtD(S.d2)]].forEach(([k, v]) => { if (k && v) L.push(`- ${k}: ${v}`); });
@@ -832,13 +843,19 @@ function toMd() {
       L.push('', `### ${t.name || '이름 없는 업무'}${t.urgent ? ' (필수)' : ''}`);
       ty.f.forEach(([f, lab]) => { if (t[f]) L.push(`- ${lab}: ${f === 'due' ? fmtD(t[f]) : t[f]}`); });
       t.steps.filter(s => s.what).forEach((s, j) => { L.push(`${j + 1}. [${s.who || '나'}] ${s.what}`); if (s.note) L.push(`    - 조건: ${s.note}`); });
+      L.push(...mermaid(t));
       if (t.tip) L.push(`- 막히기 쉬운 점: ${t.tip.replace(/\n/g, ' ')}`); [['예외 상황', t.exc], ['자료 위치', t.loc]].forEach(([a, v]) => lines(v).map(x => x.trim()).filter(Boolean).forEach(x => L.push(`- ${a}: ${x}`)));
     });
   });
   const pp = S.people.filter(p => p.name); if (pp.length) { L.push('', '## 관계자'); pp.forEach(p => L.push(`- ${[p.name, p.role, p.when].filter(Boolean).join(' · ')}`)); }
   const ac = S.accounts.filter(a => a.sys); if (ac.length) { L.push('', '## 계정·권한'); ac.forEach(a => L.push(`- ${a.sys}: ${[a.id, a.how, a.pw && '비밀번호 ' + a.pw].filter(Boolean).join(' · ')}`)); }
-  if (vizOn('cal')) { const c = calData(); if (c.start && (c.ev.length || c.daily.length)) { L.push('', '## 일정'); c.daily.forEach(x => L.push(`- 평일마다: ${x.t.name}`)); c.ev.forEach(e => L.push(`- ${md(e.d)}(${DOW[e.d.getDay()]}) ${e.name}`)); } }
-  const hr = handRows(); if (vizOn('hand') && hr.length) { L.push('', '## 인수 확인'); hr.forEach(([k, n]) => { const a = (S.hand || {})[k] || []; L.push(`- [${a.filter(Boolean).length === 3 ? 'x' : ' '}] ${n} (${HCOL.filter((c, j) => a[j]).join(', ') || '아직'})`); }); }
+  const cell = v => String(v ?? '').replace(/\|/g, '/').replace(/\n/g, ' ');
+  const tbl = (head, rows) => rows.length ? ['', '| ' + head.join(' | ') + ' |', '| ' + head.map(() => '---').join(' | ') + ' |', ...rows.map(r => '| ' + r.map(cell).join(' | ') + ' |')] : [];
+  const tasksAll = S.tasks.filter(t => t.name || t.steps.some(x => x.what));
+  if (tasksAll.length) { L.push('', '## 업무 목록표'); L.push(...tbl(['업무', '종류', '주기 · 기한'], tasksAll.map(t => [t.name || '이름 없는 업무', TYPES[t.type].label, whenOf(t)]))); }
+  { const c = calData(); if (c.start && (c.ev.length || c.daily.length)) { L.push('', '## 일정표', '', `${md(c.start)}(${DOW[c.start.getDay()]})부터 ${md(c.end)}(${DOW[c.end.getDay()]})까지`); if (c.daily.length) L.push('', '평일마다: ' + c.daily.map(x => x.t.name).join(', ')); L.push(...tbl(['날짜', '할 일', '종류'], c.ev.map(e => [`${md(e.d)}(${DOW[e.d.getDay()]})`, e.name + (e.urgent ? ' (꼭)' : ''), e.kind]))); } }
+  { const mx = matrix(), rows = []; mx.who.filter(w => w !== '나').forEach(w => mx.tasks.forEach(t => t.steps.filter(x => x.what && (x.who || '나').trim() === w).forEach(x => rows.push([w, t.name, x.what])))); if (rows.length) { L.push('', '## 사람별 할 일'); L.push(...tbl(['사람', '업무', '해 주는 일'], rows)); } }
+  const hr = handRows(); if (hr.length) { L.push('', '## 인수 확인표', '', '인수자가 하나씩 해 보면서 체크해요. 세 칸이 다 차면 넘겨받은 거예요.', ''); hr.forEach(([k, n]) => { const a = (S.hand || {})[k] || []; L.push(`- **${cell(n)}**`); HCOL.forEach((c, j) => L.push(`    - [${a[j] ? 'x' : ' '}] ${c}`)); }); }
   if (S.memo.trim()) L.push('', '## 그 밖에 알아둘 것', S.memo.trim());
   return L.join('\n') + '\n';
 }
@@ -847,10 +864,13 @@ function fromMd(text) {
   const R = blank(); R.tasks = []; R.people = [];
   let sec = 'info', cur = null, lastStep = null;
   const memo = [];
-  const sectionOf = h => /정기|매일|매주|매월|반복/.test(h) ? 'routine' : /요청/.test(h) ? 'request' : /진행/.test(h) ? 'project' : /관계자|연락처|담당자|누구에게/.test(h) ? 'people' : /계정|권한/.test(h) ? 'accounts' : /그 밖|기타|메모|알아둘/.test(h) ? 'memo' : /한눈에|점검|목차|요약/.test(h) ? 'skip' : null;
+  const sectionOf = h => /업무 목록|일정표|^일정$|사람별|인수 확인|흐름도/.test(h) ? 'skip' : /정기|매일|매주|매월|반복/.test(h) ? 'routine' : /요청/.test(h) ? 'request' : /진행/.test(h) ? 'project' : /관계자|연락처|담당자|누구에게/.test(h) ? 'people' : /계정|권한/.test(h) ? 'accounts' : /그 밖|기타|메모|알아둘/.test(h) ? 'memo' : /한눈에|점검|목차|요약/.test(h) ? 'skip' : null;
   const startTask = (name, type) => { cur = newTask(type); cur.steps = []; cur.name = name.replace(/\s*[\(\[](필수|중요)[\)\]]\s*/g, '').trim(); cur.urgent = /필수|중요/.test(name); R.tasks.push(cur); lastStep = null; };
+  let fence = false;
   text.replace(/\r/g, '').split('\n').forEach(raw => {
     let t = raw.trim();
+    if (/^```/.test(t)) { fence = !fence; return; }
+    if (fence) return;
     if (sec === 'memo' && !/^#{1,6}\s/.test(t)) { memo.push(raw.replace(/^\s{0,4}/, '')); return; }
     if (!t || /^\|?\s*:?-{3,}/.test(t) || /^-{3,}$/.test(t)) return;
     const h = t.match(/^(#{1,6})\s+(.+)$/);
@@ -908,7 +928,7 @@ let ioTab = 'export';
 function renderIO() {
   const md = toMd();
   $('ioBody').innerHTML = ioTab === 'export' ? `
-    <p class="iop">노션 페이지에 붙여 넣으면 제목과 목록이 그대로 살아나요. 받은 사람은 이 내용을 다시 가져와 고쳐 쓰고 다음 사람에게 넘길 수 있어요.</p>
+    <p class="iop">노션 페이지에 붙여 넣으면 제목과 목록이 그대로 살아나요. 업무 흐름도는 노션 코드 블록(Mermaid)으로 그려지고, 업무 목록표·일정표·사람별 할 일은 노션 표로, 인수 확인표는 체크박스로 들어가요. 받은 사람은 이 내용을 다시 가져와 고쳐 쓸 수 있어요.</p>
     <div class="iob"><button class="btn" type="button" data-io="copy">노션용으로 복사</button><button class="btn s" type="button" data-io="dl">.md 파일로 받기</button></div>
     <textarea class="iot" readonly aria-label="내보낼 내용">${esc(md)}</textarea>` : `
     <p class="iop">노션 페이지에서 전체 선택 후 복사해 붙여 넣거나, 노션 메뉴의 내보내기에서 Markdown으로 받은 파일을 올려요. 대충 적은 목록도 업무와 단계로 나눠 드려요.</p>
