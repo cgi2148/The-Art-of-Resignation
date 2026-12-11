@@ -109,7 +109,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 @media(max-width:560px){.opts{grid-template-columns:1fr}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--ink3)}
 .lnk{border:0;background:none;padding:0;color:var(--ink2);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.lnk:hover{color:var(--ink)}
-.stepnav{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stepnav{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .stepnav button{width:100%;border:0;background:none;padding:10px 0 0;border-top:3px solid var(--line);color:var(--ink3);font-size:14px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stepnav button.done{border-top-color:var(--ink3);color:var(--ink2)}.stepnav button[aria-current]{border-top-color:var(--ink);color:var(--ink);font-weight:600}
 .stepnav .sm{display:none}@media(max-width:560px){.stepnav .lg{display:none}.stepnav .sm{display:inline}}
@@ -215,6 +215,25 @@ table{font-size:15px}th{font-size:13px}
 .ppl{gap:0 24px}.ppl div{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;font-size:15px}
 .must{border:0;padding:0}.must div{font-size:15px}
 .pvbar b{font-size:17px}.pvbar small{font-size:14px}
+
+.cyc{margin:8px 0 0;font-size:14px;color:var(--ink3)}.cyc b{color:var(--ink);font-weight:600}
+.vzs{display:grid;gap:10px}
+.vz{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 18px;border:1px solid var(--field);border-radius:10px;background:var(--card);cursor:pointer}
+.vz:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.vz input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+.vz b{display:block;font-size:17px;font-weight:600}.vz span>span{display:block;font-size:15px;color:var(--ink2);margin-top:2px}
+.vz small{display:block;font-size:14px;color:var(--good);margin-top:8px}.vz small.m{color:var(--ink3)}.vz small.w{color:var(--warn)}
+.vsub{margin:0 0 12px;font-size:14px;color:var(--ink2)}.vnote{margin:10px 0 0;font-size:13px;color:var(--ink3)}
+.cal-daily{font-size:15px;padding:10px 0;border-top:1px solid var(--line)}.cal-daily b{font-weight:600;margin-right:10px}
+.cal-w{margin-top:14px}.cal-h{font-size:14px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--field)}.cal-h span{font-weight:400;color:var(--ink3);margin-left:6px}
+.cal-r{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.cal-r.none{display:block;color:var(--ink3);font-size:14px}
+.cal-d{color:var(--ink2);font-variant-numeric:tabular-nums}.cal-k{font-size:13px;color:var(--ink3)}.cal-k.due{color:var(--warn);font-weight:600}
+.mx{overflow-x:auto}.mx th small{display:block;font-size:11px;color:var(--ink3)}.mx td,.mx th{text-align:center;white-space:nowrap}.mx td:first-child,.mx th:first-child{text-align:left;white-space:normal}.mx td.on{font-weight:600}
+table.hand td,table.hand th{text-align:center}table.hand td:first-child,table.hand th:first-child{text-align:left}table.hand td small{display:block;font-size:12px;color:var(--ink3)}table.hand input{width:18px;height:18px;accent-color:var(--ink)}
+.board{display:grid;gap:12px}.bd{padding:14px 0;border-top:1px solid var(--line)}.bd:first-child{border-top:0;padding-top:0}
+.bd-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bd-h b{font-size:16px;font-weight:600}.bd-h span{font-size:14px;color:var(--ink2)}.bd-h span.late{color:var(--warn)}
+.bd dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}.bd dt{color:var(--ink3);font-size:14px}.bd dd{margin:0}.bd dd.blk{color:var(--warn)}
+@media print{table.hand input{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -270,9 +289,9 @@ const KINDS = {
 const TYPES = {
   routine: { label: '정기 업무', group: '정기 업무', f: [['cycle', '주기', '매월 첫 영업일'], ['time', '걸리는 시간', '2시간'], ['trigger', '시작 신호', '무엇이 오면 시작하나요']], stepsLabel: '처리 순서' },
   request: { label: '요청 오면', group: '요청이 오면 하는 일', f: [['trigger', '요청이 오는 곳', '예: 고객센터 채널톡'], ['time', '처리 기한', '예: 당일 안에'], ['cycle', '얼마나 자주', '예: 하루 5건쯤']], stepsLabel: '처리 순서' },
-  project: { label: '진행 중', group: '진행 중인 일', f: [['status', '지금 상태', '예: 시안 2차 수정 중'], ['due', '마감', '', 'date'], ['next', '바로 다음 할 일', '이어받은 사람이 제일 먼저 할 일']], stepsLabel: '남은 단계' }
+  project: { label: '진행 중', group: '진행 중인 일', f: [['status', '지금 상태', '예: 시안 2차 수정 중'], ['due', '마감', '', 'date'], ['next', '바로 다음 할 일', '이어받은 사람이 제일 먼저 할 일'], ['block', '막힌 점', '예: 디자인팀 시안 회신 기다리는 중']], stepsLabel: '남은 단계' }
 };
-const newTask = (type = 'routine') => ({ type, name: '', cycle: '', time: '', trigger: '', status: '', due: '', next: '', urgent: false, steps: [{ who: '나', what: '', note: '' }], tip: '', exc: '', loc: '' });
+const newTask = (type = 'routine') => ({ type, name: '', cycle: '', time: '', trigger: '', status: '', due: '', next: '', block: '', urgent: false, steps: [{ who: '나', what: '', note: '' }], tip: '', exc: '', loc: '' });
 const T = o => Object.assign(newTask(o.type), o, { steps: (o.steps || []).map(s => Object.assign({ who: '나', what: '', note: '' }, s)) });
 const sample = () => ({
   v: 2, kind: '퇴사', dept: '마케팅팀 · 운영 담당', from: '김서윤', to: '', d1: '2027-01-04', d2: '',
@@ -313,7 +332,7 @@ const fmtD = s => s ? s.replace(/-/g, '.') : '';
 const plus = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const bang = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></svg>';
-const inp = (k, lab, ph = '', type = 'text') => `<label class="f">${lab}<input type="${type}" data-k="${k}" value="${esc(get(k))}" placeholder="${esc(ph)}"></label>`;
+const inp = (k, lab, ph = '', type = 'text') => `<label class="f">${lab}<input type="${type}" data-k="${k}" value="${esc(get(k))}" placeholder="${esc(ph)}"${/\.cycle$/.test(k) ? ' list="cycles"' : ''}></label>`;
 const nSteps = t => t.steps.filter(s => s.what).length;
 const sumText = t => `${TYPES[t.type].label} · 순서 ${nSteps(t)}개`;
 
@@ -323,7 +342,7 @@ function taskHTML(t, i) {
     <div class="part"><div class="ph">종류와 기본</div>
     <div class="seg seg3" role="group" aria-label="업무 종류">${Object.entries(TYPES).map(([k, v]) => `<button type="button" data-act="type" data-i="${i}" data-v="${k}" aria-pressed="${t.type === k}">${v.label}</button>`).join('')}</div>
     <div style="margin-top:10px">${inp(`tasks.${i}.name`, '업무 이름', t.type === 'project' ? '예: 1월 신년 프로모션' : '예: 월간 정산 리포트 발송')}</div>
-    <div class="grid3" style="margin-top:10px">${ty.f.map(([k, l, ph, tp]) => inp(`tasks.${i}.${k}`, l, ph, tp)).join('')}</div></div>
+    <div class="grid3" style="margin-top:10px">${ty.f.map(([k, l, ph, tp]) => inp(`tasks.${i}.${k}`, l, ph, tp)).join('')}</div>${t.type === 'routine' ? `<p class="cyc">${cycHint(t.cycle)}</p>` : ''}</div>
     <div class="part"><div class="ph">${ty.stepsLabel} <small>누가 · 무엇을</small></div><div class="steps">
       ${t.steps.map((s, j) => { const op = s.note || noteOpen.has(i + '.' + j); return `<div class="row"><span>${j + 1}</span><input list="owners" placeholder="담당" data-k="tasks.${i}.steps.${j}.who" value="${esc(s.who)}" aria-label="${j + 1}번째 순서 담당"><input data-k="tasks.${i}.steps.${j}.what" value="${esc(s.what)}" placeholder="무엇을 하나요" aria-label="${j + 1}번째 순서 내용"><button class="cn" type="button" data-act="note" data-i="${i}" data-j="${j}" aria-pressed="${!!op}" aria-label="${j + 1}번째 순서 조건·주의 ${op ? '빼기' : '적기'}">${op ? '조건 빼기' : '조건 추가'}</button><button class="x" type="button" data-act="del" data-k="tasks.${i}.steps" data-j="${j}" aria-label="${j + 1}번째 순서 삭제">${xi}</button>${op ? `<input class="nt" data-k="tasks.${i}.steps.${j}.note" value="${esc(s.note)}" placeholder="이럴 땐 이렇게 · 예: 금액이 다르면 다시 요청" aria-label="${j + 1}번째 순서 조건">` : ''}</div>`; }).join('')}
     </div>
@@ -337,11 +356,11 @@ function taskHTML(t, i) {
   </div></details>`;
 }
 
-const STEPS = ['기본 정보', '업무', '관계자', '계정·권한', '확인·내보내기'], STEPS_S = ['기본', '업무', '관계자', '계정', '확인'];
+const STEPS = ['기본 정보', '업무', '관계자', '계정·권한', '표 추가', '확인·내보내기'], STEPS_S = ['기본', '업무', '관계자', '계정', '표', '확인'], NST = STEPS.length;
 const SKEY = 'toesa-handover-step';
 let step = 0;
 if (!isSample) openTask = -1;
-try { step = isSample ? 0 : Math.min(5, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
+try { step = isSample ? 0 : Math.min(6, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
 const hasWork = () => S.tasks.some(t => t.name || t.steps.some(x => x.what)) || S.people.some(x => x.name) || !!S.from;
 const go = n => { step = n; try { localStorage.setItem(SKEY, n); } catch (e) {} };
 const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -384,6 +403,7 @@ function stepBody(K) {
     ${S.accounts.map((a, i) => `<div class="acc"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템 · 예: 쇼핑몰 어드민" aria-label="시스템"><input data-k="accounts.${i}.id" value="${esc(a.id || '')}" placeholder="아이디 · 접속 주소" aria-label="아이디"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button><input class="w2" data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><input class="w2" list="pwways" data-k="accounts.${i}.pw" value="${esc(a.pw || '')}" placeholder="비밀번호 넘기는 방법" aria-label="비밀번호 넘기는 방법"></div>`).join('')}
     <datalist id="pwways"><option value="팀 비밀번호 관리자에 공유돼 있음"><option value="퇴사 전에 바꾸고 직접 전달"><option value="IT팀에 재발급 요청"><option value="본인 인증으로 재설정"><option value="필요 없음"></datalist>
     <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>`;
+  if (step === 5) return vizStep(K);
   return `
     <label class="f"><span>그 밖에 알아둘 것 <small>선택</small></span><textarea rows="3" data-k="memo" placeholder="위 칸에 안 맞는 내용. 예: 분기마다 바뀌는 규칙, 팀 안의 관례">${esc(S.memo)}</textarea></label>
     <div class="checks" id="checks"></div>
@@ -393,16 +413,17 @@ function stepBody(K) {
 function renderEditor() {
   const K = KINDS[S.kind];
   $('intro').hidden = step > 0;
-  $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 다섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
+  $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 여섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
   document.body.classList.toggle('home', step === 0);
   if (step === 0) { $('editor').innerHTML = startHTML(); return; }
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
   <div class="top"><button class="lnk" type="button" data-act="home">처음 화면</button><span>${isSample ? '예시를 보는 중이에요 · 고쳐 쓰면 내 문서가 돼요' : S.kind + ' 인수인계'}</span></div>
   <ol class="stepnav">${STEPS.map((l, n) => `<li><button type="button" data-act="go" data-v="${n + 1}" ${step === n + 1 ? 'aria-current="step"' : ''} class="${n + 1 < step ? 'done' : ''}"><i>${n + 1}</i><span class="lg">${l}</span><span class="sm">${STEPS_S[n]}</span></button></li>`).join('')}</ol>
-  <div class="stp"><div class="cnt">총 5단계 중 <b>${step}단계</b></div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
-  <div class="pager">${step > 1 ? `<button class="btn s" type="button" data-act="go" data-v="${step - 1}">이전</button>` : '<span></span>'}${step < 5 ? `<button class="btn" type="button" data-act="go" data-v="${step + 1}">다음 · ${STEPS[step]}</button>` : ''}</div>
-  <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>`;
+  <div class="stp"><div class="cnt">총 ${NST}단계 중 <b>${step}단계</b></div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
+  <div class="pager">${step > 1 ? `<button class="btn s" type="button" data-act="go" data-v="${step - 1}">이전</button>` : '<span></span>'}${step < NST ? `<button class="btn" type="button" data-act="go" data-v="${step + 1}">다음 · ${STEPS[step]}</button>` : ''}</div>
+  <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
+  <datalist id="cycles"><option value="매일"><option value="매주 월요일"><option value="격주 수요일"><option value="매월 1일"><option value="매월 25일"><option value="매월 첫 영업일"><option value="매월 마지막 영업일"><option value="매월 말일"></datalist>`;
 }
 
 function wrap(t, n) {
@@ -463,6 +484,120 @@ function dsec(id, title, meta, body) {
   secNo++;
   return `<details class="dsec" data-s="${id}" ${closedSec.has(id) ? '' : 'open'}><summary><span class="dt">${esc(title)}</span><span class="dm">${esc(meta)}${CHEV}</span></summary><div class="dbody">${body}</div></details>`;
 }
+
+/* ---------- 표 추가: 일정표 · 관계자 표 · 인수 확인표 · 상태판 ---------- */
+const DOW = '일월화수목금토';
+const pd = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const md = d => `${d.getMonth() + 1}.${d.getDate()}`;
+const HOL = ['1-1', '3-1', '5-5', '6-6', '8-15', '10-3', '10-9', '12-25'];
+const isBiz = d => d.getDay() > 0 && d.getDay() < 6 && !HOL.includes(`${d.getMonth() + 1}-${d.getDate()}`);
+function parseCycle(txt) {
+  const t = String(txt || '').replace(/\s+/g, ' ').trim(); if (!t) return null;
+  let m;
+  if (/매일|날마다|평일마다/.test(t)) return { f: 'daily', label: '평일 매일' };
+  if ((m = t.match(/(매주|격주)\s*([월화수목금토일])(?:요일)?/))) return { f: m[1] === '격주' ? 'biweekly' : 'weekly', dow: DOW.indexOf(m[2]), label: `${m[1]} ${m[2]}요일` };
+  if (/(매월|매달)\s*(첫|1번째|첫번째|첫 번째)\s*영업일/.test(t)) return { f: 'firstBiz', label: '매월 첫 영업일' };
+  if (/(매월|매달)\s*(마지막|말)\s*영업일/.test(t)) return { f: 'lastBiz', label: '매월 마지막 영업일' };
+  if (/(매월|매달)\s*(말일|말)/.test(t)) return { f: 'monthEnd', label: '매월 말일' };
+  if ((m = t.match(/(매월|매달)\s*(\d{1,2})\s*일/))) return { f: 'monthly', dom: +m[2], label: `매월 ${+m[2]}일` };
+  return null;
+}
+const cycHint = txt => { const r = parseCycle(txt); return r ? `일정표에 <b>${r.label}</b>로 찍혀요` : txt ? '일정표에 못 찍는 주기예요. 예: 매주 수요일, 격주 금요일, 매월 25일, 매월 첫 영업일' : '주기를 적으면 일정표에 찍혀요. 예: 매주 수요일, 매월 25일'; };
+function hits(r, d, anchor) {
+  const y = d.getFullYear(), mo = d.getMonth(), last = new Date(y, mo + 1, 0).getDate();
+  if (r.f === 'daily') return isBiz(d);
+  if (r.f === 'weekly') return d.getDay() === r.dow;
+  if (r.f === 'biweekly') return d.getDay() === r.dow && Math.round((d - anchor) / 6048e5) % 2 === 0;
+  if (r.f === 'monthly') return d.getDate() === Math.min(r.dom, last);
+  if (r.f === 'monthEnd') return d.getDate() === last;
+  if (r.f === 'firstBiz') { if (!isBiz(d)) return false; for (let k = 1; k < d.getDate(); k++) if (isBiz(new Date(y, mo, k))) return false; return true; }
+  if (r.f === 'lastBiz') { if (!isBiz(d)) return false; for (let k = d.getDate() + 1; k <= last; k++) if (isBiz(new Date(y, mo, k))) return false; return true; }
+  return false;
+}
+function calData() {
+  const K = KINDS[S.kind], start = pd(S.d1), back = pd(S.d2);
+  if (!start) return { start: null };
+  const maxDays = 56, span = back ? Math.min(Math.max(1, Math.round((back - start) / 864e5)), maxDays) : 28, end = addD(start, span - 1);
+  const rt = S.tasks.filter(t => t.type === 'routine' && (t.name || t.cycle)).map(t => ({ t, r: parseCycle(t.cycle) }));
+  const daily = rt.filter(x => x.r && x.r.f === 'daily'), miss = rt.filter(x => !x.r), use = rt.filter(x => x.r && x.r.f !== 'daily');
+  const anchors = new Map(); use.forEach(x => { if (x.r.f === 'biweekly') { let d = start; while (d.getDay() !== x.r.dow) d = addD(d, 1); anchors.set(x, d); } });
+  const ev = [];
+  for (let d = start; d <= end; d = addD(d, 1)) {
+    use.forEach(x => { if (hits(x.r, d, anchors.get(x))) ev.push({ d, name: x.t.name || '이름 없는 업무', kind: '정기', urgent: x.t.urgent }); });
+    S.tasks.filter(t => t.type === 'project' && t.due).forEach(t => { const du = pd(t.due); if (du && +du === +d) ev.push({ d, name: (t.name || '이름 없는 업무') + ' 마감', kind: '마감', urgent: t.urgent }); });
+  }
+  if (back && back <= end) ev.push({ d: back, name: K.d2 || '복귀', kind: '복귀' });
+  ev.sort((a, b) => a.d - b.d);
+  return { start, end, span, cut: back && (back - start) / 864e5 > maxDays, daily, miss, ev };
+}
+function calHTML(c) {
+  const K = KINDS[S.kind];
+  if (!c.start) return `<p class="empty">기본 정보에 ${K.d1}을 적으면 그날부터 일정이 찍혀요.</p>`;
+  const weeks = [];
+  c.ev.forEach(e => { const w = Math.floor((e.d - c.start) / 6048e5); (weeks[w] = weeks[w] || []).push(e); });
+  const nW = Math.ceil(c.span / 7);
+  let h = `<p class="vsub">${md(c.start)}(${DOW[c.start.getDay()]})부터 ${md(c.end)}(${DOW[c.end.getDay()]})까지${c.cut ? ' · 앞 8주만 보여요. 그 뒤도 같은 주기로 돌아가요' : ''}</p>`;
+  if (c.daily.length) h += `<div class="cal-daily"><b>평일마다</b>${c.daily.map(x => esc(x.t.name)).join(', ')}</div>`;
+  for (let w = 0; w < nW; w++) {
+    const ws = addD(c.start, w * 7), we = addD(ws, 6) > c.end ? c.end : addD(ws, 6), list = weeks[w] || [];
+    h += `<div class="cal-w"><div class="cal-h">${w + 1}주차 <span>${md(ws)} – ${md(we)}</span></div>${list.length ? list.map(e => `<div class="cal-r"><span class="cal-d">${md(e.d)} ${DOW[e.d.getDay()]}</span><span>${esc(e.name)}${e.urgent ? '<span class="kk">꼭</span>' : ''}</span><span class="cal-k${e.kind === '마감' ? ' due' : ''}">${e.kind}</span></div>`).join('') : '<div class="cal-r none">정해진 일 없음</div>'}</div>`;
+  }
+  if (c.miss.length) h += `<p class="vnote">주기를 못 읽어서 빠진 업무: ${c.miss.map(x => esc(x.t.name || '이름 없는 업무')).join(', ')}</p>`;
+  h += '<p class="vnote">양력 공휴일은 빼고 셌어요. 설·추석 같은 음력 공휴일과 대체공휴일은 반영하지 않았어요.</p>';
+  return h;
+}
+function matrix() {
+  const K = KINDS[S.kind], tasks = S.tasks.filter(t => t.name && t.steps.some(x => x.what));
+  const who = []; tasks.forEach(t => t.steps.forEach(x => { const w = (x.who || '나').trim(); if (x.what && !who.includes(w)) who.push(w); }));
+  who.sort((a, b) => (a === '나' ? -1 : b === '나' ? 1 : 0));
+  return { tasks, who, K };
+}
+function matrixHTML(mx) {
+  if (!mx.tasks.length) return '';
+  const lab = w => w === '나' ? `${mx.K.to}<small>지금은 나</small>` : esc(w);
+  return `<div class="mx"><table><thead><tr><th>업무</th>${mx.who.map(w => `<th>${lab(w)}</th>`).join('')}</tr></thead><tbody>${mx.tasks.map(t => `<tr><td>${esc(t.name)}</td>${mx.who.map(w => { const n = t.steps.filter(x => x.what).map((x, j) => (x.who || '나').trim() === w ? j + 1 : 0).filter(Boolean); return `<td class="${n.length ? 'on' : ''}">${n.length ? n.join(' · ') + '번' : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="vnote">칸의 숫자는 그 사람이 맡는 처리 순서예요.</p>`;
+}
+const handRows = () => [...S.tasks.filter(t => t.name).map(t => ['t:' + t.name, t.name, TYPES[t.type].label]), ...S.accounts.filter(a => a.sys).map(a => ['a:' + a.sys, a.sys, '계정'])];
+const HCOL = ['같이 해봄', '혼자 해봄', '넘겨받음'];
+function handHTML() {
+  const rows = handRows(); if (!rows.length) return '';
+  const H = S.hand || {};
+  return `<table class="hand"><thead><tr><th>항목</th>${HCOL.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(([k, n, ty]) => `<tr><td>${esc(n)}<small>${ty}</small></td>${HCOL.map((c, j) => `<td><input type="checkbox" data-hand="${esc(k)}" data-j="${j}" aria-label="${esc(n)} ${c}" ${(H[k] || [])[j] ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table><p class="vnote">인수자가 하나씩 해보면서 체크해요. 세 칸이 다 차면 넘겨받은 거예요.</p>`;
+}
+function boardHTML() {
+  const ps = S.tasks.filter(t => t.type === 'project' && t.name); if (!ps.length) return '';
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dd = v => { const d = pd(v); if (!d) return ''; const n = Math.round((d - today) / 864e5); return n > 0 ? `D-${n}` : n === 0 ? '오늘' : `${-n}일 지남`; };
+  return `<div class="board">${ps.map(t => `<div class="bd"><div class="bd-h"><b>${esc(t.name)}${t.urgent ? '<span class="kk">꼭</span>' : ''}</b><span class="${pd(t.due) && pd(t.due) < today ? 'late' : ''}">${t.due ? fmtD(t.due) + ' · ' + dd(t.due) : '마감 없음'}</span></div><dl><dt>지금 상태</dt><dd>${esc(t.status) || '-'}</dd><dt>바로 다음 할 일</dt><dd>${esc(t.next) || '-'}</dd><dt>막힌 점</dt><dd class="${t.block ? 'blk' : ''}">${esc(t.block) || '없음'}</dd></dl></div>`).join('')}</div>`;
+}
+const VIZ = {
+  cal: { name: '자리 비운 기간 일정표', desc: '정기 업무와 마감을 날짜에 찍어서, 언제 뭘 해야 하는지 보여줘요' },
+  board: { name: '진행 중인 일 상태판', desc: '진행 중인 일의 상태, 마감, 다음 할 일, 막힌 점을 한곳에 모아요' },
+  people: { name: '업무 × 관계자 표', desc: '처리 순서에 적은 담당을 모아, 어떤 업무에 누가 엮여 있는지 보여줘요' },
+  hand: { name: '인수 확인표', desc: '업무와 계정마다 같이 해봄 → 혼자 해봄 → 넘겨받음을 인수자가 체크해요' }
+};
+function vizOn(k) {
+  if (S.viz && k in S.viz) return !!S.viz[k];
+  if (k === 'cal') return S.kind === '육아휴직' || S.kind === '장기 휴가' || S.tasks.some(t => t.type === 'routine' && parseCycle(t.cycle));
+  if (k === 'board') return S.tasks.some(t => t.type === 'project' && t.name);
+  if (k === 'people') return matrix().who.some(w => w !== '나');
+  return S.kind === '퇴사' || S.kind === '부서 이동';
+}
+function vizStat(k) {
+  const K = KINDS[S.kind];
+  if (k === 'cal') { const c = calData(); if (!c.start) return [`기본 정보에 ${K.d1}을 적어야 만들어져요`, 1]; return c.miss.length ? [`일정 ${c.ev.length}개 · 주기를 못 읽은 업무 ${c.miss.length}개: ${c.miss.map(x => x.t.name || '이름 없는 업무').join(', ')}`, 2] : [`${c.span}일 동안 일정 ${c.ev.length}개${c.daily.length ? ` · 평일마다 하는 일 ${c.daily.length}개` : ''}`, 0]; }
+  if (k === 'board') { const n = S.tasks.filter(t => t.type === 'project' && t.name).length; return n ? [`진행 중인 일 ${n}개${S.tasks.some(t => t.type === 'project' && t.name && !t.block) ? ' · 막힌 점은 업무 단계에서 적어요' : ''}`, 0] : ['진행 중인 일이 없어요', 1]; }
+  if (k === 'people') { const mx = matrix(); return mx.tasks.length ? [`업무 ${mx.tasks.length}개 · 사람 ${mx.who.length}명`, 0] : ['처리 순서에 담당을 적으면 만들어져요', 1]; }
+  const r = handRows(), H = S.hand || {}, done = r.filter(([key]) => (H[key] || []).filter(Boolean).length === 3).length; return r.length ? [`업무·계정 ${r.length}개 중 ${done}개 넘겨받음`, 0] : ['업무나 계정을 적으면 만들어져요', 1];
+}
+function vizStep() {
+  return `
+    <p class="guide">흐름도 말고도 문서에 넣을 표를 골라요. 이미 적은 내용으로 만들어지고, 오른쪽 미리보기에 바로 보여요.</p>
+    <div class="vzs">${Object.entries(VIZ).map(([k, v]) => { const [st, lv] = vizStat(k); return `<label class="vz"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label>`; }).join('')}</div>
+    ${calData().miss.length ? '<p class="fine">주기는 "매주 수요일", "매월 25일", "매월 첫 영업일"처럼 적으면 읽어요. <button class="lnk" type="button" data-act="go" data-v="2">업무 단계에서 고치기</button></p>' : ''}`;
+}
+
 function renderPreview() {
   secNo = 0;
   const K = KINDS[S.kind], iss = issues(), warn = iss.filter(x => x[0] === 'w').length;
@@ -475,7 +610,7 @@ function renderPreview() {
   let no = 0;
   const tk = t => { no++; const st = t.steps.filter(s => s.what), sub = t.type === 'project' ? [t.status, t.due && fmtD(t.due) + ' 마감'] : t.type === 'request' ? [t.trigger && t.trigger + '로 요청', t.time, t.cycle] : [t.cycle, t.time && '약 ' + t.time, t.trigger && t.trigger + ' 시작'];
     return `<div class="tk"><h3><span>${no}</span>${esc(t.name) || '이름 없는 업무'}${t.urgent ? '<span class="kk">꼭</span>' : ''}</h3><div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
-      ${t.type === 'project' && t.next ? `<div class="tip"><b>바로 다음 할 일</b>${esc(t.next)}</div>` : ''}
+      ${t.type === 'project' && t.next ? `<div class="tip"><b>바로 다음 할 일</b>${esc(t.next)}</div>` : ''}${t.type === 'project' && t.block ? `<div class="kv"><b>막힌 점</b>${esc(t.block)}</div>` : ''}
       ${st.length ? `<div class="fig">${flow(st)}</div><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</span></div>`).join('')}</div>` : t.type === 'project' ? '' : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
       ${t.tip ? `<div class="tip"><b>막히기 쉬운 점</b>${esc(t.tip)}</div>` : ''}${t.exc ? `<div class="kv"><b>예외 상황</b>${esc(t.exc)}</div>` : ''}${t.loc ? `<div class="kv"><b>자료 위치</b>${esc(t.loc)}</div>` : ''}</div>`; };
   $('doc').innerHTML = `
@@ -485,10 +620,14 @@ function renderPreview() {
     <div class="dtools"><button type="button" class="ghost" data-fold="open">모두 펼치기</button><button type="button" class="ghost" data-fold="close">모두 접기</button></div>
     ${dsec('must', must.length && (S.kind === '퇴사' || S.kind === '부서 이동' ? '먼저 챙길 일' : '자리를 비운 동안 꼭 처리할 일'), `${must.length}개`, `<div class="must">${must.map(t => `<div><span>${esc(t.name)}</span><span>${esc(whenOf(t))}</span></div>`).join('')}</div>`)}
     ${dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>')}
+    ${vizOn('cal') ? dsec('cal', S.kind === '퇴사' || S.kind === '부서 이동' ? '넘긴 뒤 4주 일정' : '자리 비운 동안 일정', S.d1 ? '' : K.d1 + ' 필요', calHTML(calData())) : ''}
+    ${vizOn('board') ? dsec('board', boardHTML() && '진행 중인 일 상태판', '', boardHTML()) : ''}
     ${Object.entries(TYPES).map(([k, v]) => { const g = tasks.filter(t => t.type === k); return dsec('t-' + k, g.length && v.group, `${g.length}개`, g.map(tk).join('')); }).join('')}
     ${dsec('people', people.length && '누구에게 물어보면 되나요', `${people.length}명`, `<div class="ppl">${people.map(p => `<div><b style="font-weight:600">${esc(p.name)}</b>${p.role ? ' · ' + esc(p.role) : ''}<small>${esc(p.when)}</small></div>`).join('')}</div>`)}
+    ${vizOn('people') ? (() => { const h = matrixHTML(matrix()); return dsec('mx', h && '업무별로 엮인 사람', '', h); })() : ''}
     ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템</th><th>아이디</th><th>권한 받는 방법</th><th>비밀번호</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.id || '-')}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td><td style="white-space:normal;text-align:left">${esc(a.pw || '-')}</td></tr>`).join('')}</tbody></table>`)}
     ${dsec('memo', S.memo.trim() && '그 밖에 알아둘 것', '', `<p class="memo">${esc(S.memo)}</p>`)}
+    ${vizOn('hand') ? (() => { const h = handHTML(); return dsec('hand', h && '인수 확인표', (() => { const r = handRows(), H = S.hand || {}; return r.filter(([k]) => (H[k] || []).filter(Boolean).length === 3).length + ' / ' + r.length; })(), h); })() : ''}
     <div class="sign"><div><i></i>인계자 ${esc(S.from)}</div><div><i></i>${K.to} ${esc(S.to)}</div><div><i></i>확인</div></div>`;
   if (CK) brk(CK); brk($('doc'));
   $('pvSum').textContent = `업무 ${tasks.length}개 · ` + (warn ? `점검 ${warn}개 남음` : '빠진 곳 없음');
@@ -504,12 +643,14 @@ const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('o
 const all = () => { renderEditor(); renderPreview(); $('editor').querySelectorAll('.guide').forEach(brk); };
 
 $('editor').addEventListener('input', e => {
-  const el = e.target, k = el.dataset.k; if (!k) return;
+  const el = e.target;
+  if (el.dataset.viz) { S.viz = Object.assign({}, S.viz, { [el.dataset.viz]: el.checked }); isSample = false; save(); renderPreview(); return; }
+  const k = el.dataset.k; if (!k) return;
   set(k, el.type === 'checkbox' ? el.checked : el.value); isSample = false; save();
   if (el.type === 'checkbox') { all(); return; }
   renderPreview();
   const m = k.match(/^tasks\.(\d+)\./);
-  if (m) { const d = el.closest('details.task'), t = S.tasks[+m[1]]; d.querySelector('.tn').textContent = t.name || '이름 없는 업무'; d.querySelector('.ts').textContent = sumText(t); }
+  if (m) { const d = el.closest('details.task'), t = S.tasks[+m[1]]; d.querySelector('.tn').textContent = t.name || '이름 없는 업무'; d.querySelector('.ts').textContent = sumText(t); const c = d.querySelector('.cyc'); if (c && /\.cycle$/.test(k)) c.innerHTML = cycHint(t.cycle); }
   if (/^people\.\d+\.name$/.test(k)) $('owners').innerHTML = ['나', ...S.people.map(p => p.name).filter(Boolean)].map(o => `<option value="${esc(o)}">`).join('');
 });
 $('editor').addEventListener('toggle', e => { if (e.target.matches('details.task') && e.target.open) openTask = +e.target.dataset.i; }, true);
@@ -555,10 +696,12 @@ function toMd() {
   });
   const pp = S.people.filter(p => p.name); if (pp.length) { L.push('', '## 관계자'); pp.forEach(p => L.push(`- ${[p.name, p.role, p.when].filter(Boolean).join(' · ')}`)); }
   const ac = S.accounts.filter(a => a.sys); if (ac.length) { L.push('', '## 계정·권한'); ac.forEach(a => L.push(`- ${a.sys}: ${[a.id, a.how, a.pw && '비밀번호 ' + a.pw].filter(Boolean).join(' · ')}`)); }
+  if (vizOn('cal')) { const c = calData(); if (c.start && (c.ev.length || c.daily.length)) { L.push('', '## 일정'); c.daily.forEach(x => L.push(`- 평일마다: ${x.t.name}`)); c.ev.forEach(e => L.push(`- ${md(e.d)}(${DOW[e.d.getDay()]}) ${e.name}`)); } }
+  const hr = handRows(); if (vizOn('hand') && hr.length) { L.push('', '## 인수 확인'); hr.forEach(([k, n]) => { const a = (S.hand || {})[k] || []; L.push(`- [${a.filter(Boolean).length === 3 ? 'x' : ' '}] ${n} (${HCOL.filter((c, j) => a[j]).join(', ') || '아직'})`); }); }
   if (S.memo.trim()) L.push('', '## 그 밖에 알아둘 것', S.memo.trim());
   return L.join('\n') + '\n';
 }
-const TKEY = { '주기': 'cycle', '얼마나 자주': 'cycle', '빈도': 'cycle', '걸리는 시간': 'time', '소요 시간': 'time', '처리 기한': 'time', '시작 신호': 'trigger', '요청이 오는 곳': 'trigger', '요청 경로': 'trigger', '지금 상태': 'status', '상태': 'status', '현황': 'status', '진행 상황': 'status', '마감': 'due', '마감일': 'due', '기한': 'due', '바로 다음 할 일': 'next', '다음 할 일': 'next', '다음 단계': 'next', '막히기 쉬운 점': 'tip', '주의': 'tip', '주의사항': 'tip', '주의할 점': 'tip', '팁': 'tip', '참고': 'tip', '예외 상황': 'exc', '예외': 'exc', '자료 위치': 'loc', '자료': 'loc', '파일 위치': 'loc', '위치': 'loc', '경로': 'loc' };
+const TKEY = { '막힌 점': 'block', '걸림돌': 'block', '주기': 'cycle', '얼마나 자주': 'cycle', '빈도': 'cycle', '걸리는 시간': 'time', '소요 시간': 'time', '처리 기한': 'time', '시작 신호': 'trigger', '요청이 오는 곳': 'trigger', '요청 경로': 'trigger', '지금 상태': 'status', '상태': 'status', '현황': 'status', '진행 상황': 'status', '마감': 'due', '마감일': 'due', '기한': 'due', '바로 다음 할 일': 'next', '다음 할 일': 'next', '다음 단계': 'next', '막히기 쉬운 점': 'tip', '주의': 'tip', '주의사항': 'tip', '주의할 점': 'tip', '팁': 'tip', '참고': 'tip', '예외 상황': 'exc', '예외': 'exc', '자료 위치': 'loc', '자료': 'loc', '파일 위치': 'loc', '위치': 'loc', '경로': 'loc' };
 function fromMd(text) {
   const R = blank(); R.tasks = []; R.people = [];
   let sec = 'info', cur = null, lastStep = null;
@@ -654,6 +797,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('io').h
 
 $('print').addEventListener('click', () => { try { window.print(); } catch (e) { toast('이 화면에서는 인쇄가 막혀 있어요'); } });
 $('doc').addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('.dsec')) return; d.open ? closedSec.delete(d.dataset.s) : closedSec.add(d.dataset.s); }, true);
+$('doc').addEventListener('change', e => { const c = e.target.closest('[data-hand]'); if (!c) return; S.hand = Object.assign({}, S.hand); const a = (S.hand[c.dataset.hand] || [false, false, false]).slice(); a[+c.dataset.j] = c.checked; S.hand[c.dataset.hand] = a; isSample = false; save(); renderPreview(); if (step === 5) renderEditor(); });
 $('doc').addEventListener('click', e => { const b = e.target.closest('[data-fold]'); if (!b) return; document.querySelectorAll('#doc .dsec').forEach(d => { d.open = b.dataset.fold === 'open'; }); });
 let printClosed = null;
 addEventListener('beforeprint', () => { printClosed = new Set(closedSec); document.querySelectorAll('#doc .dsec').forEach(d => d.open = true); });
