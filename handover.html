@@ -307,6 +307,34 @@ table.hand td.noprint{width:32px;padding-right:0}
 .kv ul{margin:2px 0 0;padding-left:18px}.kv ul li{margin:2px 0}
 .cadd input[type=date]{flex:0 0 170px}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
+
+/* ---------- 인쇄·PDF: A4에 맞춰 깔끔하게 ---------- */
+@page{size:A4;margin:16mm 14mm 18mm}
+@media print{
+  :root,:root[data-theme]{color-scheme:light!important}
+  html,body{background:#fff!important}
+  body{font-size:10.5pt;line-height:1.55}
+  .split,.pvmode,.fpop,.hv,.intro,.crash{display:none!important}
+  .preview{position:static!important;max-height:none!important;overflow:visible!important;padding:0!important;width:auto!important;max-width:none!important;margin:0!important}
+  .doc{padding:0!important;border:0!important;box-shadow:none!important;font-size:10.5pt}
+  .doc h1{font-size:20pt}
+  .dsec{border:0!important;border-top:1.5pt solid #1c1c1c!important;border-radius:0!important;margin-top:18pt!important;overflow:visible!important;background:none!important}
+  .dsec>summary{background:none!important;padding:6pt 0 4pt!important;min-height:0!important;font-size:13pt;border-bottom:0!important;break-after:avoid;page-break-after:avoid}
+  .dsec .dm svg{display:none}
+  .dbody{padding:4pt 0 0!important}
+  .tk{break-inside:auto!important;margin-top:8pt!important;padding-top:8pt!important}
+  .tk .sub,.tk .tkm{break-after:avoid;page-break-after:avoid}
+  .fig,.must,.ppl div,.pw-p,.cal-w,.sl>div,tr,.tip,.kv{break-inside:avoid;page-break-inside:avoid}.vfig{break-inside:auto!important}.vfig figcaption{break-after:avoid}
+  .fig,.vfig{border:0.75pt solid #bbb!important;border-radius:4pt!important;background:#fff!important;margin-top:8pt!important}
+  .fig figcaption,.vfig figcaption{padding:5pt 8pt!important;font-size:9pt}
+  .fig figcaption span{display:none}
+  .fig svg{max-width:100%!important;height:auto!important}
+  .flow .fb rect{fill:#fff!important}
+  .vfig{padding:0 8pt 8pt!important}.vfig figcaption{margin:0 -8pt 8pt!important}
+  .tip{background:#f3f1ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table{font-size:9.5pt}
+  .sign{break-inside:avoid;margin-top:28pt}
+}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
 <section class="preview" id="preview" aria-label="인수인계서 미리보기">
