@@ -272,6 +272,8 @@ figure{margin:0}
 @media(max-width:560px){.vz-top{grid-template-columns:1fr}.vex{margin:0 16px 12px 52px}.vz-p{flex-wrap:wrap;padding-left:52px;row-gap:6px}.vz-p select{width:100%}}
 .vz-p b{white-space:nowrap}.vz .vex b{display:inline;font-size:11px}
 .vex-r.three{grid-template-columns:minmax(0,1fr) 3em 3.6em}.vex-r.three span{color:var(--ink)}.vex-r.three.head em{font-size:10px}.vex svg{display:block;color:var(--ink2)}
+.tk .tkm{font-size:14px;color:var(--ink2);margin-bottom:4px}.tk .tkm .kk{margin-left:0}
+.dbody>.vfig{margin-top:20px}.dbody>.vfig:first-child{margin-top:0}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
 <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="작성 칸과 미리보기 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
@@ -530,8 +532,8 @@ const GRP = { must: 2, sum: 2, 't-routine': 2, 't-request': 2, 't-project': 2, p
 const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function dsec(id, title, meta, body) {
   if (!title) return '';
-  const g = GRP[id] || 0; GCNT[g] = (GCNT[g] || 0) + 1; const no = `${g}-${GCNT[g]}`; secNo++; SECS.push({ id, title, no });
-  return `<details class="dsec" data-s="${id}" ${closedSec.has(id) ? '' : 'open'}><summary><span class="dt"><span class="dno">${no}</span>${esc(title)}</span><span class="dm">${esc(meta)}${CHEV}</span></summary><div class="dbody">${body}</div></details>`;
+  const no = id.startsWith('task-') ? '2-' + id.slice(5) : String(GRP[id] || ''); secNo++; SECS.push({ id, title, no });
+  return `<details class="dsec" data-s="${id}" ${closedSec.has(id) ? '' : 'open'}><summary><span class="dt"><span class="dno">${no}</span>${esc(title)}</span><span class="dm">${esc(meta)}${CHEV}</span></summary><div class="dbody">${body}${figsFor(id)}</div></details>`;
 }
 
 /* ---------- 시각화 추가: 일정표 · 관계자 표 · 인수 확인표 · 상태판 ---------- */
@@ -653,31 +655,26 @@ const VEX = {
   hand: `<div class="vex-r hand head"><span></span><em>같이</em><em>혼자</em><em>넘겨받음</em></div><div class="vex-r hand"><span>월간 정산</span><i class="on"></i><i class="on"></i><i></i></div><div class="vex-r hand"><span>쇼핑몰 어드민</span><i class="on"></i><i></i><i></i></div>`
 };
 function vizCard(k) {
-  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div>${v.fixed ? `<div class="vz-p">들어가는 곳 · ${v.fixed}</div>` : `<label class="vz-p">${(() => { const x = SECS.find(z => z.id === (k === 'people' ? 'mx' : k)); return x && vizOn(k) ? `문서에서 <b>${x.no}</b> · ` : ''; })()}넣을 위치<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${Object.keys(VPOS).map(pk => `<option value="${pk}" ${vpos(k) === pk ? 'selected' : ''}>${esc(slotLabel(pk))}</option>`).join('')}</select></label>`}</div>`; }
+  const v = VIZ[k]; const [st, lv] = vizStat(k); return `<div class="vz"><div class="vz-top"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><div class="vex" aria-hidden="true"><div class="vex-t">예시</div>${VEX[k]}</div></div>${v.fixed ? `<div class="vz-p">들어가는 곳 · ${v.fixed}</div>` : `<label class="vz-p">넣을 곳<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${SECS_LAST.map(x => `<option value="${x.id}" ${vpos(k) === x.id ? 'selected' : ''}>${esc(x.no + ' ' + x.title)} 안</option>`).join('')}</select></label>`}</div>`; }
 const vizBox = (ks, note) => `<div class="vadd"><div class="vadd-h">그림·표 넣기 <span>${note}</span></div><div class="vzs">${[].concat(ks).map(vizCard).join('')}</div></div>`;
-function vizStep() {
-  return `
-    <p class="guide">업무 흐름도 말고도 문서에 넣을 그림·표를 골라요. 이미 적은 내용으로 만들어지고, 넣을 위치도 정할 수 있어요.</p>
-    <div class="vzs">${Object.entries(VIZ).map(([k, v]) => { const [st, lv] = vizStat(k); return `<div class="vz"><label class="vz-l"><input type="checkbox" data-viz="${k}" ${vizOn(k) ? 'checked' : ''}><span><b>${v.name}</b><span>${v.desc}</span><small class="${lv === 2 ? 'w' : lv === 1 ? 'm' : ''}">${esc(st)}</small></span></label><label class="vz-p">${(() => { const x = SECS.find(z => z.id === (k === 'people' ? 'mx' : k)); return x && vizOn(k) ? `문서에서 <b>${x.no}</b> · ` : ''; })()}넣을 위치<select data-vpos="${k}" ${vizOn(k) ? '' : 'disabled'}>${Object.keys(VPOS).map(pk => `<option value="${pk}" ${vpos(k) === pk ? 'selected' : ''}>${esc(slotLabel(pk))}</option>`).join('')}</select></label></div>`; }).join('')}</div>
-    ${calData().miss.length ? '<p class="fine">주기는 "매주 수요일", "매월 25일", "매월 첫 영업일"처럼 적으면 읽어요. <button class="lnk" type="button" data-act="go" data-v="2">업무 단계에서 고치기</button></p>' : ''}`;
-}
 
 
-const VPOS = { top: '한눈에 보기 다음', tasks: '업무 다음', people: '관계자 다음', end: '맨 끝 · 서명 앞' };
-const VDEF = { cal: 'top', people: 'people', hand: 'end' };
-const vpos = k => (S.vpos && VPOS[S.vpos[k]]) ? S.vpos[k] : VDEF[k];
-function vizSec(k) {
+const VDEF = { cal: 'sum', people: 'people', hand: 'acc' };
+let PLACED = new Set();
+const vpos = k => { const has = id => !SECS_LAST.length || SECS_LAST.some(x => x.id === id); const want = S.vpos && S.vpos[k]; if (want && has(want)) return want; if (has(VDEF[k])) return VDEF[k]; return SECS_LAST.length ? SECS_LAST[SECS_LAST.length - 1].id : VDEF[k]; };
+let SECS_LAST = [];
+function vizFig(k) {
   const K = KINDS[S.kind];
-  if (k === 'cal') return vizOn('cal') ? dsec('cal', S.kind === '퇴사' || S.kind === '부서 이동' ? '넘긴 뒤 4주 일정' : '자리 비운 동안 일정', S.d1 ? '' : K.d1 + ' 필요', vf('일정표', calHTML(calData()))) : '';
-  if (k === 'people') return vizOn('people') ? (() => { const h = matrixHTML(matrix()); return dsec('mx', h && '사람별로 맡는 일', '', vf('사람별로 맡는 일', h)); })() : '';
-  if (k === 'hand') return vizOn('hand') ? (() => { const h = handHTML(); return dsec('hand', h && '인수 확인표', (() => { const r = handRows(), H = S.hand || {}; return r.filter(([k]) => (H[k] || []).filter(Boolean).length === 3).length + ' / ' + r.length; })(), vf('인수 확인표', h)); })() : '';
+  if (k === 'cal') return vf(S.kind === '퇴사' || S.kind === '부서 이동' ? '일정표 · 넘긴 뒤 4주' : '일정표 · 자리 비운 동안', calHTML(calData()));
+  if (k === 'people') { const h = matrixHTML(matrix()); return h ? vf('사람별로 맡는 일', h) : ''; }
+  if (k === 'hand') { const h = handHTML(); if (!h) return ''; const r = handRows(), H = S.hand || {}; return vf(`인수 확인표 · ${r.filter(([x]) => (H[x] || []).filter(Boolean).length === 3).length} / ${r.length} 넘겨받음`, h); }
   return '';
 }
-const slot = pos => { SECS.push({ slot: pos }); return Object.keys(VIZ).filter(k => !VIZ[k].fixed && vpos(k) === pos).map(vizSec).join(''); };
-const slotLabel = pos => { const i = SECS.findIndex(x => x.slot === pos); let j = i - 1; while (j >= 0 && SECS[j].slot) j--; const prev = j >= 0 ? SECS[j] : null, last = !SECS.slice(i + 1).some(x => !x.slot); return (prev ? `${prev.no} ${prev.title} 다음` : '맨 앞') + (pos === 'end' ? ' (맨 끝)' : ''); };
+const figsFor = id => Object.keys(VIZ).filter(k => !VIZ[k].fixed && vizOn(k) && !PLACED.has(k) && vpos(k) === id).map(k => { PLACED.add(k); return vizFig(k); }).join('');
+const leftFigs = () => Object.keys(VIZ).filter(k => !VIZ[k].fixed && vizOn(k) && !PLACED.has(k)).map(k => { PLACED.add(k); return vizFig(k); }).join('');
 
 function renderPreview() {
-  secNo = 0; SECS = []; GCNT = {};
+  secNo = 0; SECS_LAST = SECS.length ? SECS : SECS_LAST; SECS = []; GCNT = {}; PLACED = new Set();
   const K = KINDS[S.kind], iss = issues(), warn = iss.filter(x => x[0] === 'w').length;
   const ic = c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--${c})" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c === 'warn' ? '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>' : c === 'good' ? '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'}</svg>`;
   const CK = $('checks');
@@ -687,7 +684,7 @@ function renderPreview() {
   const people = S.people.filter(p => p.name), acc = S.accounts.filter(a => a.sys), must = tasks.filter(t => t.urgent);
   let no = 0;
   const tk = t => { no++; const st = t.steps.filter(s => s.what), sub = t.type === 'project' ? [t.status, t.due && fmtD(t.due) + ' 마감'] : t.type === 'request' ? [t.trigger && t.trigger + '로 요청', t.time, t.cycle] : [t.cycle, t.time && '약 ' + t.time, t.trigger && t.trigger + ' 시작'];
-    return `<div class="tk"><h3><span>${no}</span>${esc(t.name) || '이름 없는 업무'}${t.urgent ? '<span class="kk">꼭</span>' : ''}</h3><div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
+    return `<div class="tk">${t.urgent ? '<div class="tkm"><span class="kk">꼭</span> 자리를 비운 동안에도 처리해야 해요</div>' : ''}<div class="sub">${sub.filter(Boolean).map(esc).join(' · ')}</div>
       ${t.type === 'project' && t.next ? `<div class="tip"><b>바로 다음 할 일</b>${esc(t.next)}</div>` : ''}${t.type === 'project' && t.block ? `<div class="kv"><b>막힌 점</b>${esc(t.block)}</div>` : ''}
       ${st.length && vizOn('flow') ? `<figure class="fig"><figcaption>업무 흐름도 <span>칸마다 담당, 화살표는 처리 순서</span></figcaption>${flow(st)}</figure><div class="sl">${st.map((s, j) => `<div><span>${j + 1}</span><span>${esc(s.what)}<small>${esc(s.who || '나')}</small>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</span></div>`).join('')}</div>` : t.type === 'project' ? '' : '<p class="empty" style="margin-top:8px">절차가 아직 없어요</p>'}
       ${t.tip ? `<div class="tip"><b>막히기 쉬운 점</b>${esc(t.tip)}</div>` : ''}${t.exc ? `<div class="kv"><b>예외 상황</b>${esc(t.exc)}</div>` : ''}${t.loc ? `<div class="kv"><b>자료 위치</b>${esc(t.loc)}</div>` : ''}</div>`; };
@@ -699,16 +696,13 @@ function renderPreview() {
     <div class="dtools"><button type="button" class="ghost" data-fold="open">모두 펼치기</button><button type="button" class="ghost" data-fold="close">모두 접기</button></div>
     ${dsec('must', must.length && (S.kind === '퇴사' || S.kind === '부서 이동' ? '먼저 챙길 일' : '자리를 비운 동안 꼭 처리할 일'), `${must.length}개`, `<div class="must">${must.map(t => `<div><span>${esc(t.name)}</span><span>${esc(whenOf(t))}</span></div>`).join('')}</div>`)}
     ${vizOn('sum') ? dsec('sum', '한눈에 보기', `업무 ${tasks.length}개`, tasks.length ? `<table><thead><tr><th>업무</th><th>종류</th><th>주기 · 기한</th></tr></thead><tbody>${tasks.map(t => `<tr><td>${esc(t.name) || '이름 없는 업무'}</td><td>${TYPES[t.type].label}</td><td>${esc(whenOf(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">왼쪽에 업무를 적으면 여기에 정리돼요</p>') : ''}
-    ${slot('top')}
-    ${Object.entries(TYPES).map(([k, v]) => { const g = tasks.filter(t => t.type === k); return dsec('t-' + k, g.length && v.group, `${g.length}개`, g.map(tk).join('')); }).join('')}
-    ${slot('tasks')}
+    ${tasks.map(t => dsec('task-' + (S.tasks.indexOf(t) + 1), t.name || '이름 없는 업무', TYPES[t.type].label, tk(t))).join('')}
     ${dsec('people', people.length && '누구에게 물어보면 되나요', `${people.length}명`, `<div class="ppl">${people.map(p => `<div><b style="font-weight:600">${esc(p.name)}</b>${p.role ? ' · ' + esc(p.role) : ''}<small>${esc(p.when)}</small></div>`).join('')}</div>`)}
-    ${slot('people')}
     ${dsec('acc', acc.length && '계정·권한', `${acc.length}개`, `<table><thead><tr><th>시스템</th><th>아이디</th><th>권한 받는 방법</th><th>비밀번호</th></tr></thead><tbody>${acc.map(a => `<tr><td>${esc(a.sys)}</td><td style="white-space:normal;text-align:left">${esc(a.id || '-')}</td><td style="white-space:normal;text-align:left">${esc(a.how)}</td><td style="white-space:normal;text-align:left">${esc(a.pw || '-')}</td></tr>`).join('')}</tbody></table>`)}
     ${dsec('memo', S.memo.trim() && '그 밖에 알아둘 것', '', `<p class="memo">${esc(S.memo)}</p>`)}
-    ${slot('end')}
+    ${leftFigs()}
     <div class="sign"><div><i></i>인계자 ${esc(S.from)}</div><div><i></i>${K.to} ${esc(S.to)}</div><div><i></i>확인</div></div>`;
-  if (CK) brk(CK); brk($('doc'));
+  SECS_LAST = SECS.slice(); if (CK) brk(CK); brk($('doc'));
   $('pvSum').textContent = `업무 ${tasks.length}개 · ` + (warn ? `점검 ${warn}개 남음` : '빠진 곳 없음');
 }
 
@@ -743,7 +737,7 @@ const all = () => {
 $('editor').addEventListener('input', e => {
   const el = e.target;
   if (el.dataset.viz) { S.viz = Object.assign({}, S.viz, { [el.dataset.viz]: el.checked }); isSample = false; save(); all(); return; const sel = el.closest('.vz').querySelector('select'); if (sel) sel.disabled = !el.checked; return; }
-  if (el.dataset.vpos) { S.vpos = Object.assign({}, S.vpos, { [el.dataset.vpos]: el.value }); isSample = false; save(); all(); const d = document.querySelector(`#doc [data-s="${el.dataset.vpos === 'people' ? 'mx' : el.dataset.vpos}"]`); if (d && innerWidth > 1000) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  if (el.dataset.vpos) { S.vpos = Object.assign({}, S.vpos, { [el.dataset.vpos]: el.value }); isSample = false; save(); all(); const d = document.querySelector(`#doc [data-s="${el.value}"]`); if (d && innerWidth > 1000) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   const k = el.dataset.k; if (!k) return;
   set(k, el.type === 'checkbox' ? el.checked : el.value); isSample = false; save();
   if (el.type === 'checkbox') { all(); return; }
