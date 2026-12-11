@@ -131,6 +131,7 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(-
 .dc.rt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;cursor:default}.dc.rt label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;cursor:pointer}
 .rx{align-self:start;width:36px;height:36px;margin-top:-6px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:var(--ink3);cursor:pointer}.rx:hover{color:var(--ink);background:var(--sunk)}
 .radd{display:flex;gap:8px;margin-top:14px}#retReset{margin-top:12px}.radd input{flex:1;height:46px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:16px}
+.dc .lk{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:8px;font-size:14px}.dc .lk a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--field)}.dc .lk a:hover{text-decoration-color:var(--ink)}.dc .lk em{font-style:normal;color:var(--ink3);font-size:13px}
 @media(max-width:600px){.tabs{gap:0}.tabs button{font-size:15px;letter-spacing:-.3px}.tabs small{margin-left:3px}}
 @media(max-width:400px){.tabs button{font-size:14px}.tabs .lgt{display:none}}
 @media(max-width:900px){.tool{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
@@ -406,16 +407,16 @@ function docs(r) {
   B.push(['sajik', self ? '사직서 사본' : '사직서·권고사직 확인서 사본', self ? '정당한 사유가 있다면 사유를 구체적으로 적고 사본을 남겨요.' : '사유가 "개인 사정"이 아니라 ' + (reason === 'advised' ? '권고사직' : '계약기간 만료') + '으로 적혔는지 확인하고 사본을 받아요.', '회사 인사팀', !self]);
   if (!self || r.okPaid) B.push(['ijik', '이직확인서 제출 요청', '실업급여를 받으려면 회사가 고용센터에 이직확인서를 내야 해요. 상실 사유가 맞게 들어갔는지 꼭 물어봐요.', '회사 인사팀 → 고용센터', !self]);
   if (self) B.push(['proof', '정당한 사유 증빙', '임금이 밀린 내역, 회사 이전·통근 시간 증빙, 괴롭힘 신고 기록처럼 자진퇴사라도 실업급여를 받을 근거를 모아요.', '본인이 준비', true]);
-  B.push(['career', '경력증명서', '재취업 때 거의 항상 내요. 퇴사 후에도 요청할 수 있지만 나가기 전에 받아 두는 게 편해요.', '회사 인사팀', false]);
+  B.push(['career', '경력증명서', '재취업 때 거의 항상 내요. 퇴사 후에도 요청할 수 있지만 나가기 전에 받아 두는 게 편해요. 회사가 발급해 주기 어렵다면 고용24의 통합경력증명서로 대신할 수 있어요.', '회사 인사팀', false, [['고용24 통합경력증명서', 'https://www.work24.go.kr']], '통합경력증명']);
   B.push(['wage', '최근 3개월 급여명세서', '퇴직금·실업급여 금액이 맞는지 확인하는 근거예요.', '회사 급여 담당', false]);
-  B.push(['tax', '근로소득 원천징수영수증', '재취업한 회사 연말정산이나 5월 종합소득세 신고에 필요해요.', '회사 급여 담당', false]);
+  B.push(['tax', '근로소득 원천징수영수증', '재취업한 회사 연말정산이나 5월 종합소득세 신고에 필요해요. 회사가 신고한 뒤에는 홈택스에서 직접 뗄 수도 있어요.', '회사 급여 담당', false, [['홈택스', 'https://www.hometax.go.kr']], '지급명세서 등 제출내역']);
   B.push(['contract', '근로계약서 사본', reason === 'contract' ? '계약기간이 끝난 퇴사라는 걸 보여 주는 근거예요.' : '근로조건과 퇴직금 기준을 확인할 때 써요.', '회사 인사팀', reason === 'contract']);
   if (r.lv) B.push(['leave', '연차 사용 내역', '남은 연차 수당이나 당겨 쓴 연차 정산이 맞는지 확인해요.', '회사 근태 시스템', false]);
   if (r.sev > 0) B.push(['sev', '퇴직금 산정 내역 · IRP 계좌', '평균임금과 근속일로 계산한 내역을 받고, 55세 미만이면 IRP 계좌를 미리 알려 줘요.', '회사 급여 담당 · 은행·증권사', true]);
-  if (r.I2.n || r.paid < 220) A.push(['ei', '고용보험 피보험자격 이력내역서', '다닌 회사와 가입 기간을 확인해요. 유급일 180일이 아슬아슬하거나 여러 회사를 합칠 때 특히 필요해요.', '고용24 · 정부24', r.paid < 220]);
-  A.push(['hi', '건강보험 자격득실확인서', '직장가입이 끝나고 지역가입으로 바뀌었는지 확인해요.', '건강보험공단 · 정부24', false]);
-  if (r.ok) A.push(['bank', '신분증 · 본인 명의 통장', '실업급여를 받을 계좌가 필요해요. 고용센터 방문이나 고용24 신청 때 준비해요.', '본인', false]);
-  const row = ([id, t, p, where, key]) => `<label class="dc${docDone[id] ? ' done' : ''}"><input type="checkbox" data-doc="${id}" ${docDone[id] ? 'checked' : ''}><span><b>${t}${key ? '<span class="must">꼭</span>' : ''}</b><p>${p}</p><small>받는 곳 · ${where}</small></span></label>`;
+  if (r.I2.n || r.paid < 220) A.push(['ei', '고용보험 피보험자격 이력내역서', '다닌 회사와 가입 기간을 확인해요. 유급일 180일이 아슬아슬하거나 여러 회사를 합칠 때 특히 필요해요.', '정부24 · 근로복지공단', r.paid < 220, [['정부24', 'https://www.gov.kr'], ['근로복지공단 토탈서비스', 'https://total.comwel.or.kr']], '고용보험 피보험자격 이력내역서']);
+  A.push(['hi', '건강보험 자격득실확인서', '직장가입이 끝나고 지역가입으로 바뀌었는지 확인해요.', '건강보험공단 · 정부24', false, [['정부24', 'https://www.gov.kr'], ['국민건강보험공단', 'https://www.nhis.or.kr']], '건강보험 자격득실확인서']);
+  if (r.ok) A.push(['bank', '신분증 · 본인 명의 통장', '실업급여를 받을 계좌가 필요해요. 고용센터 방문이나 고용24 신청 때 준비해요.', '본인', false, [['고용24 실업급여', 'https://www.work24.go.kr']]]);
+  const row = ([id, t, p, where, key, links, q]) => `<label class="dc${docDone[id] ? ' done' : ''}"><input type="checkbox" data-doc="${id}" ${docDone[id] ? 'checked' : ''}><span><b>${t}${key ? '<span class="must">꼭</span>' : ''}</b><p>${p}</p><small>받는 곳 · ${where}</small>${links ? `<span class="lk">${links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} 열기 ↗</a>`).join('')}${q ? `<em>검색창에 "${q}"</em>` : ''}</span>` : ''}</span></label>`;
   const left = [...B, ...A].filter(x => !docDone[x[0]]).length;
   $('docsN').textContent = (left + retLeft()) || '';
   return `<div class="dg"><span>퇴사 전 회사에서 받기</span><span>${B.filter(x => docDone[x[0]]).length} / ${B.length}</span></div>${B.map(row).join('')}
