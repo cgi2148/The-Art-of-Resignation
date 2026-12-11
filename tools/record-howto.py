@@ -11,7 +11,7 @@ FONT_CSS = "".join(
 OVERLAY_CSS = """
 #vc{position:fixed;left:0;top:0;width:24px;height:24px;z-index:99999;pointer-events:none;transform:translate(-3px,-2px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 #vr{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #b3261e;z-index:99998;pointer-events:none;opacity:0}
-#vcap{position:fixed;left:50%;transform:translateX(-50%);bottom:VB;z-index:99997;pointer-events:none;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 20px 12px 12px;border-radius:999px;background:#1c1c1c;color:#fcfbf8;font:600 VFpx/1.35 'IBM Plex Sans KR',sans-serif;letter-spacing:-.3px;box-shadow:0 10px 30px rgba(0,0,0,.25);word-break:keep-all;transition:opacity .2s}
+#vcap{position:fixed;left:50%;transform:translateX(-50%);bottom:VB;z-index:99997;pointer-events:none;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px 20px 12px 12px;border-radius:22px;background:#1c1c1c;color:#fcfbf8;font:600 VFpx/1.35 'IBM Plex Sans KR',sans-serif;letter-spacing:-.3px;box-shadow:0 10px 30px rgba(0,0,0,.25);word-break:keep-all;transition:opacity .2s}
 #vcap b{flex:none;width:VNpx;height:VNpx;border-radius:50%;background:#fcfbf8;color:#1c1c1c;display:inline-flex;align-items:center;justify-content:center;font-size:VSpx}
 #vcap.off{opacity:0}
 #vhl{position:fixed;z-index:99996;pointer-events:none;border:2.5px solid #b3261e;border-radius:14px;box-shadow:0 0 0 6px rgba(179,38,30,.12);opacity:0}
@@ -32,8 +32,8 @@ class Rec:
     def setup(self):
         land = self.mode == "land"
         css = OVERLAY_CSS
-        for k, v in {"VB": "28px" if land else "24px", "VF": "21" if land else "17", "VN": "32" if land else "28", "VS": "15" if land else "13",
-                     "VW": "20" if land else "17", "VH": "54" if land else "38", "VP": "21" if land else "17", "VU": "21" if land else "14"}.items():
+        for k, v in {"VB": "22px" if land else "22px", "VF": "22" if land else "19", "VN": "32" if land else "30", "VS": "16" if land else "15",
+                     "VW": "20" if land else "18", "VH": "50" if land else "40", "VP": "21" if land else "18", "VU": "20" if land else "16"}.items():
             css = css.replace(k, v)
         self.p.add_style_tag(content=FONT_CSS + css)
         self.p.evaluate("""c => { for (const [id, h] of [['vc', c], ['vr', ''], ['vcap', '<b></b><span></span>'], ['vhl', ''], ['vcard', '']]) { const d = document.createElement('div'); d.id = id; d.innerHTML = h; document.body.appendChild(d); } document.getElementById('vcap').classList.add('off'); document.getElementById('vcard').style.display = 'none'; }""", CURSOR)
@@ -67,6 +67,14 @@ class Rec:
         self.p.evaluate("document.getElementById('vr').style.opacity = 0")
     def click(self, sel, dx=0.5, dy=0.5, hold=0.35):
         self.to(sel, dx, dy); self.ripple(); self.p.locator(sel).first.click(); self.p.wait_for_timeout(120); self.shot(hold)
+    def drag(self, sel, tx, ty, frames=22):
+        b = self.box(sel); x0, y0 = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
+        self.move(x0, y0); self.ripple()
+        self.p.mouse.move(x0, y0); self.p.mouse.down()
+        for i in range(1, frames + 1):
+            t = i / frames; e = t * t * (3 - 2 * t); x, y = x0 + (tx - x0) * e, y0 + (ty - y0) * e
+            self.p.mouse.move(x, y); self.cur(x, y); self.shot(1 / 30)
+        self.p.mouse.up(); self.p.wait_for_timeout(200); self.shot(0.5)
     def type(self, text, per=0.07):
         for ch in text:
             self.p.keyboard.type(ch); self.p.wait_for_timeout(15); self.shot(per)
@@ -106,75 +114,105 @@ class Rec:
         if r.returncode == 0: os.replace(tmp, out)
         return sum(d for _, d in self.items)
 
+FP = "/home/claude/vid/node_modules/flatpickr/dist"
+PD = "/home/claude/vid/node_modules/pretendard/dist/web/variable"
+def routes(c):
+    def pd(route):
+        u = route.request.url
+        if u.endswith(".css"): route.fulfill(path=f"{PD}/pretendardvariable-dynamic-subset.css", content_type="text/css")
+        else: route.fulfill(path=f"{PD}/woff2-dynamic-subset/" + u.rsplit("/", 1)[1], content_type="font/woff2")
+    c.route("https://cdn.jsdelivr.net/**", pd)
+    for n, f, t in [("flatpickr.min.css", "flatpickr.min.css", "text/css"), ("flatpickr.min.js", "flatpickr.min.js", "application/javascript"), ("l10n/ko.min.js", "l10n/ko.js", "application/javascript")]:
+        def mk(f, t):
+            def h(route): route.fulfill(path=f"{FP}/{f}", content_type=t)
+            return h
+        c.route(f"https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/{n}", mk(f, t))
+    c.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(body="", content_type="text/css"))
+    return c
+
 def ctx_for(b, mode):
-    if mode == "land": return b.new_context(viewport={"width": 1600, "height": 900}, device_scale_factor=1.2, color_scheme="light")
-    return b.new_context(viewport={"width": 432, "height": 768}, device_scale_factor=2.5, color_scheme="light", is_mobile=True, has_touch=True)
+    # 글씨가 크게 보이도록 화면을 좁게 잡고 배율을 키워 1920x1080 / 1080x1920으로 찍어요
+    if mode == "land": return routes(b.new_context(viewport={"width": 1088, "height": 612}, device_scale_factor=1920 / 1088, color_scheme="light"))
+    return routes(b.new_context(viewport={"width": 360, "height": 640}, device_scale_factor=3, color_scheme="light", is_mobile=True, has_touch=True))
 
 URL = "the-art-of-work.vercel.app"
 
 def toesa(r, mode):
     p = r.p; land = mode == "land"
     r.card("퇴사의 정석", "사용법", "받을 돈과 할 일을 한 번에 확인해요")
-    r.scroll_to("#tool", 76 if land else 68, 20); r.hold(0.3)
-    r.cap(1, "날짜는 숫자만 적으면 돼요")
-    r.click("#leave", 0.3, hold=0.2); p.wait_for_timeout(80); r.type("20261231", 0.09); r.hold(0.8)
-    r.cap(2, "여러 회사를 다녔다면 이전 회사를 더해요")
-    r.click("#addPrev", 0.3)
-    r.click("[data-p='0'][data-k='s']", 0.4, hold=0.15); p.wait_for_timeout(80); r.type("20230302", 0.07)
-    r.click("[data-p='0'][data-k='e']", 0.4, hold=0.15); p.wait_for_timeout(80); r.type("20251231", 0.07); r.hold(0.8)
-    r.scroll_to("#m3", 200 if not land else 330, 16)
-    r.cap(3, "최근 3개월 급여를 적어요")
-    r.click("#m3", 0.7, hold=0.2); p.wait_for_timeout(80); r.type("3500000"); r.hold(0.5)
-    r.cap(4, "남은 연차를 적으면 연차수당도 계산해요")
-    r.click("#annual", 0.7, hold=0.2); p.wait_for_timeout(80); r.type("5", 0.1); r.hold(0.8)
-    r.scroll_to(".seg", 160 if not land else 420, 14)
-    r.cap(5, "퇴사 사유를 골라요")
-    r.click(".seg button[data-r=contract]"); r.hold(0.6)
-    r.scroll_to(".out", 64 if not land else 76, 22)
-    r.cap(6, "받을 돈과 받는 기간이 바로 나와요")
-    r.hl("#p-money .blk"); r.hold(2.0)
-    r.scroll_to("#p-money .tip", 160 if not land else 420, 16)
-    r.hl("#p-money .tip", 6); r.hold(2.2); r.hl_off()
-    r.scroll_to(".out", 64 if not land else 76, 14)
-    r.cap(7, "일정 탭에서 할 일을 날짜로 봐요")
-    r.click("#t-sched"); r.hold(2.2)
-    r.cap(8, "더 챙길 것에서 놓친 혜택을 찾아요")
-    r.click("#t-more"); r.hold(2.4)
-    r.cap_off(); r.move(r.cx + 40, r.cy + 60, 8)
+    r.scroll_to("#tool", 64, 20); r.hold(0.3)
+    r.cap(1, "날짜는 숫자 8자리만 적어요")
+    r.click("#join", 0.3, hold=0.15); r.type("20240304", 0.07)
+    r.click("#leave", 0.3, hold=0.15); r.type("20261231", 0.07)
+    r.click("#age", 0.5, hold=0.15); r.type("29", 0.1); r.hold(0.5)
+    r.scroll_to("#m1", 150 if land else 140, 14)
+    r.cap(2, "급여가 매달 같으면 첫 칸만 적어요")
+    r.click("#m1", 0.7, hold=0.15); r.type("3200000", 0.07); r.hold(0.5)
+    r.scroll_to(".seg", 150 if land else 170, 12)
+    r.cap(3, "퇴사 사유를 골라요")
+    r.click(".seg button[data-r=advised]"); r.hold(0.6)
+    r.cap(4, "상여금·남은 연차·이전 회사는 펼쳐서 적어요")
+    r.click("#more summary", 0.2); r.hold(0.4)
+    r.click("#annual", 0.7, hold=0.15); r.type("5", 0.1); r.hold(0.6)
+    r.scroll_to(".out", 64, 22)
+    r.cap(5, "받을 돈과 받는 기간이 바로 나와요")
+    r.hl("#p-money .blk"); r.hold(2.2); r.hl_off()
+    r.cap(6, "일정 탭에서 할 일을 날짜로 봐요")
+    r.click("#t-sched"); r.hold(2.0)
+    r.cap(7, "서류·반납 탭에서 챙길 것을 체크해요")
+    r.click("#t-docs"); r.hold(0.6)
+    r.click("#p-docs .dc input >> nth=0"); r.hold(0.4)
+    r.to("#p-docs .dc .lk a"); r.hl("#p-docs .dc .lk", 6); r.hold(1.6); r.hl_off()
+    r.scroll_to("#p-docs .rt", 140 if land else 120, 22)
+    r.cap(8, "반납할 물건도 빼고 더해서 맞춰요")
+    r.click("#p-docs .rt .rx >> nth=-1"); r.hold(0.4)
+    r.scroll_to(".radd", 260 if land else 220, 10)
+    r.click("#retIn", 0.3, hold=0.15); r.type("차량 키", 0.1); r.click("#retAdd"); r.hold(1.0)
+    r.cap_off(); r.move(r.cx + 40, r.cy - 60, 8)
     r.card("퇴사의 정석", "지금 바로 써 보세요", "입력한 내용은 내 기기에만 저장돼요", URL, 2.6)
 
 def handover(r, mode):
     p = r.p; land = mode == "land"
-    r.card("인수인계의 정석", "사용법", "가이드대로 적으면 인수인계서가 완성돼요")
-    r.hold(0.3)
-    r.cap(1, "상황을 고르면 항목이 맞춰져요")
-    r.click(".seg button[data-v='육아휴직']"); r.hold(0.7)
-    r.click(".seg button[data-v='퇴사']"); r.hold(0.3)
-    r.scroll_to("details.task", 72 if land else 64, 20)
-    r.cap(2, "업무마다 누가 무엇을 하는지 적어요")
-    r.scroll_to("[data-act=addStep]", 360 if land else 300, 14)
-    r.click("[data-act=addStep]", 0.3)
-    who = "details.task .row:last-of-type input[list=owners]"
-    what = "details.task .steps .row:last-child input:not([list])"
-    r.click("details.task .steps .row:last-child input[list=owners]"); p.keyboard.press("Control+A"); r.type("이수민", 0.09)
-    r.click(what); r.type("정산 결과를 팀 채널에 공유해요", 0.05); r.hold(0.4)
+    r.card("인수인계의 정석", "사용법", "다섯 단계를 따라 적으면 인수인계서가 완성돼요")
+    if not land: r.scroll_to(".start", 40, 18)
+    r.cap(1, "상황을 고르고 시작 방법을 골라요")
+    r.click(".opt[data-v='육아휴직']"); r.hold(0.6)
+    if not land: r.scroll_to("[data-act=example]", 300, 14)
+    r.click("[data-act=example]"); r.hold(0.6)
+    r.cap(2, "위 막대로 지금 몇 단계인지 보여요")
+    r.hl(".stepnav", 6); r.hold(1.6); r.hl_off()
+    r.click(".stepnav [data-v='2']"); r.hold(0.5)
+    r.cap(3, "업무를 펼쳐 누가 무엇을 하는지 적어요")
+    if not land: r.scroll_to("details.task", 80, 16)
+    r.click("details.task >> nth=0 >> summary", 0.3); r.hold(0.4)
+    r.scroll_to("details.task[open] [data-act=addStep]", 320 if land else 300, 18)
+    r.click("details.task[open] [data-act=addStep]", 0.3)
+    r.click("details.task[open] .steps .row:last-child input[list=owners]"); p.keyboard.press("Control+A"); r.type("이수민", 0.09)
+    r.click("details.task[open] .steps .row:last-child input[data-k$='.what']"); r.type("정산 결과를 공유해요", 0.06); r.hold(0.5)
     if land:
-        r.scroll_to("#doc .fig", 90, 22, ".preview")
-        r.cap(3, "적는 대로 흐름도가 그려져요"); r.hl("#doc .fig"); r.hold(2.6); r.hl_off()
-        r.scroll(0, 16, ".preview")
-        r.cap(4, "빠진 곳은 넘기기 전에 점검해 줘요"); r.hl("#checks"); r.hold(2.4); r.hl_off()
+        r.scroll_to("#doc [data-s='task-1'] .fig", 70, 22, ".preview")
+        r.cap(4, "흐름도 상자를 끌면 담당이 바뀌어요")
+        lanes = p.evaluate("() => { const s = document.querySelector(\"#doc svg.flow[data-ti='0']\"), r = s.getBoundingClientRect(), vb = s.viewBox.baseVal, cw = +s.dataset.cw; return [r.left, r.top, r.width / vb.width, cw] }")
+        b = r.box("#doc svg.flow[data-ti='0'] .fb >> nth=0")
+        r.drag("#doc svg.flow[data-ti='0'] .fb >> nth=0", lanes[0] + lanes[3] * 1.5 * lanes[2], b["y"] + b["height"] / 2)
+        r.hold(1.2)
+        r.cap(5, "상자를 누르면 바로 고칠 수 있어요")
+        r.click("#doc svg.flow[data-ti='0'] .fb >> nth=1"); r.hold(1.6)
+        r.click(".fpop .fp-x"); r.hold(0.3)
+        r.scroll_to("#doc .vfig", 70, 22, ".preview")
+        r.cap(6, "일정표와 확인표도 자동으로 만들어져요"); r.hl("#doc .vfig", 4); r.hold(2.2); r.hl_off()
+        n = 7
     else:
-        r.scroll_to("#pvToggle", 180, 26)
-        r.cap(3, "미리보기를 펼쳐 완성본을 봐요")
+        r.scroll_to("#pvToggle", 200, 26)
+        r.cap(4, "미리보기를 펼쳐 완성본을 봐요")
         r.click("#pvToggle", 0.85); r.hold(0.4)
-        r.scroll_to("#checks", 70, 16)
-        r.cap(4, "빠진 곳은 넘기기 전에 점검해 줘요"); r.hl("#checks"); r.hold(2.2); r.hl_off()
-        r.scroll_to("#doc .fig", 90, 26)
-        r.cap(5, "적는 대로 흐름도가 그려져요"); r.hl("#doc .fig"); r.hold(2.4); r.hl_off()
-    n = 5 if land else 6
-    r.cap(n, "노션으로 내보내고, 노션 메모도 가져와요")
-    r.click("#ioOpen"); r.hold(1.6)
-    r.click("[data-tab=import]"); r.hold(1.6)
+        r.scroll_to("#doc .vfig", 70, 26)
+        r.cap(5, "일정표와 흐름도가 자동으로 만들어져요"); r.hl("#doc .vfig", 4); r.hold(1.8); r.hl_off()
+        r.scroll_to("#doc .fig", 70, 26); r.hl("#doc .fig", 4); r.hold(1.8); r.hl_off()
+        r.scroll(0, 26)
+        n = 6
+    r.cap(n, "노션으로 내보내면 흐름도와 표도 같이 가요")
+    r.click("#ioOpen"); r.hold(2.0)
     r.click("[data-close]", hold=0.3)
     r.cap(n + 1, "PDF로 저장해 바로 넘겨요")
     r.to("#print"); r.ripple(); r.hold(1.2)
@@ -188,7 +226,7 @@ if __name__ == "__main__":
         for w in which:
             name, mode = w.split("-")
             ctx = ctx_for(b, mode); pg = ctx.new_page()
-            pg.goto(f"file://{ROOT}/{'index' if name == 'toesa' else 'handover'}.html"); pg.wait_for_timeout(300)
+            pg.goto(f"file://{ROOT}/{'index' if name == 'toesa' else 'handover'}.html"); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
             r = Rec(pg, f"/home/claude/vid/frames-{w}", mode); r.setup()
             (toesa if name == "toesa" else handover)(r, mode)
             dur = r.encode(f"/home/claude/vid/{name}-{'web' if mode == 'land' else 'phone'}.mp4")
