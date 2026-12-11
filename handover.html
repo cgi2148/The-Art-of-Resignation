@@ -83,6 +83,14 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--in
 <section class="editor" id="editor" aria-label="인수인계서 작성"></section>
 
 <style>
+.pvbar{display:none}
+@media(max-width:1000px){
+.preview{background:var(--sunk);border-top:1px solid var(--line)}
+.pvbar{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:16px 18px;border:1px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:rgba(0,0,0,.04) 0 1px 2px}
+.pvbar b{display:block;font-size:16px;font-weight:600}.pvbar small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.pvgo{display:inline-flex;align-items:center;gap:6px;flex:none;height:36px;padding:0 14px;border-radius:6px;background:var(--btn);color:var(--btnInk);font-size:14px;font-weight:600}
+.pvgo svg{transition:transform .2s}.preview.open .pvgo svg{transform:rotate(180deg)}
+.preview:not(.open) .pvbody{display:none}.preview.open .pvbody{margin-top:16px}}
 .checks{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;background:var(--card)}
 .checks h2{font-size:15px;display:flex;justify-content:space-between}.checks h2 span{font-weight:400;font-size:13px}
 .ck{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;margin-top:8px}.ck:first-of-type{margin-top:10px}
@@ -111,11 +119,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font
 .sign{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:12px;color:var(--ink3)}.sign i{display:block;height:28px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .empty{font-size:14px;color:var(--ink3)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--btn);color:var(--btnInk);padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s,transform .2s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
-@media print{.nav,.editor,.checks,.toast,.io{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
+@media print{.pvbody{display:block!important}.nav,.editor,.checks,.toast,.io,.pvbar{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 </style>
-<section class="preview" aria-label="인수인계서 미리보기">
+<section class="preview" id="preview" aria-label="인수인계서 미리보기">
+  <button class="pvbar" type="button" id="pvToggle" aria-expanded="false" aria-controls="pvBody"><span><b>완성된 인수인계서 미리보기</b><small id="pvSum"></small></span><span class="pvgo"><span id="pvLab">전체 보기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+  <div class="pvbody" id="pvBody">
   <div class="checks" id="checks"></div>
   <article class="doc" id="doc"></article>
+  </div>
 </section>
 </main>
 <style>
@@ -332,6 +343,7 @@ function renderPreview() {
     ${S.memo.trim() ? `<h2>그 밖에 알아둘 것</h2><p class="memo">${esc(S.memo)}</p>` : ''}
     <div class="sign"><div><i></i>인계자 ${esc(S.from)}</div><div><i></i>${K.to} ${esc(S.to)}</div><div><i></i>확인</div></div>`;
   brk($('checks')); brk($('doc'));
+  $('pvSum').textContent = `업무 ${tasks.length}개 · ` + (warn ? `점검 ${warn}개 남음` : '빠진 곳 없음');
 }
 
 function parseSteps(txt) {
@@ -486,6 +498,7 @@ $('io').addEventListener('change', e => { if (e.target.id !== 'ioFile' || !e.tar
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('io').hidden) closeIO(); });
 
 $('print').addEventListener('click', () => { try { window.print(); } catch (e) { toast('이 화면에서는 인쇄가 막혀 있어요'); } });
+$('pvToggle').addEventListener('click', () => { const o = $('preview').classList.toggle('open'); $('pvToggle').setAttribute('aria-expanded', o); $('pvLab').textContent = o ? '접기' : '전체 보기'; if (o) $('preview').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 all();
 }
 </script>
