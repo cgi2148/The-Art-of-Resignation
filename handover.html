@@ -256,7 +256,7 @@ function renderEditor() {
   const K = KINDS[S.kind];
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
-  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p></div>
+  <div class="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p>${K.lead} 단계마다 담당을 적으면 오른쪽에 흐름도가 그려져요. <a href="index.html#howto" style="color:var(--ink2)">사용법 영상 보기</a></p></div>
   <div class="sample"><span>${isSample ? '예시 내용이 들어 있어요. 내 업무로 고쳐 쓰면 돼요.' : '비밀번호는 적지 말고 어디에 있는지만 적어요.'}</span><button class="btn s" type="button" data-act="clear" style="min-height:36px;background:var(--card)">${clearArm ? '한 번 더 누르면 모두 지워져요' : '처음부터 새로 쓰기'}</button></div>
   <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
   <div class="sec"><h2><span><span class="num">1</span>기본 정보</span></h2>
