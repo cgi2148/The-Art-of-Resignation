@@ -49,7 +49,7 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.8px}
 </style>
 <header class="nav"><div class="wrap">
   <nav class="brands" aria-label="서비스"><a href="index.html" aria-current="page">퇴사<span class="lg">의 정석</span></a><a href="handover.html">인수인계<span class="lg">의 정석</span></a></nav>
-  <nav class="links" aria-label="주요 메뉴"><a href="#tool">계산하기</a><a href="#guide">안내</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
+  <nav class="links" aria-label="주요 메뉴"><a href="#tool">계산하기</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
 </div></header>
 
 <style>
@@ -159,14 +159,14 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
 </style>
 <section class="band hero" id="top"><div class="wrap">
   <div class="htop"><div>
-  <div class="kick">2026·2027년 기준 금액으로 계산해요</div>
+  <div class="kick">2026·2027년 고시 금액 기준</div>
   <h1><span class="u">퇴사일을 정하기 전에</span> <span class="u">받을 돈과 할 일부터 확인하세요</span></h1>
-  <p class="lead"><span class="u">날짜와 급여만 적으면 실업급여, 퇴직금, 챙길 서류까지 한 번에 보여 드려요.</span></p>
+  <p class="lead"><span class="u">입사일, 퇴사일, 급여로 실업급여와 퇴직금을 계산하고</span> <span class="u">퇴사 전후 일정과 서류를 정리해요.</span></p>
   </div><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/toesa-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>32초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/toesa-web.mp4" data-phone="media/toesa-phone.mp4" data-web-poster="media/toesa-web-poster.jpg" data-phone-poster="media/toesa-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="퇴사의 정석 사용법 영상"></video></div></div></div>
 
   <div class="tool" id="tool">
     <form class="in" id="form" onsubmit="return false">
-      <div class="sh">언제 들어가서 언제 나오나요</div>
+      <div class="sh">근무 기간</div>
       <div class="row3 dates">
         <label class="f">입사일<span class="dw"><input class="dt" id="join" inputmode="numeric" placeholder="2024.03.04" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
         <label class="f">퇴사 예정일<span class="dw"><input class="dt" id="leave" inputmode="numeric" placeholder="2026.12.31" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
@@ -179,7 +179,7 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
         <label class="f" id="l2">11월<input class="num" id="m2" inputmode="numeric" placeholder="같으면 비워 두기"></label>
         <label class="f wide" id="l3">12월<input class="num" id="m3" inputmode="numeric" placeholder="같으면 비워 두기"></label>
       </div>
-      <div class="sh">왜 그만두나요</div>
+      <div class="sh">퇴사 사유</div>
       <div class="seg" role="group" aria-label="퇴사 사유">
         <button type="button" data-r="contract">계약만료</button><button type="button" data-r="advised">권고사직</button><button type="button" data-r="self">자진퇴사</button>
       </div>
@@ -201,7 +201,7 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
         <button role="tab" id="t-money" aria-controls="p-money" aria-selected="true">받을 돈</button>
         <button role="tab" id="t-sched" aria-controls="p-sched" aria-selected="false">일정</button>
         <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false">서류<span class="lgt">·반납</span><small id="docsN"></small></button>
-        <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false"><span class="lgt">더 </span>챙길 것<small id="moreN"></small></button>
+        <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false">지원 제도<small id="moreN"></small></button>
       </div>
       <div class="pane" role="tabpanel" id="p-money" aria-labelledby="t-money"></div>
       <div class="pane" role="tabpanel" id="p-sched" aria-labelledby="t-sched" hidden></div>
@@ -227,30 +227,23 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
 .ho h3{font-size:22px;letter-spacing:-.4px}.ho p{margin:6px 0 0;font-size:18px;color:var(--ink2)}
 </style>
 <section class="band guide" id="guide"><div class="wrap">
-  <h2>애매하면 애매하다고 말해요</h2>
-  <p class="lead"><span class="u">실업급여 지급 여부는 고용센터가 판단해요.</span> <span class="u">확신할 수 없는 경우에는 결론을 내리지 않고 확인할 곳을 알려 드려요.</span></p>
-  <div class="states">
-    <div class="sc"><div class="st good">요건 충족으로 보임</div><p>입력한 내용이 맞다면 받을 가능성이 높아요. 신청 시기와 준비할 것을 바로 안내해요.</p></div>
-    <div class="sc"><div class="st warn">확인 필요</div><p>유급일이 180일 근처이거나 퇴사 사유가 애매할 때예요. 고용보험 이력이나 고용센터로 한 번 더 확인하라고 알려 드려요.</p></div>
-    <div class="sc"><div class="st acc">요건 미충족으로 보임</div><p>지금 조건으로는 어려워요. 무엇이 바뀌면 달라지는지, 대신 받을 수 있는 지원은 무엇인지 보여 드려요.</p></div>
-  </div>
   <div class="gsub" id="faq"><h2>자주 묻는 질문</h2><div class="faq" id="faqs"></div></div>
-  <div class="ho"><div><h3>인수인계도 정석대로</h3><p>퇴사, 육아휴직, 부서 이동 때 쓰는 인수인계서를 가이드대로 만들어요.</p></div><a class="btn s" href="handover.html">인수인계의 정석 열기</a></div>
+  <div class="ho"><div><h3>인수인계서</h3><p>업무 흐름도와 일정표가 들어간 인수인계서를 단계별로 만들어요.</p></div><a class="btn s" href="handover.html">인수인계의 정석 열기</a></div>
 </div></section>
 
 <style>
-.cta{background:var(--btn);color:var(--btnInk)}
-.cta h2{color:var(--btnInk)}.cta .lead{color:color-mix(in srgb,var(--btnInk) 70%,transparent)}
+.cta{background:var(--card);border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(24px,2.6vw,30px)}.cta .lead{color:var(--ink2)}
 .cta form{margin-top:24px;display:flex;gap:8px;max-width:520px;flex-wrap:wrap}
-.cta input{flex:1 1 240px;height:48px;padding:0 14px;border-radius:6px;border:1px solid color-mix(in srgb,var(--btnInk) 25%,transparent);background:transparent;color:var(--btnInk);font-size:17px;font-family:inherit}
-.cta input::placeholder{color:color-mix(in srgb,var(--btnInk) 55%,transparent)}
-.cta .btn{background:var(--btnInk);color:var(--btn);min-height:48px}
-.cta .msg{margin-top:12px;font-size:17px;min-height:22px;color:color-mix(in srgb,var(--btnInk) 75%,transparent)}
+.cta input{flex:1 1 240px;height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--field);background:var(--bg);color:var(--ink);font-size:17px;font-family:inherit}
+.cta input::placeholder{color:var(--ink3)}
+.cta .btn{min-height:48px}
+.cta .msg{margin-top:12px;font-size:17px;min-height:22px;color:var(--ink2)}
 footer{padding:28px max(5vw,16px);font-size:15px;color:var(--ink3)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <section class="band cta" id="notify"><div class="wrap">
-  <h2><span class="u">2027년 1월에 열고,</span> <span class="u">3월까지는 모두 무료예요</span></h2>
-  <p class="lead"><span class="u">오픈하면 메일로 알려 드려요.</span> <span class="u">퇴사를 앞두고 있다면 열리는 날 바로 점검해 보세요.</span></p>
+  <h2>2027년 1월 정식 오픈</h2>
+  <p class="lead">3월까지 무료예요. 이메일을 남기면 여는 날 알려 드려요.</p>
   <form id="nf" novalidate>
     <label for="email" style="position:absolute;left:-9999px">이메일</label>
     <input type="email" id="email" placeholder="이메일 주소" autocomplete="email">
@@ -276,6 +269,7 @@ const ymd = d => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')
 const mdS = d => String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
 const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 function brk(root) {
+  if (!root) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [];
   while (w.nextNode()) { const n = w.currentNode; if (/[.!?]\s+\S/.test(n.nodeValue) && !n.parentElement.closest('script,style,svg,input,button,summary,h1,h2,.lead,.big,label')) ns.push(n); }
   ns.forEach(n => { const f = document.createDocumentFragment(); n.nodeValue.split(/(?<=[.!?])\s+(?=\S)/).forEach((s, i) => { if (i) f.appendChild(document.createElement('br')); f.appendChild(document.createTextNode(s)); }); n.replaceWith(f); });
@@ -330,7 +324,7 @@ function calc(join, leave, age, wages, bonus, lv, last) {
 
 function money(r, join, leave, age, wages, bonus, lv, last) {
   const near = r.paid >= 160 && r.paid < 210;
-  const benState = !reason ? st('warn', '퇴사 사유를 고르면 확정돼요') : !r.okReason ? st('warn', '사유 확인 필요') : !r.okPaid ? st('acc', '요건 미충족으로 보임') : near ? st('warn', '확인 필요') : st('good', '요건 충족으로 보임');
+  const benState = !reason ? st('warn', '퇴사 사유를 고르면 확정돼요') : !r.okReason ? st('warn', '사유 확인 필요') : !r.okPaid ? st('acc', '받기 어려움') : near ? st('warn', '확인 필요') : st('good', '받을 가능성 높음');
   const floor = r.raw < r.R.low ? '하한액' : r.raw > r.R.high ? '상한액' : '';
   const months = (r.bdays / 30).toFixed(r.bdays % 30 ? 1 : 0);
   let h = `<div class="total">${md(leave)} 퇴사 기준 · 받을 수 있는 금액 합계</div><div class="big">${man(r.total)}</div>
@@ -490,13 +484,13 @@ document.querySelectorAll('.tabs button').forEach((b, i, all) => {
 $('faqs').innerHTML = [
   ['정말 무료인가요?', '2027년 1월부터 3월까지는 모든 기능을 무료로 열어요. 이후 요금은 그 전에 미리 알려 드려요.'],
   ['입력한 정보는 어디에 저장되나요?', '입력한 내용은 쓰고 있는 기기의 브라우저에만 남아요. 서버로 보내지 않아요.'],
-  ['계산 결과를 믿어도 되나요?', '법령과 고시된 하한액·상한액, 법정 계산식을 써요. 다만 유급일과 평균임금은 입력값으로 추정해서, 실제 지급 여부와 금액은 고용센터와 회사 산정에 따라 달라질 수 있어요.'],
+  ['계산 결과를 믿어도 되나요?', '법령과 고시된 하한액·상한액, 법정 계산식을 써요. 다만 유급일과 평균임금은 입력값으로 추정해서, 실제 지급 여부와 금액은 고용센터와 회사 산정에 따라 달라질 수 있어요. 그래서 실업급여는 받을 가능성 높음, 확인 필요, 받기 어려움 중 하나로 보여 드려요. 유급일이 180일 근처이거나 퇴사 사유가 분명하지 않으면 확인 필요로 두고 확인할 곳을 알려 드려요.'],
   ['2027년에 퇴사하면 뭐가 달라지나요?', '2027년 최저임금이 시간당 10,700원으로 올라 실업급여 하루 하한액이 68,480원이 돼요. 상한액과 주 6일 지급 같은 개편안은 아직 확정 전이라, 확정되면 바로 반영해요. 개편안대로라면 한 달에 받는 금액은 줄지만 받는 날수와 총액은 같아요.'],
   ['자진퇴사인데 실업급여를 받을 수 있나요?', '원칙적으로는 어려워요. 다만 임금이 두 달 이상 밀렸거나, 통근이 왕복 3시간 이상이 됐거나, 직장 내 괴롭힘처럼 정당한 사유가 인정되면 받을 수 있어요. 해당될 만한 사례와 확인할 서류를 보여 드려요.'],
   ['실업급여를 여러 번 받으면 깎이나요?', '반복해서 받으면 감액하는 법 개정안이 논의되고 있지만, 아직 시행되지 않았어요. 바뀌면 바로 반영해요.'],
   ['건강보험 가입 이력은 어떻게 불러오나요?', '정식 버전에서는 카카오·네이버·토스 인증서로 간편인증하면 건강보험공단 가입 이력을 불러와요. 서류를 따로 뗄 필요가 없어요.']
 ].map(([q, a]) => `<details><summary>${q}${I.chev}</summary><p>${a}</p></details>`).join('');
-brk($('faqs')); brk(document.querySelector('.states')); brk(document.querySelector('.ho')); brk(document.querySelector('.hint'));
+brk($('faqs')); brk(document.querySelector('.ho')); brk(document.querySelector('.hint'));
 
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { reason = b.dataset.r; render(); }));
 /* 날짜 칸: 숫자만 적으면 2026.01.05로 맞춰요 */

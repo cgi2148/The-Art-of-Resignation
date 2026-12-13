@@ -162,7 +162,7 @@ body.doconly .preview{position:static;max-height:none;overflow:visible;width:100
 .pwnote{margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--sunk);font-size:16px;color:var(--ink2)}.pwnote b{color:var(--ink);font-weight:600}
 </style>
 <main class="page">
-<section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">후임이 혼자서도 해내는</span> <span class="u">인수인계서를 만들어요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>32초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
+<section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">후임이 혼자서도 해내는</span> <span class="u">인수인계서</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>32초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
 
 <style>
 .pvbar{display:none}
@@ -501,13 +501,13 @@ function startHTML() {
   const resume = !isSample && hasWork();
   return `<div class="start">
     <div class="sh">어떤 상황인가요</div>
-    <div class="opts" role="group" aria-label="상황">${Object.entries(KINDS).map(([k, v]) => `<button type="button" class="opt" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}"><b>${k}</b><span>${v.lead}</span></button>`).join('')}</div>
+    <div class="opts" role="group" aria-label="상황">${Object.entries(KINDS).map(([k, v]) => `<button type="button" class="opt" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}"><b>${k}</b></button>`).join('')}</div>
     <div class="sh">어떻게 시작할까요</div>
     <div class="opts one">
       ${resume ? `<button type="button" class="opt go" data-act="resume"><b>이어서 쓰기</b><span>이 브라우저에 저장된 인수인계서가 있어요 · 업무 ${S.tasks.filter(t => t.name).length}개</span>${ARROW}</button>` : ''}
-      <button type="button" class="opt go" data-act="fresh"><b>${clearArm ? '한 번 더 누르면 저장된 내용을 지우고 시작해요' : '처음부터 쓰기'}</b><span>빈 칸에 내 업무를 한 단계씩 적어요</span>${ARROW}</button>
-      <button type="button" class="opt go" data-act="import"><b>노션 메모 가져오기</b><span>노션이나 메모장에 적어 둔 내용을 붙여 넣으면 칸이 채워져요</span>${ARROW}</button>
-      <button type="button" class="opt go" data-act="example"><b>예시 먼저 보기</b><span>다 채운 예시로 어떤 문서가 나오는지 먼저 봐요</span>${ARROW}</button>
+      <button type="button" class="opt go" data-act="fresh"><b>${clearArm ? '한 번 더 누르면 저장된 내용을 지우고 시작해요' : '처음부터 쓰기'}</b><span>빈 문서에서 시작해요</span>${ARROW}</button>
+      <button type="button" class="opt go" data-act="import"><b>노션 메모 가져오기</b><span>노션·메모장에 적어 둔 내용을 붙여 넣어요</span>${ARROW}</button>
+      <button type="button" class="opt go" data-act="example"><b>예시 보기</b><span>마케팅팀 예시 문서를 열어요</span>${ARROW}</button>
     </div>
     <p class="fine">적은 내용은 이 브라우저에만 저장돼요. 비밀번호는 적지 말고 어디에 있는지만 적어요.</p>
   </div>`;
@@ -515,13 +515,13 @@ function startHTML() {
 
 function stepBody(K) {
   if (step === 1) return `
-    <p class="guide">문서 맨 위에 들어가는 정보예요. ${S.kind} 상황에 맞춰 칸 이름이 바뀌어요.</p>
+    <p class="guide">문서 맨 위에 들어가요.</p>
     <div class="seg" role="group" aria-label="상황">${Object.keys(KINDS).map(k => `<button type="button" data-act="kind" data-v="${k}" aria-pressed="${S.kind === k}">${k}</button>`).join('')}</div>
     <div class="grid2">${inp('dept', '부서 · 맡은 일', '예: 마케팅팀 · 운영 담당')}${inp('from', '인계자', '내 이름')}</div>
     <div class="grid3">${inp('to', K.to, '아직 없으면 비워 두기')}${inp('d1', K.d1, '', 'date')}${K.d2 ? inp('d2', K.d2, '', 'date') : '<span></span>'}</div>`;
   if (step === 2) return `
-    <p class="guide">처음 하는 사람이 이 문서만 보고 혼자 해낼 수 있을 만큼 적어요. 처리 순서마다 담당을 적으면 오른쪽에 흐름도가 그려져요.</p>
-    <div class="lh"><b>적은 업무 ${S.tasks.length}개</b><span>눌러서 펼치면 내용을 고칠 수 있어요</span></div>
+    <p class="guide">처음 하는 사람이 이 문서만 보고 해낼 수 있게 적어요.</p>
+    <div class="lh"><b>업무 ${S.tasks.length}개</b></div>
     ${S.tasks.map(taskHTML).join('')}
     <div class="addrow">${Object.entries(TYPES).map(([k, v]) => `<button class="btn s add" type="button" data-act="addTask" data-v="${k}">${plus}${v.label === '요청 오면' ? '요청 업무' : v.label === '진행 중' ? '진행 중인 일' : v.label}</button>`).join('')}</div>`;
   if (step === 3) return `
@@ -531,7 +531,7 @@ function stepBody(K) {
     <button class="ghost add" type="button" data-act="addPerson">${plus}관계자 추가</button>`;
   if (step === 4) return `
     <p class="guide">어드민, 광고 계정, 공용 메일처럼 권한이 필요한 곳을 적어요.</p>
-    <div class="pwnote"><b>비밀번호는 직접 적지 말고 넘기는 방법만 적어요.</b> 이 문서는 PDF·노션으로 여러 사람에게 돌고 퇴사 뒤에도 남아요. 공용 계정이면 넘기기 전에 바꾸고, 새 비밀번호는 비밀번호 관리자나 직접 전달로 넘겨요.</div>
+    <div class="pwnote">비밀번호는 적지 말고 넘기는 방법만 적어요. 이 문서는 퇴사 뒤에도 남아요.</div>
     ${S.accounts.map((a, i) => `<div class="acc"><input data-k="accounts.${i}.sys" value="${esc(a.sys)}" placeholder="시스템 · 예: 쇼핑몰 어드민" aria-label="시스템"><input data-k="accounts.${i}.id" value="${esc(a.id || '')}" placeholder="아이디 · 접속 주소" aria-label="아이디"><button class="x" type="button" data-act="del" data-k="accounts" data-j="${i}" aria-label="삭제">${xi}</button><input class="w2" data-k="accounts.${i}.how" value="${esc(a.how)}" placeholder="권한 받는 방법 · 누구에게 요청" aria-label="권한 받는 법"><input class="w2" list="pwways" data-k="accounts.${i}.pw" value="${esc(a.pw || '')}" placeholder="비밀번호 넘기는 방법" aria-label="비밀번호 넘기는 방법"></div>`).join('')}
     <datalist id="pwways"><option value="팀 비밀번호 관리자에 공유돼 있음"><option value="퇴사 전에 바꾸고 직접 전달"><option value="IT팀에 재발급 요청"><option value="본인 인증으로 재설정"><option value="필요 없음"></datalist>
     <button class="ghost add" type="button" data-act="addAccount">${plus}계정·권한 추가</button>`;
@@ -545,14 +545,14 @@ function renderEditor() {
   setTimeout(() => { stepMoved = 0; }, 0);
   const K = KINDS[S.kind];
   $('intro').hidden = step > 0;
-  $('lead').textContent = '업무마다 누가 무엇을 하는지 답하면, 처리 순서 흐름도와 자리 비운 동안의 일정표, 인수 확인표까지 한 문서로 묶여요. 퇴사, 육아휴직, 부서 이동, 장기 휴가 때 써요.'; brk($('lead'));
+  $('lead').textContent = '업무마다 처리 순서와 담당을 적으면 흐름도, 일정표, 인수 확인표가 함께 만들어져요.'; brk($('lead'));
   document.body.classList.toggle('home', step === 0);
   if (step === 0) { $('editor').innerHTML = startHTML(); return; }
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
   $('editor').innerHTML = `
-  <div class="top"><button class="lnk" type="button" data-act="home">처음 화면</button><span>${isSample ? '예시를 보는 중이에요 · 고쳐 쓰면 내 문서가 돼요' : S.kind + ' 인수인계'}</span></div>
+  <div class="top"><button class="lnk" type="button" data-act="home">처음 화면</button><span>${isSample ? '예시 문서 · 고치면 내 문서로 저장돼요' : S.kind + ' 인수인계'}</span></div>
   <ol class="stepnav">${STEPS.map((l, n) => `<li><button type="button" data-act="go" data-v="${n + 1}" ${step === n + 1 ? 'aria-current="step"' : ''} class="${n + 1 < step ? 'done' : ''}"><i>${n + 1}</i><span class="lg">${l}</span><span class="sm">${STEPS_S[n]}</span></button></li>`).join('')}</ol>
-  <div class="stp${stepMoved ? (stepMoved > 0 ? ' in-next' : ' in-prev') : ''}"><div class="cnt">총 ${NST}단계 중 <b>${step}단계</b></div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
+  <div class="stp${stepMoved ? (stepMoved > 0 ? ' in-next' : ' in-prev') : ''}"><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
   <div class="pager">${step > 1 ? `<button class="btn s" type="button" data-act="go" data-v="${step - 1}">이전</button>` : '<span></span>'}${step < NST ? `<button class="btn" type="button" data-act="go" data-v="${step + 1}">다음 · ${STEPS[step]}</button>` : ''}</div>
   <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
   <datalist id="cycles"><option value="매일"><option value="매주 월요일"><option value="격주 수요일"><option value="매월 1일"><option value="매월 25일"><option value="매월 첫 영업일"><option value="매월 마지막 영업일"><option value="매월 말일"></datalist>`;
