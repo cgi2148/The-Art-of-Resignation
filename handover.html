@@ -162,7 +162,7 @@ body.doconly .preview{position:static;max-height:none;overflow:visible;width:100
 .pwnote{margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--sunk);font-size:16px;color:var(--ink2)}.pwnote b{color:var(--ink);font-weight:600}
 </style>
 <main class="page">
-<section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">가이드대로 적으면</span> <span class="u">인수인계서가 완성돼요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>34초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
+<section class="editor" aria-label="인수인계서 작성"><div class="intro" id="intro"><h1><span class="u">후임이 혼자서도 해내는</span> <span class="u">인수인계서를 만들어요</span></h1><p id="lead"></p><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/handover-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>32초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/handover-web.mp4" data-phone="media/handover-phone.mp4" data-web-poster="media/handover-web-poster.jpg" data-phone-poster="media/handover-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="인수인계의 정석 사용법 영상"></video></div></div></div><div id="editor"></div></section>
 
 <style>
 .pvbar{display:none}
@@ -325,6 +325,7 @@ table.hand input:checked,.vz input:checked{animation:tick .28s cubic-bezier(.22,
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 
+@media(max-width:560px){.dbody{padding:14px 14px 18px}.vfig{padding:0 10px 12px}.vfig figcaption{margin:0 -10px 12px}.cal-r.ex{grid-template-columns:3.4em minmax(0,1fr) 28px;gap:8px}.cal-r.ex .cal-k{display:none}.cal-r.ex .cal-k.due{display:block;grid-column:2;grid-row:2;font-size:12px}.cal-d{font-size:14px}}
 /* ---------- 인쇄·PDF: A4에 맞춰 깔끔하게 ---------- */
 @page{size:A4;margin:16mm 14mm 18mm}
 @media print{
@@ -544,7 +545,7 @@ function renderEditor() {
   setTimeout(() => { stepMoved = 0; }, 0);
   const K = KINDS[S.kind];
   $('intro').hidden = step > 0;
-  $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 다섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
+  $('lead').textContent = '업무마다 누가 무엇을 하는지 답하면, 처리 순서 흐름도와 자리 비운 동안의 일정표, 인수 확인표까지 한 문서로 묶여요. 퇴사, 육아휴직, 부서 이동, 장기 휴가 때 써요.'; brk($('lead'));
   document.body.classList.toggle('home', step === 0);
   if (step === 0) { $('editor').innerHTML = startHTML(); return; }
   const owners = ['나', ...S.people.map(p => p.name).filter(Boolean)];
