@@ -132,6 +132,26 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
 .rx{align-self:start;width:36px;height:36px;margin-top:-6px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:var(--ink3);cursor:pointer}.rx:hover{color:var(--ink);background:var(--sunk)}
 .radd{display:flex;gap:8px;margin-top:14px}#retReset{margin-top:12px}.radd input{flex:1;height:46px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:17px}
 .dc .lk{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:8px;font-size:15px}.dc .lk a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--field)}.dc .lk a:hover{text-decoration-color:var(--ink)}.dc .lk em{font-style:normal;color:var(--ink3);font-size:14px}
+
+/* 움직임 */
+.tabs{position:relative}.tab-ink{position:absolute;left:0;top:0;pointer-events:none;border-bottom:2px solid var(--ink);transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),opacity .2s}
+.tabs button[aria-selected=true]::after{display:none}
+.tabs button{transition:color .2s}
+.seg{position:relative;isolation:isolate}.seg-thumb{position:absolute;left:0;top:0;z-index:-1;border-radius:7px;background:var(--card);box-shadow:rgba(0,0,0,.08) 0 1px 3px;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),opacity .2s}
+.seg button[aria-pressed=true]{background:transparent!important;box-shadow:none!important}
+.seg button{transition:color .2s}
+:root{interpolate-size:allow-keywords}
+.more::details-content{block-size:0;overflow:clip;transition:block-size .32s cubic-bezier(.22,1,.36,1),content-visibility .32s allow-discrete}
+.more[open]::details-content{block-size:auto}
+.more summary svg{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.dc input{transition:transform .18s cubic-bezier(.22,1,.36,1)}.dc input:active{transform:scale(.88)}
+.dc input:checked{animation:tick .28s cubic-bezier(.22,1,.36,1)}
+@keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.dc b{background:linear-gradient(currentColor,currentColor) 0 55%/0 1px no-repeat;transition:background-size .3s cubic-bezier(.22,1,.36,1),color .2s}
+.dc.done b{background-size:100% 1px;text-decoration:none!important}
+[role=tabpanel]:not([hidden]){animation:fadeUp .26s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
 @media(max-width:600px){.tabs{gap:0}.tabs button{font-size:16px;letter-spacing:-.3px}.tabs small{margin-left:3px}}
 @media(max-width:400px){.tabs button{font-size:15px}.tabs .lgt{display:none}}
 @media(max-width:900px){.tool{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
@@ -537,6 +557,38 @@ pickVid(); try { matchMedia('(max-width: 760px)').addEventListener('change', pic
 $('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.toggle('open'), v = h.querySelector('video'); $('hvBtn').setAttribute('aria-expanded', o); $('hvLab').textContent = o ? '영상 닫기' : '사용법 영상 보기'; if (o) v.play().catch(() => {}); else v.pause(); });
 try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
 document.addEventListener('click', e => { if (e.target.closest('[data-ex]') || e.target.id === 'fillEx') { loadForm(EX); attachAll(); render(); } if (e.target.id === 'clearAll') { loadForm({}); $('more').open = false; attachAll(); render(); } });
+
+/* ---------- 움직임: 바뀐 것을 알려 주는 곳에만 ---------- */
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const EASE = t => 1 - Math.pow(1 - t, 3);
+function slider(wrap, sel, cls) {
+  let ink = wrap.querySelector('.' + cls);
+  if (!ink) { ink = document.createElement('span'); ink.className = cls; ink.setAttribute('aria-hidden', 'true'); wrap.prepend(ink); }
+  const on = wrap.querySelector(sel);
+  if (!on) { ink.style.opacity = 0; return; }
+  ink.style.opacity = 1; ink.style.width = on.offsetWidth + 'px'; ink.style.height = on.offsetHeight + 'px';
+  ink.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+}
+const syncInk = () => { slider(document.querySelector('.tabs'), '[aria-selected=true]', 'tab-ink'); slider(document.querySelector('.seg'), '[aria-pressed=true]', 'seg-thumb'); };
+const prevNum = new Map();
+function tweenNums() {
+  document.querySelectorAll('#p-money .big, #p-money .kp b, #p-money .bh b').forEach((el, i) => {
+    const txt = el.textContent, m = txt.match(/[\d,]+/), key = i + ':' + txt.replace(/[\d,]+/, '#');
+    if (!m) return;
+    const to = +m[0].replace(/,/g, ''), from = prevNum.has(key) ? prevNum.get(key) : null;
+    prevNum.set(key, to);
+    if (from == null || from === to || RM.matches) return;
+    const t0 = performance.now(), dur = 520, fmt = v => txt.replace(m[0], Math.round(v).toLocaleString('ko-KR'));
+    const step = now => { const t = Math.min(1, (now - t0) / dur); el.textContent = fmt(from + (to - from) * EASE(t)); if (t < 1 && el.isConnected) requestAnimationFrame(step); else el.textContent = txt; };
+    el.textContent = fmt(from); requestAnimationFrame(step);
+  });
+}
+const _render = render;
+render = function () { _render(); syncInk(); tweenNums(); };
+const _setTab = setTab;
+setTab = function (t) { _setTab(t); syncInk(); };
+addEventListener('resize', syncInk);
+document.fonts && document.fonts.ready.then(syncInk);
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) loadForm(o); } catch (e) {}
 attachAll();
 render();

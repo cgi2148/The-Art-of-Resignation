@@ -306,6 +306,23 @@ table.hand td.noprint{width:32px;padding-right:0}
 .mf{display:grid;gap:6px;margin-top:12px}.mf-l{font-size:16px;color:var(--ink2)}.mf-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.mf-r input{height:48px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:18px;width:100%}.mf .add{justify-self:start}
 .kv ul{margin:2px 0 0;padding-left:18px}.kv ul li{margin:2px 0}
 .cadd input[type=date]{flex:0 0 170px}
+
+/* 움직임: 바뀐 것을 알려 주는 곳에만 */
+.stepnav button{transition:border-color .35s cubic-bezier(.22,1,.36,1),color .2s}
+.stp.in-next{animation:inNext .32s cubic-bezier(.22,1,.36,1)}.stp.in-prev{animation:inPrev .32s cubic-bezier(.22,1,.36,1)}
+@keyframes inNext{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+:root{interpolate-size:allow-keywords}
+details.task::details-content,.dsec::details-content,.paste::details-content{block-size:0;overflow:clip;transition:block-size .3s cubic-bezier(.22,1,.36,1),content-visibility .3s allow-discrete}
+details.task[open]::details-content,.dsec[open]::details-content,.paste[open]::details-content{block-size:auto}
+.opt{transition:border-color .15s,background .15s,transform .15s}.opt:active{transform:scale(.99)}
+.btn{transition:background-color .2s,color .2s,transform .12s}.btn:active{transform:scale(.97)}
+[data-io=copy].ok{background:var(--good);border-color:var(--good)}
+table.hand input:checked,.vz input:checked{animation:tick .28s cubic-bezier(.22,1,.36,1)}
+@keyframes tick{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.flow .fb{transition:opacity .2s}.flow .fb rect{transition:stroke .15s}
+@media print{details.task::details-content,.dsec::details-content{block-size:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
 @media print{.pvbody{display:block!important}.dsec>summary{background:none}.dsec{border-color:#ccc}.nav,.editor,.checks,.toast,.io,.pvbar,.dtools{display:none!important}.page{display:block}.preview{position:static;max-height:none;overflow:visible;padding:0}.doc{border:0;box-shadow:none;padding:0;background:#fff;color:#000}body{background:#fff}}
 
 /* ---------- 인쇄·PDF: A4에 맞춰 깔끔하게 ---------- */
@@ -475,7 +492,8 @@ let step = 0;
 if (!isSample) openTask = -1;
 try { step = isSample ? 0 : Math.min(5, Math.max(1, +localStorage.getItem(SKEY) || 1)); } catch (e) { step = isSample ? 0 : 1; }
 const hasWork = () => S.tasks.some(t => t.name || t.steps.some(x => x.what)) || S.people.some(x => x.name) || !!S.from;
-const go = n => { step = n; try { localStorage.setItem(SKEY, n); } catch (e) {} };
+let stepMoved = 0;
+const go = n => { stepMoved = n > step ? 1 : n < step ? -1 : 0; step = n; try { localStorage.setItem(SKEY, n); } catch (e) {} };
 const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 function startHTML() {
@@ -523,6 +541,7 @@ function stepBody(K) {
 }
 
 function renderEditor() {
+  setTimeout(() => { stepMoved = 0; }, 0);
   const K = KINDS[S.kind];
   $('intro').hidden = step > 0;
   $('lead').textContent = '퇴사, 육아휴직, 부서 이동, 장기 휴가 때 쓰는 인수인계서예요. 다섯 단계로 나눠 묻고, 답하면 오른쪽에 문서가 채워져요.'; brk($('lead'));
@@ -532,7 +551,7 @@ function renderEditor() {
   $('editor').innerHTML = `
   <div class="top"><button class="lnk" type="button" data-act="home">처음 화면</button><span>${isSample ? '예시를 보는 중이에요 · 고쳐 쓰면 내 문서가 돼요' : S.kind + ' 인수인계'}</span></div>
   <ol class="stepnav">${STEPS.map((l, n) => `<li><button type="button" data-act="go" data-v="${n + 1}" ${step === n + 1 ? 'aria-current="step"' : ''} class="${n + 1 < step ? 'done' : ''}"><i>${n + 1}</i><span class="lg">${l}</span><span class="sm">${STEPS_S[n]}</span></button></li>`).join('')}</ol>
-  <div class="stp"><div class="cnt">총 ${NST}단계 중 <b>${step}단계</b></div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
+  <div class="stp${stepMoved ? (stepMoved > 0 ? ' in-next' : ' in-prev') : ''}"><div class="cnt">총 ${NST}단계 중 <b>${step}단계</b></div><h2>${STEPS[step - 1]}</h2>${stepBody(K)}</div>
   <div class="pager">${step > 1 ? `<button class="btn s" type="button" data-act="go" data-v="${step - 1}">이전</button>` : '<span></span>'}${step < NST ? `<button class="btn" type="button" data-act="go" data-v="${step + 1}">다음 · ${STEPS[step]}</button>` : ''}</div>
   <datalist id="owners">${owners.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
   <datalist id="cycles"><option value="매일"><option value="매주 월요일"><option value="격주 수요일"><option value="매월 1일"><option value="매월 25일"><option value="매월 첫 영업일"><option value="매월 마지막 영업일"><option value="매월 말일"></datalist>`;
@@ -973,7 +992,7 @@ $('io').addEventListener('click', async e => {
   const tb = e.target.closest('[data-tab]'); if (tb) { ioTab = tb.dataset.tab; renderIO(); return; }
   const b = e.target.closest('[data-io]'); if (!b) return;
   const a = b.dataset.io;
-  if (a === 'copy') { try { await navigator.clipboard.writeText(toMd()); toast('복사했어요. 노션 페이지에 붙여 넣으세요'); } catch (er) { $('io').querySelector('.iot').select(); toast('자동 복사가 막혀 있어요. 선택된 내용을 직접 복사하세요'); } }
+  if (a === 'copy') { try { await navigator.clipboard.writeText(toMd()); const cb = e.target.closest('[data-io=copy]'); if (cb) { cb.classList.add('ok'); cb.textContent = '복사했어요'; setTimeout(() => { cb.classList.remove('ok'); cb.textContent = '노션용으로 복사'; }, 1800); } toast('복사했어요. 노션 페이지에 붙여 넣으세요'); } catch (er) { $('io').querySelector('.iot').select(); toast('자동 복사가 막혀 있어요. 선택된 내용을 직접 복사하세요'); } }
   if (a === 'dl') { try { const u = URL.createObjectURL(new Blob([toMd()], { type: 'text/markdown' })), l = document.createElement('a'); l.href = u; l.download = `인수인계서_${(S.from || '작성자').replace(/[^\w가-힣]/g, '')}.md`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (er) { toast('이 화면에서는 파일 받기가 막혀 있어요'); } }
   if (a === 'append' || a === 'replace') {
     const txt = $('ioIn').value.trim(); if (!txt) { toast('가져올 내용을 붙여 넣어 주세요'); return; }
