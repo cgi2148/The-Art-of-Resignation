@@ -726,6 +726,9 @@ function renderClaim() {
   <p class="note">일반 수급자 기준이에요. 실제 날짜와 필요한 횟수는 고용센터 안내문과 고용24의 실업인정 화면이 우선이에요. 퇴사 다음 날부터 12개월이 지나면 남은 날이 있어도 받을 수 없어요.</p>`;
   out.innerHTML = h; brk(out);
 }
+/* claude.ai 안에서 열면 파일 저장을 플랫폼에 맡겨요. 일반 브라우저에서는 바로 내려받아요. */
+let DL = null;
+setTimeout(() => { try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DL = d; }).catch(() => {}); } catch (e) {} }, 0);
 function claimIcs() {
   const C = claimRows(); if (!C || !C.rows) return;
   const p2 = n => String(n).padStart(2, '0'), f = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, now = new Date();
@@ -736,7 +739,9 @@ function claimIcs() {
   C.rows.forEach(r => ev(r.d, `${r.n}차 실업인정일${r.need.att ? ' · 고용센터 출석' : ''}`, `${r.need.t}\n${r.need.p}\n인정 대상 ${mdS(r.from)}~${mdS(r.to)} ${r.k}일분`, 'claim' + r.n));
   ev(C.E, '실업급여 마지막 날', '조기재취업수당 대상인지 확인해요.', 'claimend');
   L.push('END:VCALENDAR');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' })); a.download = '실업인정일.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  const data = L.join('\r\n'), name = '실업인정일.ics';
+  if (DL) { DL.save({ filename: name, data }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/calendar;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
 }
 $('cform').addEventListener('input', e => { const m = { cApply: 'apply', cFirst: 'first', cDays: 'days', cDaily: 'daily' }[e.target.id]; if (m) { if (e.target.classList.contains('num')) fmtNum(e.target); CL[m] = e.target.value; } if (e.target.id === 'c60') CL.a60 = e.target.checked; if (e.target.id === 'cRep') CL.rep = e.target.checked; saveCl(); renderClaim(); });
 $('cform').addEventListener('change', e => { if (e.target.type === 'checkbox') { CL.a60 = $('c60').checked; CL.rep = $('cRep').checked; saveCl(); renderClaim(); } });
