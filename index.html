@@ -49,7 +49,7 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.8px}
 </style>
 <header class="nav"><div class="wrap">
   <nav class="brands" aria-label="서비스"><a href="index.html" aria-current="page">퇴사<span class="lg">의 정석</span></a><a href="handover.html">인수인계<span class="lg">의 정석</span></a></nav>
-  <nav class="links" aria-label="주요 메뉴"><a href="#tool">계산하기</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
+  <nav class="links" aria-label="주요 메뉴"><a href="#tool">계산하기</a><a href="#claim">실업인정</a><a href="#faq">자주 묻는 질문</a><button class="theme" type="button" id="theme" aria-label="화면 모드 바꾸기"></button><a class="btn" href="#notify">오픈 알림 받기</a></nav>
 </div></header>
 
 <style>
@@ -99,7 +99,7 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
 .pvn{font-size:15px;color:var(--ink3);margin-top:0}
 .acts{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
 .lnk{border:0;background:none;padding:0;min-height:36px;font-size:16px;font-family:inherit;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--field)}.lnk:hover{color:var(--ink)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);margin:0 -36px;padding:0 36px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);margin:0 -36px;padding:0 36px}
 .tabs button{position:relative;min-height:54px;border:0;background:transparent;color:var(--ink3);font-size:17px;font-family:inherit;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:600}.tabs button[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--ink)}
 .tabs small{margin-left:5px;font-size:15px;font-weight:400;color:var(--ink3)}
@@ -117,9 +117,17 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
 .cmp{margin-top:14px;display:grid;gap:10px}.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:16px;color:var(--ink2)}
 .bar i{display:block;height:10px;border-radius:5px;background:var(--field)}.bar.on i{background:var(--ink)}.bar span:last-child{text-align:right;color:var(--ink);white-space:nowrap;font-weight:600}
 .note{margin-top:18px;font-size:15px;color:var(--ink3)}
+.cr{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr .d{font-size:20px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}.cr .d small{display:block;font-size:15px;font-weight:400;color:var(--ink3);letter-spacing:0;line-height:1.4}
+.cr b{font-size:18px;font-weight:600}.cr p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.cr .tg{display:block;margin-top:4px;font-size:15px;color:var(--ink3)}
+.cr .am{text-align:right;font-size:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.cr .am small{display:block;font-size:15px;font-weight:600;color:var(--good)}.cr .am small.dn{color:var(--acc)}
+.cr.base .d,.cr.base b{color:var(--ink2)}
+.cr .rx{margin-left:auto}
+.cadd{display:flex;gap:8px;margin-top:20px}.cadd .dw{flex:1}.cadd input{width:100%;height:46px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);color:var(--ink);font-size:17px;font-family:inherit}
+@media(max-width:600px){.cr{grid-template-columns:5.8em minmax(0,1fr);gap:4px 12px}.cr .am{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}.cr .am small{display:inline}}
 .tr{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.tr:first-of-type{padding-top:0}
 .tr .d{font-size:20px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}.tr .d small{display:block;font-size:15px;font-weight:400;color:var(--ink3);letter-spacing:0;white-space:normal;line-height:1.4}
-.tr b{font-size:18px;font-weight:600}.tr p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.tr.hot .d{color:var(--acc)}
+.tr .inl{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--field)}.tr b{font-size:18px;font-weight:600}.tr p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.tr.hot .d{color:var(--acc)}
 .ex{padding:16px 0;border-bottom:1px solid var(--line)}.ex:first-child{padding-top:0}
 .ex .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ex b{font-size:18px;font-weight:600}.ex .amt{font-size:17px;font-weight:600;white-space:nowrap}
 .ex p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.ex .st{display:inline-block;margin-top:6px;font-size:15px}
@@ -153,7 +161,8 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
 @media(max-width:600px){.tabs{gap:0}.tabs button{font-size:16px;letter-spacing:-.3px}.tabs small{margin-left:3px}}
-@media(max-width:400px){.tabs button{font-size:15px}.tabs .lgt{display:none}}
+@media(max-width:400px){.tabs button{font-size:15px}}@media(max-width:440px){.tabs .lgt{display:none}}
+@media(max-width:600px){.tabs{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 0 auto;padding:0 8px}}
 @media(max-width:900px){.tool{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:600px){.in,.out{padding:22px 20px}.tabs{margin:0 -20px;padding:0 10px}.row3,.row3.dates{grid-template-columns:1fr 1fr}.row3 .wide{grid-column:1/-1}.kp{grid-template-columns:1fr 1fr}.kp div:last-child{grid-column:1/-1}.tr{grid-template-columns:5.8em minmax(0,1fr)}}
 </style>
@@ -161,7 +170,7 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
   <div class="htop"><div>
   <div class="kick">2026·2027년 고시 금액 기준</div>
   <h1><span class="u">퇴사일을 정하기 전에</span> <span class="u">받을 돈과 할 일부터 확인하세요</span></h1>
-  <p class="lead"><span class="u">입사일, 퇴사일, 급여로 실업급여와 퇴직금을 계산하고</span> <span class="u">퇴사 전후 일정과 서류를 정리해요.</span></p>
+  <p class="lead"><span class="u">입사일, 퇴사일, 급여로 실업급여와 퇴직금을 계산하고</span> <span class="u">언제 그만두면 더 받는지, 퇴사 전후 할 일까지 정리해요.</span></p>
   </div><div class="hv" id="hv"><button type="button" class="hv-b" id="hvBtn" aria-expanded="false" aria-controls="hvFrame"><img src="media/toesa-phone-poster.jpg" alt=""><span><b id="hvLab">사용법 영상 보기</b><small>32초 · 화면을 따라 하면 돼요</small></span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></i></button><div class="hv-frame" id="hvFrame"><video data-web="media/toesa-web.mp4" data-phone="media/toesa-phone.mp4" data-web-poster="media/toesa-web-poster.jpg" data-phone-poster="media/toesa-phone-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="퇴사의 정석 사용법 영상"></video></div></div></div>
 
   <div class="tool" id="tool">
@@ -199,15 +208,61 @@ label.f,.f{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(-
     <div class="out" aria-live="polite">
       <div class="tabs" role="tablist" aria-label="결과">
         <button role="tab" id="t-money" aria-controls="p-money" aria-selected="true">받을 돈</button>
+        <button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false">날짜 비교<small id="cmpN"></small></button>
         <button role="tab" id="t-sched" aria-controls="p-sched" aria-selected="false">일정</button>
         <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false">서류<span class="lgt">·반납</span><small id="docsN"></small></button>
-        <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false">지원 제도<small id="moreN"></small></button>
+        <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false">지원<span class="lgt"> 제도</span><small id="moreN"></small></button>
       </div>
       <div class="pane" role="tabpanel" id="p-money" aria-labelledby="t-money"></div>
+      <div class="pane" role="tabpanel" id="p-cmp" aria-labelledby="t-cmp" hidden></div>
       <div class="pane" role="tabpanel" id="p-sched" aria-labelledby="t-sched" hidden></div>
       <div class="pane" role="tabpanel" id="p-docs" aria-labelledby="t-docs" hidden></div>
       <div class="pane" role="tabpanel" id="p-more" aria-labelledby="t-more" hidden></div>
     </div>
+  </div>
+</div></section>
+
+<style>
+.claim-b{border-top:1px solid var(--line)}
+.claim-b .tool{margin-top:32px}
+.f select{height:50px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink);font-size:18px;font-family:inherit;width:100%}
+.ck{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:17px;color:var(--ink2);cursor:pointer}.ck input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.cl-sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.cl-sum b{font-family:'IBM Plex Sans KR','Pretendard Variable',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.5px}.cl-sum span{font-size:16px;color:var(--ink2)}
+.alog{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.3fr) auto;gap:8px;align-items:end;padding:18px 0;border-bottom:1px solid var(--line)}
+.alog .f{font-size:15px}.alog input,.alog select{height:46px;font-size:17px}.alog .btn{min-height:46px}
+.cl-r{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cl-r .d{font-size:20px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}.cl-r .d small{display:block;font-size:15px;font-weight:400;color:var(--ink3);letter-spacing:0;line-height:1.4;white-space:normal}
+.cl-r b{font-size:18px;font-weight:600}.cl-r p{margin:4px 0 0;font-size:16px;color:var(--ink2)}
+.cl-r.past .d,.cl-r.past b{color:var(--ink3)}.cl-r.now .d{color:var(--ink)}.cl-r .nx{display:inline-block;margin-left:6px;font-size:14px;font-weight:600;color:var(--acc)}
+.cl-r ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}.cl-r li{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink2)}.cl-r li .rx{width:30px;height:30px;margin:0}
+.cnt{font-size:17px;font-weight:600;white-space:nowrap;text-align:right}.cnt small{display:block;font-size:14px;font-weight:400;color:var(--ink3)}.cnt.ok{color:var(--good)}.cnt.no{color:var(--warn)}
+.cl-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:960px){.claim-b .tool{grid-template-columns:1fr}.claim-b .in{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.alog{grid-template-columns:1fr 1fr}.alog .mm{grid-column:1/-1}.alog .btn{grid-column:1/-1}.cl-r{grid-template-columns:1fr;gap:4px}.cl-r .d small{display:inline;margin-left:8px}.cl-r .cnt{text-align:left}.claim-b .cdates{grid-template-columns:1fr}.cl-r .cnt small{display:inline;margin-left:6px}}
+</style>
+<section class="band claim-b" id="claim"><div class="wrap">
+  <h2>실업급여 받는 동안</h2>
+  <p class="lead"><span class="u">신청일을 적으면 4주마다 돌아오는 실업인정일과</span> <span class="u">차수마다 채워야 할 재취업활동을 정리하고, 한 활동을 기록해 둬요.</span></p>
+  <div class="tool">
+    <form class="in" id="cform" onsubmit="return false">
+      <div class="sh">신청 정보</div>
+      <div class="row2 cdates">
+        <label class="f">수급자격 신청일<span class="dw"><input class="dt" id="cApply" inputmode="numeric" placeholder="2027.01.04" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+        <label class="f">1차 실업인정일<span class="dw"><input class="dt" id="cFirst" inputmode="numeric" placeholder="안내문에 적힌 날" maxlength="10" autocomplete="off"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+      </div>
+      <p class="hint">고용센터에서 받은 안내문의 1차 실업인정일을 적으면 그 날부터 4주씩 맞춰요. 비워 두면 신청일 2주 뒤로 어림해요.</p>
+      <div class="row2" style="margin-top:20px">
+        <label class="f">받는 기간 · 일<input class="num" id="cDays" inputmode="numeric" placeholder="150"></label>
+        <label class="f">하루 금액<input class="num" id="cDaily" inputmode="numeric" placeholder="66,048"></label>
+      </div>
+      <p class="hint" id="cFromCalc"></p>
+      <label class="ck"><input type="checkbox" id="c60">만 60세 이상이에요</label>
+      <label class="ck"><input type="checkbox" id="cRep">최근 5년 안에 실업급여를 3번 이상 받았어요</label>
+      <div class="cl-acts"><button type="button" class="btn s" id="cIcs">캘린더 파일 받기 (.ics)</button><button type="button" class="lnk" id="cClear">모두 지우기</button></div>
+      <p class="hint">구글 캘린더는 웹에서 설정 → 가져오기로 이 파일을 넣어요. 아이폰은 파일을 열면 바로 추가돼요.</p>
+    </form>
+    <div class="out" id="cOut" aria-live="polite"></div>
   </div>
 </div></section>
 
@@ -308,7 +363,7 @@ function insured(join, leave) {
   return { unit, ins, used, n: ps.length };
 }
 function calc(join, leave, age, wages, bonus, lv, last) {
-  const R = rule(leave), tenure = days(join, leave), I2 = insured(join, leave);
+  const R = rule(addD(leave, -1)), tenure = days(join, leave), I2 = insured(join, leave);
   const start3 = new Date(leave.getFullYear(), leave.getMonth() - 3, leave.getDate());
   const avg = (wages + bonus * 3 / 12) / Math.max(1, days(start3, leave));
   const ord = last / 209 * 8, lvPay = Math.max(0, lv) * ord, lvCut = Math.min(0, lv) * ord;
@@ -337,18 +392,18 @@ function money(r, join, leave, age, wages, bonus, lv, last) {
   ${r.lv > 0 ? `<div class="blk"><div class="bh"><span>미사용 연차수당</span><span>${man(r.lvPay)}</span></div><div class="bn">남은 연차 ${r.lv}일 × 하루 통상임금 약 ${won(r.ord)} · 마지막 달 급여를 통상임금으로 보고 계산했어요. 퇴사 후 14일 안에 받아요.</div></div>` : ''}
   ${r.lv < 0 ? `<div class="blk"><div class="bh"><span>당겨 쓴 연차</span><span>최대 −${man(-r.lvCut)}</span></div><div class="bn">${st('warn', '확인 필요')} · 법에는 연차를 미리 쓰는 규정이 없어요. 회사 규정과 내 동의가 있을 때만 급여에서 뺄 수 있으니, 동의서를 썼는지 먼저 확인해요.</div></div>` : ''}`;
   if (r.tenure < 366 && 366 - r.tenure <= 61) {
-    const alt = addD(join, 366), a = calc(join, alt, age, wages, bonus, Math.max(0, lv) + 15, last), more = a.total - r.total;
+    const alt = addD(join, 366), ng = leaveGen(join, alt) - leaveGen(join, leave), a = calc(join, alt, age, wages, bonus, lv + ng, last), more = a.total - r.total;
     if (more > 0) {
       const mx = Math.max(a.total, r.total) || 1, why = [];
       if (r.tenure < 365) why.push('퇴직금이 생겨요');
       if (a.bdays > r.bdays) why.push(`실업급여 기간이 ${r.bdays}일에서 ${a.bdays}일로 늘어요`);
-      why.push('1년을 채운 다음 날까지 다니면 연차 15일이 새로 생겨요(출근율 80% 이상)');
+      if (ng) why.push(`1년을 채운 다음 날까지 다니면 연차 ${ng}일이 새로 생겨요(출근율 80% 이상)`);
       if (a.R !== r.R) why.push('2027년 퇴사라 하한액도 올라요');
-      h += `<div class="tip"><b>${md(alt)} 퇴사로 미루면 ${man(more)} 더 받아요</b><div>${md(addD(alt, -1))}까지 근무하면</div><ul>${why.map(w => `<li>${w}</li>`).join('')}</ul></div>
+      h += `<div class="tip"><b>${md(alt)} 퇴사로 미루면 ${man(more)} 더 받아요</b><div>${md(addD(alt, -1))}까지 근무하면</div><ul>${why.map(w => `<li>${w}</li>`).join('')}</ul><button type="button" class="lnk" data-go="cmp">다른 날짜와 비교하기</button></div>
       <div class="cmp">${[[md(leave), r.total, 0], [md(alt), a.total, 1]].map(([l, v, on]) => `<div class="bar${on ? ' on' : ''}"><span>${l}</span><i style="width:${Math.max(4, v / mx * 100)}%"></i><span>${man(v)}</span></div>`).join('')}</div>`;
     }
   }
-  h += `<p class="note">${leave.getFullYear()}년 퇴사 기준 하루 하한액 ${won(r.R.low)}, 상한액 ${won(r.R.high)}${r.R.est ? '(2027년 개편안 기준 추정치, 확정 전)' : ''}으로 계산했어요.</p>`;
+  h += `<p class="note">${addD(leave, -1).getFullYear()}년 퇴사 기준 하루 하한액 ${won(r.R.low)}, 상한액 ${won(r.R.high)}${r.R.est ? '(2027년 개편안 기준 추정치, 확정 전)' : ''}으로 계산했어요.</p>`;
   return h;
 }
 
@@ -356,7 +411,7 @@ function schedule(r, leave) {
   const next = addD(leave, 1), pay = addD(leave, 14), m15 = new Date(leave.getFullYear(), leave.getMonth() + 1, 15), end = addD(leave, 365);
   const start = addD(next, 7), last = addD(start, r.bdays - 1);
   const rows = [
-    [next, '실업급여 신청', '고용24에서 구직 신청을 하고, 고용센터에서 수급자격을 신청해요. 늦을수록 받을 수 있는 날이 줄 수 있어요.', 1, r.ok],
+    [next, '실업급여 신청', '고용24에서 구직 신청을 하고, 고용센터에서 수급자격을 신청해요. 늦을수록 받을 수 있는 날이 줄 수 있어요. <a class="inl" href="#claim">신청 뒤 실업인정일 관리하기</a>', 1, r.ok],
     [start, '실업급여 지급 시작', '신청 후 처음 7일은 대기 기간이라 급여가 없어요. 이후 보통 4주마다 실업인정을 받고 입금돼요.', 0, r.ok],
     [pay, '퇴직금 지급 기한', '퇴사일로부터 14일 안에 받아야 해요. 55세 미만이면 IRP 계좌로 들어오니 회사에 미리 계좌를 알려 줘요.', 0, r.tenure >= 365],
     [m15, '4대보험 상실 신고 기한', '회사가 신고해요. 이후 건강보험이 지역가입자로 바뀌었는지 확인해요.', 0, true],
@@ -381,6 +436,66 @@ function extras(r, age) {
   return L.map(([c, t, p, amt, s]) => `<div class="ex${c === 'acc' || c === 'ink3' ? ' dim' : ''}"><div class="h"><b>${t}</b>${amt ? `<span class="amt">${amt}</span>` : ''}</div><p>${p}</p>${st(c, s)}</div>`).join('') + '<p class="note">금액은 입력값으로 계산한 추정치예요. 신청 전에 고용24, 국민연금공단, 건강보험공단에서 한 번 더 확인해요.</p>';
 }
 
+const addY = (d, n) => new Date(d.getFullYear() + n, d.getMonth(), d.getDate());
+const addM = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+/* 퇴사 예정일(상실일) L까지 생긴 연차 합계. 개근·출근율 80% 이상을 가정해요.
+   연차는 1년(또는 한 달)을 채운 다음 날에도 근무해야 생겨요(대법원 2021다227100). */
+function leaveGen(join, L) {
+  let n = 0;
+  for (let m = 1; m <= 11; m++) if (L > addM(join, m)) n++;
+  for (let k = 1; k <= 45; k++) { if (L > addY(join, k)) n += Math.min(25, 15 + Math.floor((k - 1) / 2)); else break; }
+  return n;
+}
+let cmpX = [];
+function diffWhy(a, b) {
+  const w = [], ar = a.r, br = b.r;
+  if (br.tenure >= 365 && ar.tenure < 365) w.push('퇴직금이 생겨요'); else if (br.tenure < 365 && ar.tenure >= 365) w.push('퇴직금이 없어져요');
+  if (br.okReason) { if (br.okPaid && !ar.okPaid) w.push('실업급여 대상이 돼요'); else if (!br.okPaid && ar.okPaid) w.push('실업급여 대상에서 빠져요'); else if (br.ok && br.bdays !== ar.bdays) w.push(`실업급여 기간 ${ar.bdays}일 → ${br.bdays}일`); }
+  const g = b.g - a.g; if (g > 0) w.push(`연차 ${g}일 더 생겨요`); else if (g < 0) w.push(`연차 ${-g}일 덜 생겨요`);
+  return w;
+}
+function compare(join, leave, age, wages, bonus, lv, last) {
+  const g0 = leaveGen(join, leave);
+  const at = d => { const g = leaveGen(join, d) - g0; return { d, g, r: calc(join, d, age, wages, bonus, lv + g, last) }; };
+  const base = Object.assign(at(leave), { base: 1, why: [] }), rows = [base];
+  let p = base;
+  for (let k = 1; k <= 366 && rows.length < 6; k++) {
+    const c = at(addD(leave, k)), why = [];
+    if (c.r.tenure >= 365 && p.r.tenure < 365) why.push('퇴직금이 생겨요');
+    if (c.r.okReason && c.r.okPaid && !p.r.okPaid) why.push('유급일 180일을 채워 실업급여 대상이 돼요');
+    if (c.r.ok && p.r.ok && c.r.bdays > p.r.bdays) why.push(`실업급여 기간이 ${p.r.bdays}일에서 ${c.r.bdays}일로 늘어요`);
+    if (c.g - p.g >= 15) why.push(`연차 ${c.g - p.g}일이 새로 생겨요`);
+    if (c.r.R !== p.r.R && c.r.ok && c.r.daily - p.r.daily > 100) why.push(`${c.d.getFullYear()}년 기준이 적용돼 하루 실업급여가 올라요`);
+    if (why.length) rows.push(Object.assign(c, { why }));
+    p = c;
+  }
+  const ev = rows.length - 1;
+  cmpX.map(pd).filter(d => d && d > join && +d !== +leave).forEach(d => { const c = at(d); c.cus = dotD(d); c.why = diffWhy(base, c); rows.push(c); });
+  rows.sort((a, b) => a.d - b.d);
+  $('cmpN').textContent = ev || '';
+  const xi = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const row = x => {
+    const k = days(leave, x.d), diff = x.r.total - base.r.total, yr = x.d.getFullYear() !== leave.getFullYear() ? x.d.getFullYear() + '년 · ' : '';
+    const when = x.base ? '기준' : k > 0 ? `${k}일 뒤` : `${-k}일 앞`;
+    const title = x.base ? '지금 고른 퇴사일' : x.cus ? '직접 넣은 날짜' : x.why[0];
+    const rest = x.base ? [] : x.cus ? x.why : x.why.slice(1);
+    return `<div class="cr${x.base ? ' base' : ''}"><div class="d">${mdS(x.d)}<small>${yr}${when}</small></div>
+      <div><b>${title}</b><p>${md(addD(x.d, -1))}까지 근무${rest.length ? ' · ' + rest.join(' · ') : ''}</p>${x.d.getDate() === 1 ? '<span class="tg">그달 건강보험료·국민연금은 회사에서 떼지 않아요</span>' : ''}</div>
+      <div class="am">${man(x.r.total)}${x.base ? '' : diff >= 10000 ? `<small>+${man(diff)}</small>` : diff <= -10000 ? `<small class="dn">−${man(-diff)}</small>` : '<small class="dn" style="color:var(--ink3)">거의 같아요</small>'}${x.cus ? `<button type="button" class="rx" data-cdel="${x.cus}" aria-label="${x.cus} 비교에서 빼기" title="빼기">${xi}</button>` : ''}</div></div>`;
+  };
+  let h = `<p class="note" style="margin:0 0 6px">${ev ? `1년 안에 퇴사일을 미뤘을 때 받을 돈이 달라지는 날 ${ev}개를 찾았어요.` : '1년 안에 미뤄도 기준이 바뀌는 날은 없어요. 퇴직금만 근무한 날만큼 조금씩 늘어요.'} 급여는 지금과 같다고 보고, 퇴사할 때 한 번에 받는 돈만 비교해요.</p>` + rows.map(row).join('');
+  h += `<div class="cadd"><span class="dw"><input class="dt" id="cmpIn" inputmode="numeric" placeholder="비교할 퇴사 예정일 · 2027.03.02" maxlength="10" autocomplete="off" aria-label="비교할 퇴사 예정일"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span><button type="button" class="btn s" id="cmpAdd">+ 비교</button></div>`;
+  const notes = ['연차는 출근율 80% 이상이고, 새로 생긴 연차를 쓰지 않고 퇴사해 수당으로 받는다고 보고 더했어요. 1년을 채운 다음 날에도 근무해야 그해 연차가 생겨요.',
+    '퇴사 예정일이 1일이면(전달 말일까지 근무) 그달 건강보험료와 국민연금은 회사에서 떼지 않고 바뀐 자격으로 내요. 2일 이후면 하루만 일해도 그달 치가 급여에서 빠져요.'];
+  if (age === 49 && base.r.I2.ins >= 365 && base.r.okReason) notes.push('만 50세가 된 다음 날 이후에 퇴사하면 실업급여 기간이 30일 늘어요. 생일은 받지 않아서 날짜에는 넣지 않았어요.');
+  return h + notes.map(n => `<p class="note">${n}</p>`).join('');
+}
+$('p-cmp').addEventListener('click', e => {
+  const d = e.target.closest('[data-cdel]'); if (d) { cmpX = cmpX.filter(x => x !== d.dataset.cdel); render(); return; }
+  if (e.target.closest('#cmpAdd')) { const el = $('cmpIn'), v = pd(el.value); if (!v) { el.focus(); return; } const s = dotD(v); if (!cmpX.includes(s)) cmpX.push(s); cmpX = cmpX.slice(-4); render(); }
+});
+$('p-cmp').addEventListener('keydown', e => { if (e.target.id === 'cmpIn' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('cmpAdd').click(); } });
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { setTab(g.dataset.go); $('t-' + g.dataset.go).focus({ preventScroll: true }); } });
 function renderPrev() {
   const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $('prev').innerHTML = prev.map((p, i) => `<div class="pv"><div class="pvh"><span>이전 회사 ${i + 1}</span><button type="button" data-del="${i}" aria-label="이전 회사 ${i + 1} 지우기">지우기</button></div>
@@ -447,11 +562,13 @@ $('p-docs').addEventListener('click', e => {
 $('p-docs').addEventListener('keydown', e => { if (e.target.id === 'retIn' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('retAdd').click(); } });
 $('p-docs').addEventListener('change', e => { const id = e.target.dataset.doc; if (!id) return; docDone[id] = e.target.checked; try { localStorage.setItem('toesa-docs', JSON.stringify(docDone)); } catch (er) {} render(); });
 const KEY = 'toesa-calc-v1', IDS = ['join', 'leave', 'age', 'm1', 'm2', 'm3', 'bonus', 'annual'];
-const saveForm = () => { try { const o = { reason, prev, neg: $('lvNeg').checked }; IDS.forEach(k => o[k] = $(k).value); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
-const loadForm = o => { IDS.forEach(k => { $(k).value = o[k] || ''; }); $('lvNeg').checked = !!o.neg; reason = o.reason || null; prev = Array.isArray(o.prev) ? o.prev : []; if (prev.length || o.bonus || o.annual) $('more').open = true; renderPrev(); };
+const saveForm = () => { try { const o = { reason, prev, cmp: cmpX, neg: $('lvNeg').checked }; IDS.forEach(k => o[k] = $(k).value); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+const loadForm = o => { IDS.forEach(k => { $(k).value = o[k] || ''; }); $('lvNeg').checked = !!o.neg; reason = o.reason || null; prev = Array.isArray(o.prev) ? o.prev : []; cmpX = Array.isArray(o.cmp) ? o.cmp.filter(x => typeof x === 'string').slice(0, 4) : []; if (prev.length || o.bonus || o.annual) $('more').open = true; renderPrev(); };
 const EX = { join: '2026.01.05', leave: '2026.12.31', age: '29', m1: '3,200,000', m2: '3,200,000', m3: '3,400,000', bonus: '', annual: '', reason: 'advised', prev: [] };
 const emptyState = msg => `<div class="empty"><div class="big">0원</div><p>${msg}</p><button type="button" class="btn s" data-ex>예시로 채워 보기</button></div>`;
+let lastR = null;
 function render() {
+  lastR = null;
   const join = pd($('join').value), leave = pd($('leave').value);
   const w1 = num($('m1')), w2 = num($('m2')) || w1, w3 = num($('m3')) || w2;
   const age = num($('age')), wages = w1 + w2 + w3, bonus = num($('bonus')), last = w3;
@@ -460,13 +577,14 @@ function render() {
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === reason));
   $('rhint').textContent = reason ? RHINT[reason] : '';
   saveForm();
-  const panes = ['p-money', 'p-sched', 'p-docs', 'p-more'];
-  if (!join || !leave || !w1) { const m = !join || !leave ? (($('join').value || $('leave').value) ? '날짜를 2026.01.05처럼 끝까지 적어 주세요.' : '입사일, 퇴사 예정일, 급여를 적으면 바로 계산돼요.') : '최근 급여를 적으면 바로 계산돼요.'; panes.forEach(id => $(id).innerHTML = emptyState(m)); $('lvhint').textContent = ''; $('docsN').textContent = ''; $('moreN').textContent = ''; brk($('rhint')); return; }
+  const panes = ['p-money', 'p-cmp', 'p-sched', 'p-docs', 'p-more'];
+  if (!join || !leave || !w1) { const m = !join || !leave ? (($('join').value || $('leave').value) ? '날짜를 2026.01.05처럼 끝까지 적어 주세요.' : '입사일, 퇴사 예정일, 급여를 적으면 바로 계산돼요.') : '최근 급여를 적으면 바로 계산돼요.'; panes.forEach(id => $(id).innerHTML = emptyState(m)); $('lvhint').textContent = ''; $('docsN').textContent = ''; $('moreN').textContent = ''; $('cmpN').textContent = ''; brk($('rhint')); return; }
   if (leave <= join) { panes.forEach(id => $(id).innerHTML = emptyState('퇴사 예정일이 입사일보다 뒤여야 해요.')); return; }
   { const t = days(join, leave); let mths = 0; for (let k = 1; k <= 11; k++) if (new Date(join.getFullYear(), join.getMonth() + k, join.getDate()) <= leave) mths = k;
     $('lvhint').textContent = t < 366 ? `이 기간이면 연차가 최대 ${mths}일 생겨요. 쓴 날을 빼고 적어요.` : '1년이 넘으면 해마다 15일 이상 생겨요. 회사 연차 내역에서 남은 날을 확인해 적어요.'; }
-  const r = calc(join, leave, age, wages, bonus, lv, last);
+  const r = calc(join, leave, age, wages, bonus, lv, last); lastR = { r, leave };
   $('p-money').innerHTML = money(r, join, leave, age, wages, bonus, lv, last);
+  $('p-cmp').innerHTML = compare(join, leave, age, wages, bonus, lv, last);
   $('p-sched').innerHTML = schedule(r, leave);
   $('p-more').innerHTML = extras(r, age);
   $('p-docs').innerHTML = docs(r);
@@ -474,7 +592,7 @@ function render() {
 }
 function setTab(t) {
   tab = t;
-  ['money', 'sched', 'docs', 'more'].forEach(k => { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; });
+  ['money', 'cmp', 'sched', 'docs', 'more'].forEach(k => { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; });
 }
 document.querySelectorAll('.tabs button').forEach((b, i, all) => {
   b.addEventListener('click', () => setTab(b.id.slice(2)));
@@ -486,6 +604,7 @@ $('faqs').innerHTML = [
   ['입력한 정보는 어디에 저장되나요?', '입력한 내용은 쓰고 있는 기기의 브라우저에만 남아요. 서버로 보내지 않아요.'],
   ['계산 결과를 믿어도 되나요?', '법령과 고시된 하한액·상한액, 법정 계산식을 써요. 다만 유급일과 평균임금은 입력값으로 추정해서, 실제 지급 여부와 금액은 고용센터와 회사 산정에 따라 달라질 수 있어요. 그래서 실업급여는 받을 가능성 높음, 확인 필요, 받기 어려움 중 하나로 보여 드려요. 유급일이 180일 근처이거나 퇴사 사유가 분명하지 않으면 확인 필요로 두고 확인할 곳을 알려 드려요.'],
   ['2027년에 퇴사하면 뭐가 달라지나요?', '2027년 최저임금이 시간당 10,700원으로 올라 실업급여 하루 하한액이 68,480원이 돼요. 상한액과 주 6일 지급 같은 개편안은 아직 확정 전이라, 확정되면 바로 반영해요. 개편안대로라면 한 달에 받는 금액은 줄지만 받는 날수와 총액은 같아요.'],
+  ['퇴사일을 며칠 늦추면 정말 더 받나요?', '기준을 넘는 날이면 달라요. 1년을 채우면 퇴직금이 생기고, 1년을 채운 다음 날까지 다니면 연차가 새로 생겨 수당으로 받을 수 있어요. 고용보험 가입 기간이 1년·3년·5년·10년을 넘으면 실업급여 받는 기간도 30일씩 늘어요. 날짜 비교 탭에서 이런 날을 찾아 금액과 함께 보여 드려요.'],
   ['자진퇴사인데 실업급여를 받을 수 있나요?', '원칙적으로는 어려워요. 다만 임금이 두 달 이상 밀렸거나, 통근이 왕복 3시간 이상이 됐거나, 직장 내 괴롭힘처럼 정당한 사유가 인정되면 받을 수 있어요. 해당될 만한 사례와 확인할 서류를 보여 드려요.'],
   ['실업급여를 여러 번 받으면 깎이나요?', '반복해서 받으면 감액하는 법 개정안이 논의되고 있지만, 아직 시행되지 않았어요. 바뀌면 바로 반영해요.'],
   ['건강보험 가입 이력은 어떻게 불러오나요?', '정식 버전에서는 카카오·네이버·토스 인증서로 간편인증하면 건강보험공단 가입 이력을 불러와요. 서류를 따로 뗄 필요가 없어요.']
@@ -552,6 +671,84 @@ $('hvBtn').addEventListener('click', () => { const h = $('hv'), o = h.classList.
 try { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && v.offsetParent) v.play().catch(() => {}); else v.pause(); }), { threshold: .5 }); vio.observe(document.querySelector('#hv video')); } catch (e) {}
 document.addEventListener('click', e => { if (e.target.closest('[data-ex]') || e.target.id === 'fillEx') { loadForm(EX); attachAll(); render(); } if (e.target.id === 'clearAll') { loadForm({}); $('more').open = false; attachAll(); render(); } });
 
+
+/* ---------- 실업급여 받는 동안: 실업인정일과 재취업활동 ---------- */
+const CKEY = 'toesa-claim', KINDS = [['apply', '입사지원', 1], ['iv', '면접', 1], ['train', '직업훈련', 0], ['talk', '취업특강', 0], ['coun', '직업상담·심리검사', 0], ['etc', '그 밖의 활동', 0]];
+let CL = { apply: '', first: '', days: '', daily: '', a60: false, rep: false, acts: [] };
+try { CL = Object.assign(CL, JSON.parse(localStorage.getItem(CKEY) || '{}') || {}); if (!Array.isArray(CL.acts)) CL.acts = []; } catch (e) {}
+const saveCl = () => { try { localStorage.setItem(CKEY, JSON.stringify(CL)); } catch (e) {} };
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+function needOf(n) {
+  if (CL.rep) return { all: 0, job: 0, att: true, t: '반복 수급자는 주기와 횟수를 고용센터 안내대로 따라요', p: '보통 2주마다 인정받고 매번 출석해요. 첫 상담에서 재취업활동 계획서를 써요.' };
+  const att = n === 1 || n === 4 || n === 8;
+  if (n === 1) return { all: 0, job: 0, att, t: '수급자격 신청자 교육으로 대신해요', p: '고용센터에 출석해 첫 실업인정을 받아요. 따로 활동을 채우지 않아도 돼요.' };
+  if (CL.a60) return { all: 1, job: 0, att, t: '재취업활동 1회 이상', p: '만 60세 이상은 끝까지 4주에 1회예요.' };
+  if (n <= 3) return { all: 1, job: 0, att, t: '재취업활동 1회 이상', p: '입사지원, 면접, 직업훈련, 취업특강 가운데 하나면 돼요.' };
+  if (n <= 7) return { all: 2, job: 1, att, t: '재취업활동 2회 이상 · 1회는 입사지원이나 면접', p: '취업특강은 전체 기간에 2회까지만 활동으로 쳐요.' };
+  return { all: 4, job: 4, att, t: '매주 1회 이상 입사지원이나 면접', p: '8차부터는 일주일에 한 번씩 구직활동을 해야 해요.' };
+}
+function claimRows() {
+  const A = pd(CL.apply); if (!A) return null;
+  const nd = +String(CL.days).replace(/\D/g, '') || (lastR && lastR.r.ok ? lastR.r.bdays : 0);
+  const daily = +String(CL.daily).replace(/\D/g, '') || (lastR && lastR.r.ok ? Math.round(lastR.r.daily) : 0);
+  if (!nd) return { A, days: 0 };
+  const S = addD(A, 7), E = addD(S, nd - 1), f = pd(CL.first), d1 = f && f > A ? f : addD(A, 14), step = CL.rep ? 14 : 28;
+  const rows = []; let from = S, n = 1, d = d1;
+  while (from <= E && n <= 30) { const to = addD(d, -1) < E ? addD(d, -1) : E, k = Math.max(0, days(from, to) + 1); rows.push({ n, d, from, to, k, need: needOf(n) }); from = d; if (to >= E) break; n++; d = addD(d, step); }
+  return { A, S, E, days: nd, daily, rows, est: !f };
+}
+function renderClaim() {
+  const out = $('cOut'); if (!out) return;
+  ['cApply', 'cFirst', 'cDays', 'cDaily'].forEach((id, i) => { const k = ['apply', 'first', 'days', 'daily'][i]; if (document.activeElement !== $(id)) $(id).value = CL[k] || ''; });
+  $('c60').checked = !!CL.a60; $('cRep').checked = !!CL.rep;
+  const fb = lastR && lastR.r.ok ? lastR.r : null;
+  $('cDays').placeholder = fb ? String(fb.bdays) : '150'; $('cDaily').placeholder = fb ? Math.round(fb.daily).toLocaleString('ko-KR') : '66,048';
+  $('cFromCalc').textContent = fb && (!CL.days || !CL.daily) ? `비워 두면 위 계산 결과(${fb.bdays}일, 하루 ${won(fb.daily)})를 써요.` : '';
+  const C = claimRows();
+  if (!C) { const nx = lastR ? lastR.leave : null; out.innerHTML = `<div class="empty"><p>수급자격을 신청한 날을 적으면 실업인정일과 차수마다 할 일을 정리해요.</p>${nx ? `<button type="button" class="btn s" id="cTry">${md(nx)} 신청으로 미리 보기</button>` : ''}</div>`; $('cIcs').disabled = true; return; }
+  if (!C.days) { out.innerHTML = '<div class="empty"><p>받는 기간(일)을 적어 주세요. 위 계산기를 채우면 자동으로 들어가요.</p></div>'; $('cIcs').disabled = true; return; }
+  $('cIcs').disabled = false;
+  const T = today0(), acts = CL.acts.map((a, i) => ({ ...a, i, dd: pd(a.d) })).filter(a => a.dd).sort((a, b) => a.dd - b.dd);
+  const rows = C.rows.map((r, j) => { const prev = j ? C.rows[j - 1].d : C.A; const mine = acts.filter(a => a.dd > prev && a.dd <= r.d); const job = mine.filter(a => (KINDS.find(k => k[0] === a.k) || [])[2]).length; return { ...r, mine, job, ok: mine.length >= r.need.all && job >= r.need.job }; });
+  const nxt = rows.find(r => r.d >= T), total = C.daily ? C.daily * C.days : 0;
+  let h = `<div class="cl-sum">${nxt ? `<b>다음 실업인정일 ${md(nxt.d)}</b><span>${days(T, nxt.d) ? days(T, nxt.d) + '일 남음' : '오늘'} · ${nxt.n}차${nxt.need.att ? ' · 고용센터 출석' : ' · 고용24 온라인'}${nxt.need.all ? ` · 활동 ${nxt.mine.length}/${nxt.need.all}` : ''}</span>` : `<b>실업인정이 모두 끝났어요</b><span>마지막 날 ${md(C.E)}</span>`}</div>`;
+  h += `<div class="alog"><label class="f">활동한 날<span class="dw"><input class="dt" id="aDate" inputmode="numeric" maxlength="10" autocomplete="off" value="${dotD(T)}"><button type="button" class="calb" data-cal aria-label="달력에서 고르기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></span></label>
+    <label class="f">종류<select id="aKind">${KINDS.map(k => `<option value="${k[0]}">${k[1]}</option>`).join('')}</select></label>
+    <label class="f mm">회사나 과정 이름<input id="aMemo" placeholder="예: 한빛상사 마케팅" autocomplete="off"></label>
+    <button type="button" class="btn" id="aAdd">기록</button></div>`;
+  const xi = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  h += rows.map(r => { const past = r.d < T, now = r === nxt; const need = r.need.all ? `${r.mine.length} / ${r.need.all}` : '';
+    return `<div class="cl-r${past ? ' past' : ''}${now ? ' now' : ''}"><div class="d">${mdS(r.d)}<small>${r.d.getFullYear() !== T.getFullYear() ? r.d.getFullYear() + '년 · ' : ''}${r.n}차${r.need.att ? ' · 출석' : ''}${r.n === 1 && C.est ? ' · 어림' : ''}</small></div>
+    <div><b>${r.need.t}</b>${now ? '<span class="nx">다음</span>' : ''}<p>${mdS(r.from)}~${mdS(r.to)} ${r.k}일분${C.daily ? ` · 약 ${man(r.k * C.daily)}` : ''}${now || r.n === 1 ? ' · ' + r.need.p : ''}</p>
+    ${r.mine.length ? `<ul>${r.mine.map(a => `<li>${mdS(a.dd)} ${(KINDS.find(k => k[0] === a.k) || [, '활동'])[1]}${a.m ? ' · ' + esc(a.m) : ''}<button type="button" class="rx" data-adel="${a.i}" aria-label="이 활동 지우기" title="지우기">${xi}</button></li>`).join('')}</ul>` : ''}</div>
+    <div class="cnt${need ? (r.ok ? ' ok' : past ? ' no' : '') : ''}">${need ? need + `<small>${r.ok ? '채웠어요' : r.need.job && r.job < r.need.job ? '입사지원·면접 ' + (r.need.job - r.job) + '회 더' : (r.need.all - r.mine.length) + '회 더'}</small>` : ''}</div></div>`; }).join('');
+  h += `<p class="note">대기 7일을 뺀 ${mdS(C.S)}부터 ${C.days}일, ${mdS(C.E)}까지 받는다고 보고 나눴어요${total ? `. 합계 약 ${man(total)}` : ''}. 활동은 날짜에 맞는 차수에 자동으로 들어가요.</p>
+  <p class="note">일반 수급자 기준이에요. 실제 날짜와 필요한 횟수는 고용센터 안내문과 고용24의 실업인정 화면이 우선이에요. 퇴사 다음 날부터 12개월이 지나면 남은 날이 있어도 받을 수 없어요.</p>`;
+  out.innerHTML = h; brk(out);
+}
+function claimIcs() {
+  const C = claimRows(); if (!C || !C.rows) return;
+  const p2 = n => String(n).padStart(2, '0'), f = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, now = new Date();
+  const stamp = `${now.getUTCFullYear()}${p2(now.getUTCMonth() + 1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
+  const tx = v => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//toesa//claim//KO', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:실업인정일'];
+  const ev = (d, sum, desc, uid) => L.push('BEGIN:VEVENT', `UID:${uid}-${f(d)}@toesa`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${f(d)}`, `DTEND;VALUE=DATE:${f(addD(d, 1))}`, `SUMMARY:${tx(sum)}`, `DESCRIPTION:${tx(desc)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx(sum)}`, 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT');
+  C.rows.forEach(r => ev(r.d, `${r.n}차 실업인정일${r.need.att ? ' · 고용센터 출석' : ''}`, `${r.need.t}\n${r.need.p}\n인정 대상 ${mdS(r.from)}~${mdS(r.to)} ${r.k}일분`, 'claim' + r.n));
+  ev(C.E, '실업급여 마지막 날', '조기재취업수당 대상인지 확인해요.', 'claimend');
+  L.push('END:VCALENDAR');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' })); a.download = '실업인정일.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
+$('cform').addEventListener('input', e => { const m = { cApply: 'apply', cFirst: 'first', cDays: 'days', cDaily: 'daily' }[e.target.id]; if (m) { if (e.target.classList.contains('num')) fmtNum(e.target); CL[m] = e.target.value; } if (e.target.id === 'c60') CL.a60 = e.target.checked; if (e.target.id === 'cRep') CL.rep = e.target.checked; saveCl(); renderClaim(); });
+$('cform').addEventListener('change', e => { if (e.target.type === 'checkbox') { CL.a60 = $('c60').checked; CL.rep = $('cRep').checked; saveCl(); renderClaim(); } });
+$('cIcs').addEventListener('click', claimIcs);
+$('cClear').addEventListener('click', () => { CL = { apply: '', first: '', days: '', daily: '', a60: false, rep: false, acts: [] }; saveCl(); renderClaim(); });
+$('cOut').addEventListener('click', e => {
+  if (e.target.id === 'cTry' && lastR) { CL.apply = dotD(lastR.leave); saveCl(); renderClaim(); return; }
+  const d = e.target.closest('[data-adel]'); if (d) { CL.acts.splice(+d.dataset.adel, 1); saveCl(); renderClaim(); return; }
+  if (e.target.closest('#aAdd')) { const dd = pd($('aDate').value); if (!dd) { $('aDate').focus(); return; } CL.acts.push({ d: dotD(dd), k: $('aKind').value, m: $('aMemo').value.trim().slice(0, 60) }); saveCl(); renderClaim(); }
+});
+$('cOut').addEventListener('keydown', e => { if (e.target.id === 'aMemo' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('aAdd').click(); } });
+
 /* ---------- 움직임: 바뀐 것을 알려 주는 곳에만 ---------- */
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = t => 1 - Math.pow(1 - t, 3);
@@ -578,9 +775,9 @@ function tweenNums() {
   });
 }
 const _render = render;
-render = function () { _render(); syncInk(); tweenNums(); };
+render = function () { _render(); syncInk(); tweenNums(); renderClaim(); };
 const _setTab = setTab;
-setTab = function (t) { _setTab(t); syncInk(); };
+setTab = function (t) { _setTab(t); syncInk(); const b = $('t-' + t), w = b.parentElement; if (w.scrollWidth > w.clientWidth) w.scrollTo({ left: b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2, behavior: RM.matches ? 'auto' : 'smooth' }); };
 addEventListener('resize', syncInk);
 document.fonts && document.fonts.ready.then(syncInk);
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) loadForm(o); } catch (e) {}
